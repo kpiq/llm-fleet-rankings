@@ -1,0 +1,317 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   318 tok  ttft 0.085s  decode 10.75 t/s
+
+Quantum computing represents a fundamentally different approach to computation compared to traditional computers. Instead of relying on bits that represent information as either a 0 or a 1, quantum computers utilize “qubits.” These qubits leverage the principles of quantum mechanics, specifically superposition and entanglement, to exist in a combination of 0 and 1 simultaneously. Superposition allows a qubit to represent multiple possibilities at once, dramatically increasing the potential computational space. Entanglement links two or more qubits together in a way that their fates are intertwined, regardless of the distance separating them – a connection that’s crucial for complex calculations.
+
+The power of quantum computing stems from its ability to explore many potential solutions to a problem concurrently.  Algorithms designed for quantum computers, like Shor’s algorithm for factoring large numbers and Grover’s algorithm for searching databases, can theoretically outperform the best classical algorithms for specific tasks.  However, it’s important to note that quantum computers aren’t meant to replace classical computers entirely. They are best suited for tackling problems that are currently intractable for even the most powerful supercomputers, such as drug discovery, materials science, and complex optimization problems.
+
+Currently, quantum computing is still in its early stages of development. Building and maintaining stable qubits is incredibly challenging, requiring extremely low temperatures and precise control.  While significant progress has been made, quantum computers are currently limited in size and prone to errors.  Researchers are actively working on improving qubit stability, scaling up the number of qubits, and developing more robust quantum algorithms, paving the way for a future where quantum computers could revolutionize various fields.
+
+(263 words, 318 tokens)
+
+── run 2/2   318 tok  ttft 0.090s  decode 10.75 t/s
+
+Quantum computing represents a fundamentally different approach to computation compared to traditional computers. Instead of relying on bits that represent information as either a 0 or a 1, quantum computers utilize “qubits.” These qubits leverage the principles of quantum mechanics, specifically superposition and entanglement, to exist in a combination of 0 and 1 simultaneously. Superposition allows a qubit to represent multiple possibilities at once, dramatically increasing the potential computational space. Entanglement links two or more qubits together in a way that their fates are intertwined, regardless of the distance separating them – a connection that’s crucial for complex calculations.
+
+The power of quantum computing stems from its ability to explore many potential solutions to a problem concurrently.  Algorithms designed for quantum computers, like Shor’s algorithm for factoring large numbers and Grover’s algorithm for searching databases, can theoretically outperform the best classical algorithms for specific tasks.  However, it’s important to note that quantum computers aren’t meant to replace classical computers entirely. They are best suited for tackling problems that are currently intractable for even the most powerful supercomputers, such as drug discovery, materials science, and complex optimization problems.
+
+Currently, quantum computing is still in its early stages of development. Building and maintaining stable qubits is incredibly challenging, requiring extremely low temperatures and precise control.  While significant progress has been made, quantum computers are currently limited in size and prone to errors.  Researchers are actively working on improving qubit stability, scaling up the number of qubits, and developing more robust quantum algorithms, paving the way for a future where quantum computers could revolutionize various fields.
+
+(263 words, 318 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 318.000 ± 0.000  [min 318.000  max 318.000]
+  TTFT         : 0.088 ± 0.004s  [min 0.085  max 0.090]
+  decode  t/s  : 10.751 ± 0.001  [min 10.751  max 10.752]  <- decode phase only
+  decode time  : 29.578 ± 0.002s  [min 29.577  max 29.579]
+  total  time  : 29.666 ± 0.002s  [min 29.664  max 29.667]
+  total   t/s  : 10.719 ± 0.001  [min 10.719  max 10.720]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.088s → 318 tok → decode 29.578s (10.75 t/s) → total 29.666s (10.72 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.441s  decode 10.80 t/s
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merges two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both input lists, sorted.
+    """
+    merged_list: List[int] = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged_list.append(list1[i])
+            i += 1
+        else:
+            merged_list.append(list2[j])
+            j += 1
+
+    # Add any remaining elements from list1
+    while i < len(list1):
+        merged_list.append(list1[i])
+        i += 1
+
+    # Add any remaining elements from list2
+    while j < len(list2):
+        merged_list.append(list2[j])
+        j += 1
+
+    return merged_list
+```
+
+**Explanation:**
+
+1. **Type Hints:**
+   - `list1: List[int]` and `list2: List[int]` specify that the input lists are expected to contain integers.
+   - `-> List[int]` indicates that the function returns a list of integers.
+   - `merged_list: List[int]` explicitly declares the type of the `merged_list` variable.
+
+2. **Initialization:**
+   - `merged_list: List[int] = []`:  Creates an empty list to store the merged result.
+   - `i = 0` and `j = 0`:  Initialize pointers to the beginning of `list1` and `list2`, respectively.
+
+3. **Merging Loop:**
+   - `while i < len(list1) and j < len(list2):`: This loop continues as long as both lists have elements to compare.
+   - `if list1[i] <= list2[j]:`:  Compares the current elements of `list1` and `list2`.
+
+(226 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.438s  decode 10.81 t/s
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merges two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both input lists, sorted.
+    """
+    merged_list: List[int] = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged_list.append(list1[i])
+            i += 1
+        else:
+            merged_list.append(list2[j])
+            j += 1
+
+    # Add any remaining elements from list1
+    while i < len(list1):
+        merged_list.append(list1[i])
+        i += 1
+
+    # Add any remaining elements from list2
+    while j < len(list2):
+        merged_list.append(list2[j])
+        j += 1
+
+    return merged_list
+```
+
+**Explanation:**
+
+1. **Type Hints:**
+   - `list1: List[int]` and `list2: List[int]` specify that the input lists are expected to contain integers.
+   - `-> List[int]` indicates that the function returns a list of integers.
+   - `merged_list: List[int]` explicitly declares the type of the `merged_list` variable.
+
+2. **Initialization:**
+   - `merged_list: List[int] = []`:  Creates an empty list to store the merged result.
+   - `i = 0` and `j = 0`:  Initialize pointers to the beginning of `list1` and `list2`, respectively.
+
+3. **Merging Loop:**
+   - `while i < len(list1) and j < len(list2):`: This loop continues as long as both lists have elements to compare.
+   - `if list1[i] <= list2[j]:`:  Compares the current elements of `list1` and `list2`.
+
+(226 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.440 ± 0.002s  [min 0.438  max 0.441]
+  decode  t/s  : 10.804 ± 0.010  [min 10.797  max 10.811]  <- decode phase only
+  decode time  : 47.390 ± 0.042s  [min 47.360  max 47.419]
+  total  time  : 47.829 ± 0.044s  [min 47.798  max 47.860]
+  total   t/s  : 10.705 ± 0.010  [min 10.698  max 10.712]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.440s → 512 tok → decode 47.390s (10.80 t/s) → total 47.829s (10.70 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.410s  decode 10.65 t/s
+
+Okay, let's break this problem down step-by-step:
+
+**1. Understand the Setup**
+
+*   **Train 1:** Leaves Chicago at 60 mph.
+*   **Train 2:** Leaves NYC at 80 mph.
+*   **Distance:** The distance between Chicago and NYC is approximately 790 miles.
+*   **Goal:** Find the time it takes for the trains to meet, given that the total distance between them is 800 miles.
+
+**2. Account for the Initial Distance**
+
+*   The trains are initially 790 miles apart.  We need to account for this.
+
+**3. Calculate the Relative Speed**
+
+*   Since the trains are moving towards each other, their speeds add up. This is called the relative speed.
+*   Relative Speed = 60 mph + 80 mph = 140 mph
+
+**4. Calculate the Time to Close the Gap**
+
+*   Time = Distance / Speed
+*   Time = 790 miles / 140 mph = 5.64 hours (approximately)
+
+**5. Account for the Extra 10 Miles**
+
+*   The problem states the trains are 800 miles apart.  Since the distance between Chicago and NYC is 790 miles, they must be traveling *past* each other.  We need to adjust our calculations.
+
+*   The trains are closing the gap at 140 mph.  To reach a total distance of 800 miles, we need to find the time it takes to cover that extra 10 miles.
+*   Time = Distance / Speed
+*   Time = 10 miles / 140 mph = 0.0714 hours (approximately)
+
+**6. Calculate the Total Time**
+
+*   Total Time = Time to close the initial gap + Time to cover the extra distance
+*   Total Time = 5.64 hours + 0.0714 hours = 5.71 hours (approximately)
+
+**7. Convert to Hours and Minutes**
+
+*   0.714 hours * 60 minutes/hour = 42.84 minutes (approximately 43 minutes)
+*   Total Time ≈ 5 hours and 43 minutes
+
+**Answer:**
+
+The trains will meet approximately 5 hours and 43
+
+(305 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.374s  decode 10.35 t/s
+
+Okay, let's break this problem down step-by-step:
+
+**1. Understand the Setup**
+
+*   **Train 1:** Leaves Chicago at 60 mph.
+*   **Train 2:** Leaves NYC at 80 mph.
+*   **Distance:** The distance between Chicago and NYC is approximately 790 miles.
+*   **Goal:** Find the time it takes for the trains to meet, given that the total distance between them is 800 miles.
+
+**2. Account for the Initial Distance**
+
+*   The trains are initially 790 miles apart.  We need to account for this.
+
+**3. Calculate the Relative Speed**
+
+*   Since the trains are moving towards each other, their speeds add up. This is called the relative speed.
+*   Relative Speed = 60 mph + 80 mph = 140 mph
+
+**4. Calculate the Time to Close the Gap**
+
+*   Time = Distance / Speed
+*   Time = 790 miles / 140 mph = 5.64 hours (approximately)
+
+**5. Account for the Extra 10 Miles**
+
+*   The problem states the trains are 800 miles apart.  Since the distance between Chicago and NYC is 790 miles, they must be traveling *past* each other.  We need to adjust our calculations.
+
+*   The trains are closing the gap at 140 mph.  To reach a total distance of 800 miles, we need to find the time it takes to cover that extra 10 miles.
+*   Time = Distance / Speed
+*   Time = 10 miles / 140 mph = 0.0714 hours (approximately)
+
+**6. Calculate the Total Time**
+
+*   Total Time = Time to close the initial gap + Time to cover the extra distance
+*   Total Time = 5.64 hours + 0.0714 hours = 5.71 hours (approximately)
+
+**7. Convert to Hours and Minutes**
+
+*   0.714 hours * 60 minutes/hour = 42.84 minutes (approximately 43 minutes)
+*   Total Time ≈ 5 hours and 43 minutes
+
+**Answer:**
+
+The trains will meet approximately 5 hours and 43
+
+(305 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.392 ± 0.025s  [min 0.374  max 0.410]
+  decode  t/s  : 10.499 ± 0.215  [min 10.347  max 10.651]  <- decode phase only
+  decode time  : 48.776 ± 0.998s  [min 48.070  max 49.482]
+  total  time  : 49.168 ± 0.973s  [min 48.480  max 49.856]
+  total   t/s  : 10.415 ± 0.206  [min 10.270  max 10.561]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.392s → 512 tok → decode 48.776s (10.50 t/s) → total 49.168s (10.42 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=gemma-3-4b-it-UD-Q4_K_XL TTFT=0.306667s tokens=447.333333 decode_s=41.914667s decode_tps=10.684667 total_s=42.221000s total_tps=10.613000 runs_ok=6 status=ok

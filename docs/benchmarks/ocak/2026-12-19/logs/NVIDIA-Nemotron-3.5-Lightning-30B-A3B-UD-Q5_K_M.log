@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261219-133716
+### instance:   NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+### env file:   ./NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M.env
+### model:      NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.9.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-19 14:16:57
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M samples=688 gt_cur_mean=1274MHz gt_cur_min=300MHz gt_cur_max=1300MHz gt_act_mean=1264MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=19.4W pkg_temp_max=91.0C
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M TTFT=6.655000s tokens=512.000000 decode_s=110.433667s decode_tps=4.644000 total_s=117.088667s total_tps=4.387667 runs_ok=6 status=ok

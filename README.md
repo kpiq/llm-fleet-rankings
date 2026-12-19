@@ -24,6 +24,16 @@ Cloud models are ranked by the **Artificial Analysis Intelligence Index
 (AAII) v5.0.1** with claim classes (V/C/E/S/U) and cost-per-task figures. The
 report also lists specialized and unrankable models separately.
 
+## Ocak engine diagnostics — 2026-12-19
+
+- [Benchmark diagnostics bundle](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/current/)
+
+A reproducible diagnostic bundle for **Ocak v0.9.0 native Vulkan** on Intel Iris
+Xe: 11 models, per-run measurements, exact prompts and effective configuration,
+hardware/driver environment, sanitized model outputs, and GPU/CPU/thermal
+telemetry. Intended for reproducible upstream troubleshooting; this is not a
+quality ranking or a controlled cross-engine A/B comparison.
+
 ## Notes
 
 - These are curated public editions: rankings and methodology are preserved,

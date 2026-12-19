@@ -1,0 +1,327 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   447 tok  ttft 2.374s  decode 9.65 t/s
+
+The user wants an explanation of quantum computing in exactly 3 paragraphs. I need to cover the basics clearly and concisely. Let me think about what to include:
+
+Paragraph 1: What quantum computing is and how it differs from classical computing (qubits, superposition).
+Paragraph 2: Key quantum phenomena (entanglement, interference) and why they matter.
+Paragraph 3: Practical implications, current state, and what it can/cannot do.
+
+Let me write this clearly and accessibly.
+Quantum computing is a paradigm of computation that leverages the principles of quantum mechanics to process information in ways that classical computers cannot. While a classical computer stores data as bits—each representing either a 0 or a 1—a quantum computer uses quantum bits, or qubits, which can exist in a state of superposition, meaning they can represent both 0 and 1 simultaneously. This allows a quantum computer to explore a vast number of possibilities in parallel, giving it the potential to solve certain classes of problems exponentially faster than even the most powerful classical supercomputers.
+
+The power of quantum computing stems from two key quantum phenomena: superposition and entanglement. Superposition allows qubits to hold multiple states at once, while entanglement links qubits together so that the state of one instantly influences the state of another, regardless of distance. When combined with quantum interference—where computational paths that lead to wrong answers cancel out and those leading to correct answers amplify—these effects enable quantum algorithms to extract useful information from a massive space of possibilities with far fewer steps than classical approaches would require.
+
+Despite the excitement, quantum computers are not a universal replacement for classical machines. They excel at specific tasks such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex systems, but they are poorly suited for everyday tasks like browsing the web or running word processors. Today's quantum devices are still in early stages, limited by noise and decoherence, but rapid progress in error correction and qubit stability suggests that within the next decade, quantum computers may begin to solve real-world problems that are currently intractable, fundamentally reshaping fields from cryptography to materials science.
+
+(351 words, 447 tokens)
+
+── run 2/2   447 tok  ttft 2.416s  decode 9.75 t/s
+
+The user wants an explanation of quantum computing in exactly 3 paragraphs. I need to cover the basics clearly and concisely. Let me think about what to include:
+
+Paragraph 1: What quantum computing is and how it differs from classical computing (qubits, superposition).
+Paragraph 2: Key quantum phenomena (entanglement, interference) and why they matter.
+Paragraph 3: Practical implications, current state, and what it can/cannot do.
+
+Let me write this clearly and accessibly.
+Quantum computing is a paradigm of computation that leverages the principles of quantum mechanics to process information in ways that classical computers cannot. While a classical computer stores data as bits—each representing either a 0 or a 1—a quantum computer uses quantum bits, or qubits, which can exist in a state of superposition, meaning they can represent both 0 and 1 simultaneously. This allows a quantum computer to explore a vast number of possibilities in parallel, giving it the potential to solve certain classes of problems exponentially faster than even the most powerful classical supercomputers.
+
+The power of quantum computing stems from two key quantum phenomena: superposition and entanglement. Superposition allows qubits to hold multiple states at once, while entanglement links qubits together so that the state of one instantly influences the state of another, regardless of distance. When combined with quantum interference—where computational paths that lead to wrong answers cancel out and those leading to correct answers amplify—these effects enable quantum algorithms to extract useful information from a massive space of possibilities with far fewer steps than classical approaches would require.
+
+Despite the excitement, quantum computers are not a universal replacement for classical machines. They excel at specific tasks such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex systems, but they are poorly suited for everyday tasks like browsing the web or running word processors. Today's quantum devices are still in early stages, limited by noise and decoherence, but rapid progress in error correction and qubit stability suggests that within the next decade, quantum computers may begin to solve real-world problems that are currently intractable, fundamentally reshaping fields from cryptography to materials science.
+
+(351 words, 447 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.8-35B-A3B-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 447.000 ± 0.000  [min 447.000  max 447.000]
+  TTFT         : 2.395 ± 0.029s  [min 2.374  max 2.416]
+  decode  t/s  : 9.702 ± 0.068  [min 9.654  max 9.750]  <- decode phase only
+  decode time  : 46.073 ± 0.324s  [min 45.844  max 46.302]
+  total  time  : 48.468 ± 0.294s  [min 48.260  max 48.676]
+  total   t/s  : 9.223 ± 0.056  [min 9.183  max 9.262]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.395s → 447 tok → decode 46.073s (9.70 t/s) → total 48.468s (9.22 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.080s  decode 9.75 t/s
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. I need to:
+
+1. Use two pointers to iterate through both lists simultaneously
+2. Compare elements at each pointer and append the smaller one to the result
+3. Handle remaining elements after one list is exhausted
+4. Include proper docstring and type hints
+
+Let me write a clean, well-documented function.
+```python
+from typing import TypeVar, List
+
+T = TypeVar("T", bound=Comparable)
+from typing import Protocol
+
+
+class Comparable(Protocol):
+    def __lt__(self, other: object) -> bool: ...
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list in O(n) time.
+
+    Uses a two-pointer technique to compare the current elements of both
+    lists and appends the smaller one to the result. Once one list is
+    exhausted, the remaining elements of the other list are appended.
+
+    Args:
+        list1: A sorted list of comparable elements.
+        list2: A sorted list of comparable elements.
+
+    Returns:
+        A new list containing all elements from both input lists in
+        non-decreasing order.
+
+    Examples:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+        >>> merge_sorted_lists([1, 1, 2], [1, 2, 3])
+        [1, 1, 1, 2, 2, 3]
+    """
+    result: List[T] = []
+    i, j = 0, 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from list1
+    while i < len(list1):
+        result.append(list1[i])
+        i
+
+(257 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.060s  decode 9.64 t/s
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. I need to:
+
+1. Use two pointers to iterate through both lists simultaneously
+2. Compare elements at each pointer and append the smaller one to the result
+3. Handle remaining elements after one list is exhausted
+4. Include proper docstring and type hints
+
+Let me write a clean, well-documented function.
+```python
+from typing import TypeVar, List
+
+T = TypeVar("T", bound=Comparable)
+from typing import Protocol
+
+
+class Comparable(Protocol):
+    def __lt__(self, other: object) -> bool: ...
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list in O(n) time.
+
+    Uses a two-pointer technique to compare the current elements of both
+    lists and appends the smaller one to the result. Once one list is
+    exhausted, the remaining elements of the other list are appended.
+
+    Args:
+        list1: A sorted list of comparable elements.
+        list2: A sorted list of comparable elements.
+
+    Returns:
+        A new list containing all elements from both input lists in
+        non-decreasing order.
+
+    Examples:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+        >>> merge_sorted_lists([1, 1, 2], [1, 2, 3])
+        [1, 1, 1, 2, 2, 3]
+    """
+    result: List[T] = []
+    i, j = 0, 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from list1
+    while i < len(list1):
+        result.append(list1[i])
+        i
+
+(257 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.8-35B-A3B-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.070 ± 0.014s  [min 3.060  max 3.080]
+  decode  t/s  : 9.694 ± 0.080  [min 9.637  max 9.750]  <- decode phase only
+  decode time  : 52.820 ± 0.435s  [min 52.512  max 53.128]
+  total  time  : 55.890 ± 0.421s  [min 55.593  max 56.188]
+  total   t/s  : 9.161 ± 0.069  [min 9.112  max 9.210]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.070s → 512 tok → decode 52.820s (9.69 t/s) → total 55.890s (9.16 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   376 tok  ttft 10.496s  decode 9.34 t/s
+
+The user is asking a classic relative motion problem. Let me work through this step by step.
+
+Two trains:
+- Train 1: leaves Chicago at 60 mph
+- Train 2: leaves NYC at 80 mph
+- They are 800 miles apart
+
+They're traveling toward each other, so their relative speed is 60 + 80 = 140 mph.
+
+Time to meet = distance / relative speed = 800 / 140 = 40/7 ≈ 5.71 hours
+
+Let me present this step by step.
+## Step-by-Step Solution
+
+**Step 1: Identify the given information**
+- Train A speed = 60 mph
+- Train B speed = 80 mph
+- Distance between them = 800 miles
+
+**Step 2: Determine relative speed**
+Since they're traveling **toward each other**, their speeds add:
+
+$$60 + 80 = 140 \text{ mph}$$
+
+**Step 3: Calculate time to meet**
+
+$$\text{Time} = \frac{\text{Distance}}{\text{Relative Speed}} = \frac{800}{140} = \frac{40}{7} \approx 5.71 \text{ hours}$$
+
+**Step 4: Convert to hours and minutes**
+
+$$0.71 \times 60 \approx 43 \text{ minutes}$$
+
+---
+
+## ✅ Answer: They meet after **5 hours and 43 minutes**.
+
+> **Note:** The cities (Chicago and NYC) are actually ~790 miles apart, so 800 miles is a reasonable approximation for this problem.
+
+(198 words, 376 tokens)
+
+── run 2/2   376 tok  ttft 11.090s  decode 9.17 t/s
+
+The user is asking a classic relative motion problem. Let me work through this step by step.
+
+Two trains:
+- Train 1: leaves Chicago at 60 mph
+- Train 2: leaves NYC at 80 mph
+- They are 800 miles apart
+
+They're traveling toward each other, so their relative speed is 60 + 80 = 140 mph.
+
+Time to meet = distance / relative speed = 800 / 140 = 40/7 ≈ 5.71 hours
+
+Let me present this step by step.
+## Step-by-Step Solution
+
+**Step 1: Identify the given information**
+- Train A speed = 60 mph
+- Train B speed = 80 mph
+- Distance between them = 800 miles
+
+**Step 2: Determine relative speed**
+Since they're traveling **toward each other**, their speeds add:
+
+$$60 + 80 = 140 \text{ mph}$$
+
+**Step 3: Calculate time to meet**
+
+$$\text{Time} = \frac{\text{Distance}}{\text{Relative Speed}} = \frac{800}{140} = \frac{40}{7} \approx 5.71 \text{ hours}$$
+
+**Step 4: Convert to hours and minutes**
+
+$$0.71 \times 60 \approx 43 \text{ minutes}$$
+
+---
+
+## ✅ Answer: They meet after **5 hours and 43 minutes**.
+
+> **Note:** The cities (Chicago and NYC) are actually ~790 miles apart, so 800 miles is a reasonable approximation for this problem.
+
+(198 words, 376 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.8-35B-A3B-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 376.000 ± 0.000  [min 376.000  max 376.000]
+  TTFT         : 10.793 ± 0.420s  [min 10.496  max 11.090]
+  decode  t/s  : 9.255 ± 0.114  [min 9.174  max 9.336]  <- decode phase only
+  decode time  : 40.630 ± 0.501s  [min 40.276  max 40.984]
+  total  time  : 51.423 ± 0.921s  [min 50.772  max 52.074]
+  total   t/s  : 7.313 ± 0.131  [min 7.221  max 7.406]  <- incl. prefill latency
+  PIPELINE     : TTFT=10.793s → 376 tok → decode 40.630s (9.25 t/s) → total 51.423s (7.31 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Qwen3.8-35B-A3B-Q5_K_M TTFT=5.419333s tokens=445.000000 decode_s=46.507667s decode_tps=9.550333 total_s=51.927000s total_tps=8.565667 runs_ok=6 status=ok

@@ -1,0 +1,55 @@
+{
+  "hardware": {
+    "cpu": "13th Gen Intel Core i7-1365U",
+    "physical_cores": 10,
+    "logical_cpus": 12,
+    "memory_gib": 61,
+    "swap_gib": 15,
+    "gpu": {
+      "name": "Intel Iris Xe Graphics (RPL-U)",
+      "type": "integrated",
+      "vendor_id": "0x8086",
+      "device_id": "0xa7a1",
+      "driver": "Intel open-source Mesa driver",
+      "driver_info": "Mesa 26.2.4-1ubuntu1~26.04.1",
+      "api_version": "1.4.354",
+      "driver_version": "26.2.4"
+    }
+  },
+  "software": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "vulkan_instance_version": "1.4.341",
+    "ocak_version": "v0.9.0",
+    "ocak_commit": "68f84bd8fc7405d7e097debc6383a39dda4b3807",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "observed_envelope": {
+    "package_power_w_range_across_models": [
+      15.8,
+      19.6
+    ],
+    "maximum_package_temperature_c_range_across_models": [
+      83.0,
+      91.0
+    ],
+    "failed_runs": 0,
+    "gpu_hang_or_device_lost_events_observed": 0
+  },
+  "anomalies": [
+    {
+      "model": "nemotron-3-nano",
+      "description": "Drift monitor GPU current-frequency sensor anomaly: gt_cur_mean=26 MHz, gt_act=n/a; benchmark status remained OK."
+    }
+  ],
+  "privacy": {
+    "excluded": [
+      "hostnames",
+      "usernames",
+      "device UUIDs",
+      "serial numbers",
+      "private absolute paths"
+    ],
+    "path_normalization": "the model directory is represented as ./models"
+  }
+}
