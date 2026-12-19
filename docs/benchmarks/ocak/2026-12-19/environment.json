@@ -6,7 +6,7 @@
     "memory_gib": 61,
     "swap_gib": 15,
     "gpu": {
-      "name": "Intel Iris Xe Graphics (RPL-U)",
+      "name": "Intel(R) Iris(R) Xe Graphics (RPL-U)",
       "type": "integrated",
       "vendor_id": "0x8086",
       "device_id": "0xa7a1",
@@ -34,12 +34,13 @@
       91.0
     ],
     "failed_runs": 0,
-    "gpu_hang_or_device_lost_events_observed": 0
+    "gpu_hang_or_device_lost_events_observed": null,
+    "gpu_hang_review": "not independently re-checked by this publisher; summary.csv contains no failed runs"
   },
   "anomalies": [
     {
       "model": "nemotron-3-nano",
-      "description": "Drift monitor GPU current-frequency sensor anomaly: gt_cur_mean=26 MHz, gt_act=n/a; benchmark status remained OK."
+      "description": "Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=26MHz, gt_act=n/aMHz; benchmark status remained OK."
     }
   ],
   "privacy": {

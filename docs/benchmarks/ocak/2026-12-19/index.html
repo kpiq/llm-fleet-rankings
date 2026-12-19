@@ -28,9 +28,9 @@ a { color: #1d4ed8; }
 <div class="subtitle">11 native-Vulkan GGUF models · 2026-12-19 · Intel Iris Xe integrated GPU · 6 measured runs per model</div>
 <div class="legend">
 <strong>Purpose:</strong> reproducible upstream diagnostics for <a href="https://github.com/Mechres/ocak">Ocak</a>,
-not a quality ranking. Every model completed all six runs (three prompts × two runs) with one warmup request per prompt.
+not a quality ranking. Every model completed all 6 runs (3 prompts × 2 runs) with one warmup request per prompt.
 <br><strong>Configuration:</strong> Ocak v0.9.0, commit <code>68f84bd8fc7405d7e097debc6383a39dda4b3807</code>,
-native Vulkan on GPU 0, context 16384, seed 42, temperature 0, 512-token cap, 60 s inter-model cooldown.
+native Vulkan on GPU 0, context 16384, seed 42, temperature 0.0, 512-token cap, 60 s inter-model cooldown.
 See <a href="config.json">config.json</a> for effective per-model settings and <a href="environment.json">environment.json</a> for hardware/driver details.
 </div>
 <h2>Model-level results</h2>
@@ -65,8 +65,8 @@ The <code>logs/</code>, <code>drift/</code> and <code>turbostat/</code> director
 The raw client label <code>backend: llama [CPU]</code> is a generic endpoint/proc-metadata label, not the actual engine or device; the measured engine is Ocak native Vulkan on GPU 0.
 Throughput measures emitted tokens, including reasoning tokens where applicable, not answer quality or completed-answer throughput.</p>
 <p><strong>Observed conditions.</strong> Host maintenance services were paused during the sweep and restored afterwards; transparent hugepages were set to <code>never</code> and the CPU governor to <code>powersave</code>.
-Package power averaged 15.8–19.6 W across models and maximum package temperature stayed at 83–91 °C. No failed runs, GPU hangs or device-lost events were observed.
-<span class="warn">The nemotron-3-nano drift monitor reported anomalous GPU-frequency sensor values (gt_cur_mean=26 MHz, gt_act=n/a), although all six runs succeeded.</span></p>
+Package power averaged 15.8–19.6 W across models and maximum package temperature stayed at 83–91 °C. No failed runs were recorded in summary.csv; kernel-log GPU-hang/device-lost review is outside this publisher.
+<span class="warn">Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=26MHz, gt_act=n/aMHz; benchmark status remained OK.</span></p>
 <p><strong>Privacy.</strong> This is the single canonical sanitized publication used locally and publicly. Private paths are normalized to <code>./models</code>; hostnames, usernames, process IDs, device UUIDs and serial numbers are excluded. The private raw sweep remains separate and unchanged.</p>
 </div>
 </body>
