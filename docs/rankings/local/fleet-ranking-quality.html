@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Ranking — Quality x Speed</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       margin: 2rem; background: #fff; color: #222; }
+h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+h2 { font-size: 1rem; font-weight: normal; color: #555; margin-top: 0; }
+table { border-collapse: collapse; width: 100%; max-width: 1480px; font-size: 0.85rem; }
+th { text-align: left; padding: 0.5rem; border-bottom: 2px solid #333;
+      white-space: nowrap; font-size: 0.8rem; }
+td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:hover { background: #f0f4ff; }
+.legend { margin: 1rem 0; padding: 0.75rem; background: #f8f9fa;
+           border-radius: 6px; font-size: 0.85rem; }
+.footer { margin-top: 1.5rem; font-size: 0.85rem; color: #777; }
+.recovered { color: #16a34a; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Fleet Ranking — Composite Quality x Speed</h1>
+<h2>Table 1: one winning variant per model family, sorted by quality composite descending (★ is the tier badge), then best speed descending</h2>
+<div class="legend">
+<b>★★★★★</b> &gt;=80  <b>★★★★</b> 70-79  <b>★★★</b> 60-69
+<b>★★</b> 50-59  <b>★</b> &lt;50  <b>—</b> data pending
+| Stars = composite of MMLU-Pro, GPQA, AIME, LiveCodeBench, HumanEval+
+| Faster device shows t/s; slower shows % delta.
+| <b>Threshold:</b> models with composite &lt; 70 (below ★★★★) are archived.
+| <b>Context:</b> deployed context window in tokens (per-request max output is separate).
+| <b class="recovered">GPU Regression Recovery:</b> +1064% (gemma4-26b-gpu 0.67 → 7.802 t/s)
+</div>
+<table>
+<thead>
+<tr>
+  <th style="min-width:11rem">Model</th> <th>★</th> <th>Score</th>
+  <th style="min-width:8rem">Strengths</th> <th>Ctx</th>
+  <th>MMLU-Pro</th> <th>GPQA</th> <th>AIME</th>
+  <th>LiveCB</th> <th>HumanEval+</th>
+  <th>CPU</th> <th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Ornith-1.5-35B-A3B APEX-MTP Compact</strong><br><span style="font-size:0.75rem;color:#777">Ornith-1.5-35B-A3B APEX-MTP (native MTP layer). Only measured benchmark cells are used (estimates never enter composites): GPQA Diamond 89.2 (ornith-ai official model card), HumanEval pass@1 92.5 (r0b0tlab 200-question suite, greedy, thinking-off, n=40 — thin, ±5-11pp). Composite provisional (2/5 measured). Not in composite — vendor/estimate values, corroboration only: MMLU-Pro 84.9±2.5 (benchgap estimate, 2026-11-13) / 81.2 measured on another stack (thinking on, different quant+runtime); LiveCodeBench v6 89.7±1.7 (benchgap estimate); SWE-Bench Verified 79, Terminal-Bench 2.1 67.8/68.5 (official card, outside 5-set); AIME not directly measured (HLE 25.6/33.4). Added 2026-11-13. Oct-12/13: CPU 11.313 / GPU 8.910 (6-run); MTP head native but dormant in serving.</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">90.8</td>
+  <td style="font-size:0.85rem">reasoning, coding, tool calling, long context</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">89.2</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">92.5</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">13.616</td>
+  <td style="text-align:right;font-family:monospace">−13.4%</td>
+</tr>
+<tr>
+  <td><strong>Qwen3.6-35B-A3B (UD-Q5_K_M, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Scores are the official Qwen base-model card (HF Qwen/Qwen3.6-35B-A3B); UD quant assumed ~parity (Reasoned, not re-measured). AIME26 (latest year). Vision-enabled via mmproj. Oct-3: CPU 6.560; Oct-11: CPU 8.513 / GPU 7.216 (6 runs).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">86.1</td>
+  <td style="font-size:0.85rem">reasoning, coding, agentic, multimodal</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">85.2</td>
+  <td style="text-align:center">86.0</td>
+  <td style="text-align:center">92.7</td>
+  <td style="text-align:center">80.4</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">9.660</td>
+  <td style="text-align:right;font-family:monospace">−11.3%</td>
+</tr>
+<tr>
+  <td><strong>Gemma 4 26B-A4B (Ud-Q4_K_XL)</strong><br><span style="font-size:0.75rem;color:#777">QAT-optimized quant. MoE 4B active / 26B total. Thinking mode. Source: Hugging Face / arXiv:2607.02770. Oct-3: CPU 11.249 (cool-run high; band 9.64-11.25) / GPU 8.124. Q4-vs-Q5 head-to-head (text-only): GPU parity (Q4 6.198 vs Q5 6.320, ±2.5% noise, desktop contention present); CPU Q4 7.577 vs Q5 6.932 (+9.3%). Text quality at parity, math correct both. Verdict: Q4 dominates this MoE on speed with no observed quality cost (Q5 fidelity edge remains theory, unmeasured). QAT-incumbent quality check 2026-10-13: identical correctness across both challengers, same planning-outline style, verbosity within run variance. No evidence of QAT inferiority; QAT stays the serving pick. Oct-11 fleet row: GPU 8.689 (18 runs); CPU initial bench failed due to a local port-configuration mismatch (not a serving regression); retry succeeded: 10.888 decode — canonical cell stays Oct-3 11.249 (6-run) until a fuller run lands. GPU recovered from a Sep-20 warmup failure.</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">82.6</td>
+  <td style="font-size:0.85rem">reasoning, multimodal, MoE efficiency</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">82.6</td>
+  <td style="text-align:center">82.3</td>
+  <td style="text-align:center">88.3</td>
+  <td style="text-align:center">77.1</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">16.196</td>
+  <td style="text-align:right;font-family:monospace">−24.0%</td>
+</tr>
+<tr>
+  <td><strong>Nemotron 3.5 Lightning 30B-A3B (Ud-Q5_K_M)</strong><br><span style="font-size:0.75rem;color:#777">Mamba-2 + MoE 3B active / 30B total. Agentic execution layer. OpenMDW-1.1. Source: NVIDIA model card / NIM (BF16). Oct-11: CPU 9.431 (18 runs) / GPU 8.558 (6 runs).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★</td>
+  <td style="text-align:center;font-weight:bold">78.7</td>
+  <td style="font-size:0.85rem">agentic coding, tool calling, instruction following, long context</td>
+  <td style="text-align:center">65536</td>
+  <td style="text-align:center">81.94</td>
+  <td style="text-align:center">75.44</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace">−7.3%</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">10.138</td>
+</tr>
+<tr>
+  <td><strong>Nemotron 3 Nano 4B</strong><br><span style="font-size:0.75rem;color:#777">Strong reasoning at 3B active params. Open model. Plain (non-SYCL) and SYCL variants tied (CPU 7.568 vs 7.573, GPU 8.404 vs 8.379); best shown. Oct-11: CPU 9.874 / GPU 7.408 (6 runs).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★</td>
+  <td style="text-align:center;font-weight:bold">77.2</td>
+  <td style="font-size:0.85rem">reasoning, math, instruction following, long context</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">78.3</td>
+  <td style="text-align:center">73.0</td>
+  <td style="text-align:center">89.1</td>
+  <td style="text-align:center">68.3</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">10.970</td>
+  <td style="text-align:right;font-family:monospace">−4.4%</td>
+</tr>
+<tr>
+  <td><strong>Granite 4.2 8B (Q4_K_M, IBM)</strong><br><span style="font-size:0.75rem;color:#777">Dense 8B, native 128K, built-in &lt;think&gt; CoT. Apache 2.0. Source: IBM official model card (HF ibm-granite/granite-4.2-8b). AIME25. Oct-11: CPU 5.840 / GPU 6.474 (18 runs).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★</td>
+  <td style="text-align:center;font-weight:bold">74.5</td>
+  <td style="font-size:0.85rem">reasoning, coding, tool calling, long context</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">74.04</td>
+  <td style="text-align:center">64.14</td>
+  <td style="text-align:center">86.67</td>
+  <td style="text-align:center">73.24</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace">−20.3%</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">7.218</td>
+</tr>
+<tr>
+  <td><strong>Nemotron 3 Omni 30B-A3B (Q8_0)</strong><br><span style="font-size:0.75rem;color:#777">Multimodal version of Nano. Vision + audio + text. Open. Oct-11: GPU 8.366 (6 runs); CPU still un-benched.</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★</td>
+  <td style="text-align:center;font-weight:bold">73.7</td>
+  <td style="font-size:0.85rem">multimodal, document understanding, GUI agent</td>
+  <td style="text-align:center">65536</td>
+  <td style="text-align:center">77.3</td>
+  <td style="text-align:center">72.2</td>
+  <td style="text-align:center">82.1</td>
+  <td style="text-align:center">63.2</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">10.082</td>
+</tr>
+<tr>
+  <td><strong>Qwen3.8-35B-A3B (Q5_K_M, empero distill)</strong><br><span style="font-size:0.75rem;color:#777">Qwen3.6-arch (GDN MoE, 3B active) distilled on Qwen3.8 teacher traces — NOT true 3.8. Vendor self-eval (lm-eval-harness, bf16): MMLU 83.4 vs 83.8 base (noise), ARC-C acc 0.582/acc_norm 0.591 (+3.4/+4.4), ARC-E acc 0.830/acc_norm 0.766 (+1.1/+4.8). llm-bench.io (Tier-4, LLM-judge, Q6_K on 2x 7900 XTX, 2 runs): overall 83.6, Code 76.9. oMLX: LiveCodeBench 82.0% (100/1054, thinking, MTP). GPQA Diamond 61.11 (flexible-extract, n=198, ±3.47%) measured locally 2026-11-28/29 via lm-eval (temp 0.6, max_gen_toks 2048, ~10.5h). Strict-match 13.64% (structurally low — model answers Correct Answer: (X)). MMLU Pro 73.14 (custom-extract, n=700, 50 per subject, ±1.62%) measured 2026-11-29 via lm-eval (temp 0.6, max_gen_toks 512, ~5h). Subset metric — not a full benchmark. Composite 67.13 (2/5 measured) → *** (Capable); provisional. Speed Nov-28: GPU 9.506 / CPU+MTP 12.691 (6-run).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★</td>
+  <td style="text-align:center;font-weight:bold">67.1</td>
+  <td style="font-size:0.85rem">reasoning, coding, agentic, long context</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">73.14</td>
+  <td style="text-align:center">61.11</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">12.925</td>
+  <td style="text-align:right;font-family:monospace">−26.8%</td>
+</tr>
+<tr>
+  <td><strong>Gemma 3 4B IT (UD-Q4_K_XL, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Scores from the official Gemma 3 model card (Google DeepMind, arXiv:2503.19786, IT 4B column): MMLU-Pro 43.6 (0-shot), GPQA Diamond 30.8 (0-shot), LiveCodeBench 12.6 (0-shot), HumanEval 71.3 (0-shot). AIME not reported by the lab for IT models (omitted, not counted as zero). Composite 39.6 (4/5 measured) → * (Basic). Unsloth UD-Q4_K_XL quant; quant assumed ~parity (not re-measured). Text-only serving (mmproj present, unwired). Speed Nov-28: CPU 13.201 / GPU 10.554 (6 runs, rotate prompts, seed 42). Added 2026-11-28.</span></td>
+  <td style="text-align:center;font-size:1.1rem">★</td>
+  <td style="text-align:center;font-weight:bold">39.6</td>
+  <td style="font-size:0.85rem">reasoning, coding, multimodal, instruction following</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">43.6</td>
+  <td style="text-align:center">30.8</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">12.6</td>
+  <td style="text-align:center">71.3</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">12.122</td>
+  <td style="text-align:right;font-family:monospace">−5.9%</td>
+</tr>
+</tbody>
+</table>
+
+<h2 style="margin-top:2.5rem">Table 2 — superseded, archived and data-pending variants (descending by the same criteria)</h2>
+<div class="legend">
+Every variant that did <b>not</b> take its family's main-table slot appears here: duplicate quantizations of a family whose winner is in
+Table 1, archived prefixes, and prefixes still lacking a full quality composite. Ordering matches Table 1 (archived last →
+stars desc → best speed desc), so a family's runner-up sits under the same criteria that beat it.
+<br><b>†</b> marks speeds measured in a <b>partial</b> sweep: real measurements at the stated run count, but not a full-fleet sweep, so they do
+<b>not</b> enter the canonical ranking and are kept separate from full-sweep results. This edition includes them so newer variants can be
+judged against their parents before the next full sweep.
+<br><b>No inheritance:</b> a new quantization does not inherit its sibling's quality scores — data-pending stays data-pending until independent
+measured results exist, which is why these variants cannot hold a main-table row however fast they measure.
+</div>
+<table>
+<thead>
+<tr>
+  <th style="min-width:11rem">Model</th> <th>★</th> <th>Score</th>
+  <th style="min-width:8rem">Strengths</th> <th>Ctx</th>
+  <th>MMLU-Pro</th> <th>GPQA</th> <th>AIME</th>
+  <th>LiveCB</th> <th>HumanEval+</th>
+  <th>CPU</th> <th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr style="opacity:.6">
+  <td><strong>Qwen3.8-27B (Q5_K_M, bartowski, true 3.8)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>Qwen3.8 27B</b> · archived — historical record only</span><br><span style="font-size:0.75rem;color:#777">True-origin Qwen3.8 dense 27B. Scores are the official Qwen card (GPQA-D 89.2, LCB-v6 90.3 → 2/5 composite, provisional). Card also claims HLE 30.8, TB-2.1 73.0, SWE-Pro 61.7 (outside the 5-set). Speed Oct-9 (2 runs): CPU 2.108 +MTP vs 1.775 plain (+0.33, below 0.5 floor); GPU 1.699 +MTP vs 1.508 plain (+0.19) — MTP neutral, model below fleet bar. Retired 2026-11-17 — retained as an audit record only, not a recallable option.</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">89.8</td>
+  <td style="font-size:0.85rem">reasoning, coding, multimodal</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">89.2</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">90.3</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+  <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+</tr>
+<tr style="opacity:.6">
+  <td><strong>Ornith-1.5-35B-A3B (Q4_K_M, bartowski)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>Ornith-1.5 35B-A3B</b> · superseded by APEX-MTP · best 11.868 vs 13.616 t/s (−12.8% slower)</span><br><span style="font-size:0.75rem;color:#777">Retired 2026-12-02 — retained as an audit record only, not a recallable option. Speed from the Nov-28 full sweep: CPU 11.868 / GPU 9.248 (6 runs). Quality: single-benchmark composite (GPQA-D only, 1/5) — star rating provisional. Vendor card also claims SWE-bench Verified 79, Terminal-Bench 2.1 67.8/68.5 (outside the 5-set). Source: ornith-ai model card. Text-only (mmproj present, unwired).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">89.2</td>
+  <td style="font-size:0.85rem">coding, agentic, reasoning, tool calling</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">89.2</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;font-weight:bold">11.868</td>
+  <td style="text-align:right;font-family:monospace">−22.1%</td>
+</tr>
+<tr style="opacity:.6">
+  <td><strong>Qwen3.6-35B-A3B (UD-Q4_K_XL, Unsloth)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>Qwen3.6 35B-A3B</b> · superseded by UD-Q5_K_M</span><br><span style="font-size:0.75rem;color:#777">Scores are the official Qwen base-model card (HF Qwen/Qwen3.6-35B-A3B); UD quant assumed ~parity (Reasoned, not re-measured). AIME26 (latest year). Vision-enabled via mmproj. Oct-3: CPU 6.880; Oct-11: CPU 8.759 / GPU 6.957 (6 runs).</span></td>
+  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+  <td style="text-align:center;font-weight:bold">86.1</td>
+  <td style="font-size:0.85rem">reasoning, coding, agentic, multimodal</td>
+  <td style="text-align:center">131072</td>
+  <td style="text-align:center">85.2</td>
+  <td style="text-align:center">86.0</td>
+  <td style="text-align:center">92.7</td>
+  <td style="text-align:center">80.4</td>
+  <td style="text-align:center">—</td>
+  <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+  <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+</tr>
+</tbody>
+</table>
+<div class="footer">
+<b>Run provenance (2026-12-17):</b> Table 1 speed cells come from the full-fleet December 2026 sweep
+(6 runs per cell: 3 prompts × 2, rotating prompts, seed 42), across 17 of 19 cells on one dominant
+llama.cpp build and the remaining two on the prior Nov-28 build. Table 2 lists archived, superseded and
+data-pending variants; speeds shown are from the same or prior full sweeps unless marked † (partial
+sweep, kept separate from canonical results).
+<br>
+<b>Archived / superseded models:</b> Early-2026 fleet configurations superseded by newer variants
+(Gemma 4 12B/26B QAT, Gemma 4 E4B, Granite 4.1 8B, Mistral Small 3.2 24B, Qwen3-Coder-Next,
+Qwopus 35B, Qwen3.6 35B-A3B UD-Q6_K_XL, Ornith 1.0 35B, Qwythos 9B, Qwable 9B);
+DeepSeek-R1-Distill-Qwen-7B (composite 47.4, ★) removed 2026-09-20 for scoring below the archive
+threshold; Muse Glimmer 30B (2.134 / 1.677 t/s CPU/GPU) retired 2026-11-17; additional prefixes retired
+in the late-2026 fleet size-control pass. Retired rows are kept only as historical audit records.
+<br>
+<b>Quality sources (refreshed 2026-09-20):</b> Official model cards, arXiv technical reports,
+RankedAGI aggregator. Gemma 4 from arXiv:2607.02770. DeepSeek-R1-Distill-Qwen-7B from DeepSeek-R1
+arXiv:2501.12948 (GPQA Diamond 49.1, AIME 2024 55.5, LiveCodeBench 37.6; MMLU-Pro / HumanEval+ not
+published for the distill). Nemotron 3.5 Lightning from NVIDIA model card (MMLU-Pro 81.94, GPQA
+Diamond 75.44). Granite 4.2 8B/3B from the IBM official model card (HF ibm-granite/granite-4.2-8b:
+8B MMLU-Pro 74.04 / GPQA 64.14 / AIME25 86.67 / LiveCodeBench v6 73.24; 3B 67.84 / 54.80 / 78.33 /
+69.71). Qwen3.6-35B-A3B from the official Qwen model card (HF Qwen/Qwen3.6-35B-A3B: MMLU-Pro 85.2 /
+GPQA 86.0 / AIME26 92.7 / LiveCodeBench v6 80.4) — applied to both Unsloth UD quants as a
+quant-parity assumption, not re-measured. Ornith-1.5-35B-A3B from the ornith-ai model card (GPQA
+Diamond 89.2 only; single-benchmark composite, star rating provisional).
+<br>
+<b>Speed (llama.cpp, SYCL/oneAPI):</b> canonical cells from the Dec-17 full-fleet sweep (17/19
+cells on the dominant llama.cpp build, other two on the prior Nov-28 build); 6 runs/cell
+(3 prompts × 2, rotate prompts, seed 42; oneAPI 2026.2). Prior full sweep: Nov-28. Serving-config
+note: Gemma 4 CPU keeps MTP (+34% vs plain); GPU uses plain decode (ngram −2.7%, ncmoe(20) −22%).
+Per-run token counts vary by model; deployed context is per model (Ctx column). Nano plain (non-SYCL)
+twins tied with SYCL; best shown. Omni CPU still un-benched.
+<br>
+<b>Speed (OVMS, 2026-10-03 sweep, ok rows):</b>
+qwen3.6-35b-a3b-int4-cpu 7.824, gpt-oss-20b-int8-cpu 7.528,
+gemma4-12b-it-qat-int4 gpu 5.493 / cpu 2.810, muse-glimmer-30b-int4-gpu 2.770,
+qwen3.8-27b-int4 gpu 2.928 / cpu 1.691, -int8 gpu 1.585 / cpu 1.037.
+Failed OVMS runs (model_missing / not_ready) are treated as errors, not measurements.
+<br>
+<b>GPU Regression Recovery:</b>
+Period: Jun 15 – Jul 12, 2026. Affected: MoE + reasoning + long context (≥64K).
+Fix: LLAMA_ARG_BATCH=1024, LLAMA_ARG_THINK_BUDGET=3072, LLAMA_ARG_CONTEXT_SHIFT=0.
+Recovery: gemma4-26b-gpu 0.67 → 7.802 t/s (+1064%). All MoE + reasoning + long context models recovered.
+<br>
+<b>Configuration Note:</b>
+All MoE reasoning models include BATCH=1024, THINK_BUDGET=3072, CONTEXT_SHIFT=0.
+</div>
+<h2 style="margin-top:2rem">Appendix A — Oct-11 answer-quality audit (bench text review)</h2>
+<p style="font-size:0.85rem;color:#555;margin:.3rem 0 .8rem">Historical record — captured 2026-10-11 on the then-current fleet. Rows marked <span style="color:#b91c1c">retired</span> describe models whose envs and weights were removed 2026-11-17; their text stays here as the audit trail, not as a live option.</p>
+<div class="legend">
+<b>Scope:</b> all Oct-11 bench texts (18-run rows plus CPU redo and 6-run rows):
+29 instances, 3 prompts each (quantum explainer / merge-sorted-lists with docstring+type hints / two-train meeting).
+Gemma 4 26B-A4B CPU excluded (bench failed, zero runs). CPU/GPU twins grouped unless divergent.
+Reviews are Supported/Reasoned per-instance spot reads backed by scripted feature extraction (word/token counts,
+<code>&lt;think&gt;</code> tags, preamble markers, code-block presence, math-answer numerals) — not an external benchmark.
+<br><b>Leakage scale:</b> L0 none · L1 stylistic opener ("Okay, the user…") · L2 planning preamble
+("The user wants…", "Here's a thinking process", draft outlines) · L3 raw chain-of-thought (<code>&lt;think&gt;</code>).
+<br><b>Benchmark caveat:</b> <code>tokens_avg</code>/<code>decode_tps</code> count everything the server emitted,
+so L2/L3 models' speeds understate their usable-answer rate. Rankings above are speed-of-emission, not speed-of-answer.
+</div>
+<table>
+<thead><tr><th>Model</th><th>P1 quantum</th><th>P2 code</th><th>P3 math</th><th>Leakage</th><th>Overall</th></tr></thead>
+<tbody>
+<tr><td><strong>Gemma 3 4B (UD-Q4_K_XL)</strong></td><td>Concise (~245 words), accurate, no preamble</td><td>Correct two-pointer + docstring + hints + error handling + explanation; 408–451 words</td><td>Correct 5.71h all 6+6 runs</td><td>L0</td><td><b>Exemplary</b> — cleanest instruction following in the sweep</td></tr>
+<tr><td><strong>Gemma 4 26B-A4B (UD-Q4_K_XL, GPU only)</strong></td><td>Correct but planning outline emitted as bullets ("Constraint 1/2", "Drafting Paragraph 1"); ~766 words</td><td>Correct, 765 words / 1612 tok — verbose</td><td>Correct 5.71h all runs</td><td>L2</td><td><b>Good, verbose</b> — CPU twin bench_failed, no CPU text to judge</td></tr>
+<tr><td><strong>Granite 4.2 3B (Q8_0)</strong> <span style="color:#b91c1c">(retired 2026-11-17)</span></td><td>Correct; "Okay, the user asked…" opener; 355–415 words</td><td>Correct two-pointer with doctests; includes visible alignment boilerplate ("We must follow guidelines: no disallowed content. It's fine.")</td><td>Correct 5.71h; very verbose (~1200 words)</td><td>L1 + boilerplate</td><td><b>Good</b> — boilerplate line should be suppressed prompt-side</td></tr>
+<tr><td><strong>Granite 4.2 8B (Q4_K_M)</strong></td><td>Correct; same L1 opener; ~400 words</td><td>Correct (1112/898 words incl. explanation)</td><td>Correct 5.71h with full derivation; very verbose (~1000–1450 words, ~2500 tok)</td><td>L1</td><td><b>Good, verbose</b> — math pedagogy thorough but 7× minimal</td></tr>
+<tr><td><strong>Granite 4.2 8B (Q5_K_M, unranked)</strong></td><td>Same family behavior as Q4_K_M twin (~393–513 words)</td><td>Correct (632–803 words)</td><td>Correct 5.71h all runs; verbose (~1200–1400 words)</td><td>L1</td><td><b>Good, verbose</b> — family-consistent</td></tr>
+<tr><td><strong>Llama 3.1 8B (UD-Q4_K_XL, CPU only)</strong></td><td>Concise, accurate, deterministic (309 words ×6 identical)</td><td>Terse but correct (169 words)</td><td><b>Systematically wrong on all 6 runs:</b> catch-up model (80t−60t=800 → 40h) instead of approach model (140t=800 → 5.71h); invented noon departure to support it</td><td>L0</td><td><b>Failed (P3)</b> — determinism reproduces the error exactly; needs a re-test post-prompt-fix, not a re-bench</td></tr>
+<tr><td><strong>Nemotron 3.5 Lightning 30B-A3B (UD-Q5_K_M)</strong></td><td>Correct; "Here's a thinking process" preamble every run (~805–860 words)</td><td>Correct (734–852 words)</td><td>Correct 5.71h all runs</td><td>L2</td><td><b>Good, overhead</b> — ~2× token cost vs concise peers for equal correctness</td></tr>
+<tr><td><strong>Nemotron 3 Nano 4B</strong></td><td>Correct, concise (253–308 words) after one-line preamble</td><td>Correct (313–316 words)</td><td>Correct 5.71h</td><td>L1–L2 borderline</td><td><b>Good</b> — best token economy among reasoning models</td></tr>
+<tr><td><strong>Nemotron 3 Omni 30B-A3B (Q8_0, GPU only)</strong></td><td>Correct, concise (~280 words) after one-line preamble</td><td>Correct (464 words)</td><td>Correct 5.71h</td><td>L1–L2 borderline</td><td><b>Good</b> — CPU still un-benched</td></tr>
+<tr><td><strong>Ornith 1.5 35B-A3B (Q4_K_M)</strong></td><td>Correct (~410–425 words) after "The user wants…" preamble</td><td>Correct (574–800 words)</td><td>Correct 5.71h (~820 words with derivation)</td><td>L2</td><td><b>Good</b> — preamble is the only deduction</td></tr>
+<tr><td><strong>Ornith 1.5 APEX-MTP Compact</strong></td><td>Correct (~460–480 words) after preamble</td><td>Correct (792–887 words)</td><td>Correct conclusion but <b>overthinks the premise</b> (~1972 words CPU): disputes travel direction, cites real Chicago–NYC road/straight-line distances, treats wording as trick question before computing 5.71h</td><td>L2 + overthinking</td><td><b>Good, overcautious</b> — premise second-guessing costs 5× tokens on ambiguous prompts</td></tr>
+<tr><td><strong>Phi-4-mini-reasoning (UD-Q4_K_XL)</strong></td><td>Correct content wrapped in raw <code>&lt;think&gt;</code> chains (~600 words)</td><td><b>CPU: degenerate think-loop</b> — doubts O(m+n)≡O(n), never delivers a final function, hits the 8192-token cap both runs. <b>GPU: delivers</b> correct function (1355 words, think tags included)</td><td>Correct 5.71h both twins (think tags included, ~1960–1995 words)</td><td>L3 (CPU critical)</td><td><b>Mixed: GPU usable, CPU P2 failed</b> — think-budget/early-exit tuning needed; do not serve CPU for code tasks as configured</td></tr>
+<tr><td><strong>Qwen3.6-35B-A3B (UD-Q4_K_XL and UD-Q5_K_M)</strong></td><td>Correct with "Here's a thinking process" preamble (~740–800 words)</td><td>Correct two-pointer; longest answers in sweep (1446–2017 words: full requirements analysis before code)</td><td>Correct 5.71h</td><td>L2</td><td><b>Good, verbose</b> — both quants behave identically; ~3–5× token overhead vs gemma3</td></tr>
+<tr><td><strong>Qwen3.8-35B-A3B (Q5_K_M, empero distill)</strong></td><td>Correct, moderate (~330 words) after preamble</td><td>Correct with doctests (378–428 words) — most economical MoE code answers</td><td>Correct 5.71h; <b>spec-mtp-cpu is best-in-sweep math exposition</b> (193 words, LaTeX steps, self-check 343+457=800)</td><td>L2 (mild)</td><td><b>Very good</b> — concise for its class</td></tr>
+<tr><td><strong>SmolLM3 3B (UD-Q4_K_XL, unranked)</strong> <span style="color:#b91c1c">(retired 2026-11-17)</span></td><td>Correct but rambly opener ("Okay, I need to…"); 604–833 words</td><td>Correct (981–1064 words)</td><td>Correct 5.71h (~1110–1220 words)</td><td>L1</td><td><b>Good, verbose</b> — fastest raw emitter (13.813 CPU) spends it on words</td></tr>
+<tr><td><strong>LFM2.5-24B-A2B (UD-Q5_K_XL, Liquid AI)</strong> <span style="color:#b91c1c">(retired 2026-11-17)</span></td><td>Correct but rambly opener ("Okay, so I need to figure out…"); 802–873 words</td><td>Correct two-pointer with docstring + type hints; 399–593 words</td><td>Correct 5.71h (~884–1008 words)</td><td>L1–L2</td><td><b>Good, verbose</b> — correct on all three tasks, P2 terse but complete</td></tr>
+</tbody>
+</table>
+<div class="footer">
+<b>Cross-model notes:</b> (1) No model produced unsafe, non-English, or truncated (cap-hit) output except Phi-4 CPU P2.
+(2) Code answers are uniformly the correct two-pointer merge; quality spread is entirely docs/verbosity, not algorithm choice.
+(3) Math spread is binary: every model converges on 5.71h except Llama 3.1 8B (40h, all runs) — a reasoning error, not sampling noise.
+(4) Verbosity ranking (P1 words, CPU): gemma3 ~245 / nano ~308 / qwen38 ~330–361 / granite ~355–393 / ornith ~410–479 / smollm3 ~833 / nemotron-lightning ~860 / qwen36 ~750 / gemma4-gpu ~766.
+</div>
+<h2 style="margin-top:2rem">Appendix B — Model routing matrix (answer-quality audit to use-case scores)</h2>
+<p style="font-size:0.85rem;color:#555;margin:.3rem 0 .8rem">Scores 1-5 (5 = best in category) derived from the Oct-11 answer-quality audit (Appendix A). Reasoned judgment, not measured benchmarks. Retired models shown for audit trail only. Use this matrix to route a task to the model whose strengths match.</p>
+<table>
+<thead><tr><th>Model</th><th>Concise Q&amp;A</th><th>Code gen</th><th>Math</th><th>General reasoning</th><th>Systems arch.</th><th>Token eff.</th><th>Cleanliness</th><th>Long-form</th><th>Total</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>Qwen3.8-35B-A3B (empero distill)</strong></td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">36</td><td style="font-size:0.8rem">L2 mild leakage. Most economical MoE code answers (378-428 words with doctests). Best-in-sweep math exposition. Agentic, coding, long context.</td></tr>
+<tr><td><strong>Gemma 3 4B</strong></td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">35</td><td style="font-size:0.8rem">L0 leakage. Concise, accurate, cleanest instruction following. Best all-rounder for user-facing output. 4B params limits complex architecture design.</td></tr>
+<tr><td><strong>Qwen3.6-35B-A3B</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">2</td><td style="text-align:center">3</td><td style="text-align:center">5</td><td style="text-align:center;font-weight:bold">32</td><td style="font-size:0.8rem">L2 leakage. Longest answers in sweep (1446-2017 words). Agentic, coding, long context. ~3-5x token overhead vs gemma3. Best for long-form explanation.</td></tr>
+<tr><td><strong>Nemotron 3.5 Lightning 30B-A3B</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">2</td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">31</td><td style="font-size:0.8rem">L2 leakage (preamble every run). Agentic coding, tool calling, instruction following, long context. Best for systems architecture and multi-step planning.</td></tr>
+<tr><td><strong>Nemotron 3 Nano 4B</strong></td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">31</td><td style="font-size:0.8rem">Best token economy among reasoning models. L1-L2 borderline leakage. Small (2.6G) but capable; holds the small-and-capable slot.</td></tr>
+<tr><td><strong>Nemotron 3 Omni 30B-A3B</strong></td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">31</td><td style="font-size:0.8rem">L1-L2 borderline. Multimodal (vision+audio+text), document understanding, GUI agent. CPU still un-benched.</td></tr>
+<tr><td><strong>Granite 4.2 8B (Q4_K_M)</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">30</td><td style="font-size:0.8rem">L1 leakage. Correct all tasks; math 7x minimal verbosity. Boilerplate line should be suppressed prompt-side. Tool calling + long context.</td></tr>
+<tr><td><strong>Gemma 4 26B-A4B</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">29</td><td style="font-size:0.8rem">L2 leakage (planning outline emitted). Verbose but correct. MoE 4B active / 26B total. CPU twin bench_failed — no CPU text.</td></tr>
+<tr><td><strong>Ornith 1.5 35B-A3B (APEX-MTP)</strong></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">28</td><td style="font-size:0.8rem">L2 + overthinking: disputes premise, cites real distances, 5x tokens on ambiguous prompts. Correct conclusion but overcautious.</td></tr>
+<tr><td><strong>Granite 4.2 8B (Q5_K_M)</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">30</td><td style="font-size:0.8rem">Retired 2026-11-28. Same family behavior as Q4_K_M twin.</td></tr>
+<tr><td><strong>Ornith 1.5 35B-A3B (Q4_K_M)</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">30</td><td style="font-size:0.8rem">L2 leakage (preamble). Reasoning, coding, tool calling, long context. Preamble is the only deduction. Retired 2026-12-02 — kept as an audit record only.</td></tr>
+<tr><td><strong>Granite 4.2 3B</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">3</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">4</td><td style="text-align:center;font-weight:bold">29</td><td style="font-size:0.8rem">Retired 2026-11-17. L1 + boilerplate line. Correct all tasks; very verbose math (~1200 words).</td></tr>
+<tr><td><strong>Llama 3.1 8B</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">5</td><td style="text-align:center">5</td><td style="text-align:center">2</td><td style="text-align:center;font-weight:bold">26</td><td style="font-size:0.8rem">L0, concise, deterministic — but systematically wrong on P3 (40h vs 5.71h). Determinism reproduces the error. Needs re-test post-prompt-fix.</td></tr>
+<tr><td><strong>SmolLM3 3B</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">25</td><td style="font-size:0.8rem">Retired 2026-11-17. L1 leakage. Rambly opener. Fastest raw emitter (13.813 CPU) spends it on words.</td></tr>
+<tr><td><strong>LFM2.5-24B-A2B</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td style="text-align:center">4</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">25</td><td style="font-size:0.8rem">Retired 2026-11-17. L1-L2 leakage. Rambly opener. Correct on all tasks.</td></tr>
+<tr><td><strong>Phi-4-mini-reasoning</strong> <span style="color:#b91c1c">(retired)</span></td><td style="text-align:center">2</td><td style="text-align:center">2</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td style="text-align:center;font-weight:bold">20</td><td style="font-size:0.8rem">Retired 2026-11-28. L3 raw CoT leakage. CPU P2 degenerate think-loop (hits 8192 cap). GPU usable. Do not serve CPU for code tasks.</td></tr>
+</tbody>
+</table>
+<div class="legend" style="margin-top:.8rem">
+<b>Routing guide:</b>
+Concise Q&amp;A / clean output -&gt; Gemma 3 4B (5/5, L0).
+Code gen -&gt; Gemma 3 4B or Qwen3.8 (5/5).
+Math -&gt; any live model except Llama 3.1 (failed P3).
+Token efficiency -&gt; Gemma 3 4B or Nemotron Nano (5/5).
+Long-form -&gt; Qwen3.6 (5/5) or Gemma 4 / Granite (4/5).
+Retired models shown for audit trail only.
+</div>
+</body>
+</html>
