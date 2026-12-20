@@ -13,6 +13,7 @@ when the repository is clean.
 """
 import csv
 import json
+import os
 import re
 import sys
 import zipfile
@@ -46,7 +47,11 @@ if not current.is_symlink():
 
 pat_email = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 pat_abs = re.compile(r'(?<![\w:/])/(?:opt|home|tmp|etc|usr|var|srv|mnt|run)/')
-pat_host = re.compile(r'\b(?:pswsd\w*|psnac\w*|ps1715|jj10)\b', re.I)
+# Host/user identifiers are private; supply them only through the local
+# environment when running the auditor privately. The published tool never
+# embeds fleet hostnames, usernames, or domain fragments.
+private_host_pattern = os.environ.get('LLM_FLEET_PRIVATE_HOST_PATTERN')
+pat_host = re.compile(private_host_pattern, re.I) if private_host_pattern else None
 pat_internal = re.compile(
     r'(?i)(?:\bops/|conf\.d|runbook|NEXT-SESSION|ranking-canonical|combined_benchmarks|'
     r'fleet-pick|ranking_common|EVAL-HARNESS|llama-cpp|system-ops|bench-sweep|'
@@ -93,7 +98,7 @@ for name, txt in texts.items():
         problems.append(f'{name}: email-like match {pat_email.findall(txt)[:5]}')
     if pat_abs.search(txt):
         problems.append(f'{name}: absolute path match {pat_abs.findall(txt)[:5]}')
-    if pat_host.search(txt):
+    if pat_host and pat_host.search(txt):
         problems.append(f'{name}: host/user match {pat_host.findall(txt)[:5]}')
     scan_txt = txt.replace('lm-eval-harness', 'lm-eval')
     if pat_internal.search(scan_txt):
