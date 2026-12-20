@@ -43,3 +43,8 @@ A/B comparison.
 - Rankings are point-in-time snapshots; benchmark scores and model availability
   change over time.
 - Licensed under [CC BY 4.0](LICENSE).
+
+## Repository tooling
+
+- `tools/audit_public.py` — privacy and integrity auditor for every tracked
+  text file and every XML payload inside the bundled XLSX files.
