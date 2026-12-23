@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cloud LLM Fleet Ranking — AAII v5.0.1 (Nov 2026)</title>
+<title>Cloud LLM Fleet Ranking — AAII v5.1 snapshot (Dec 2026)</title>
 <style>
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
        margin: 2rem; background: #fff; color: #222; }
@@ -28,11 +28,12 @@ tr:hover { background: #f0f4ff; }
 </style>
 </head>
 <body>
-<h1>Cloud LLM Fleet Ranking — AAII v5.0.1</h1>
+<h1>Cloud LLM Fleet Ranking — AAII v5.1 snapshot</h1>
 <h2>All cloud models accessible via opencode (google/*, nvidia/* NIM, opencode/* free tier) — ranked by Artificial Analysis Intelligence Index</h2>
 <div class="subtitle">
-Data as of <b>2026-11-10</b> from the live AA v5.0.1 leaderboard + model pages and provider
-model cards. Supersedes the July-2026 star-composite table.
+<b>2026-12-22 update:</b> research-handoff data added (Table 1, Table 2 additions). Text below describes the 2026-11-10 base.<br>
+Base data as of <b>2026-11-10</b> from the live AA v5.0.1 leaderboard + model pages and provider
+model cards. Supersedes the July-2026 star-composite table (prior edition preserved in git history).
 Speed columns omitted — cloud API latency varies by provider routing; AA's "cost per task" is
 shown instead.
 </div>
@@ -43,7 +44,7 @@ shown instead.
 launch vs today, M3.1-Flash 42→29, Step-5 44→29, Gemma-4-31B 39→4). <span class="warn">Do not
 mix launch-era numbers with current-page numbers</span>; this table uses current-page (v5.0.1)
 values only. "AAII (max/high …)" is the reasoning-effort variant where AA scores several.</p>
-<p><b>Claim classes</b> (claim classification):
+<p><b>Claim classes</b> (claim-classification policy):
 <span class="fa fa-V">V</span> Verified — live AA v5.0.1 page pulled 2026-11-10 ·
 <span class="fa fa-C">C</span> Corroborated — AA-run value from an aggregate page ·
 <span class="fa fa-E">E</span> Estimated — interpolated across adjacent generations, not
@@ -51,10 +52,20 @@ published ·
 <span class="fa fa-S">S</span> Self-reported — vendor-only, no independent run ·
 <span class="fa fa-U">U</span> Unscored / not comparable.</p>
 <p>Providers: Google (direct), NVIDIA NIM, opencode free tier. Local backends (llama.cpp,
-OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.html">local fleet ranking</a>.</p>
+OpenVINO) excluded — see <code>fleet-ranking-quality.html</code> (local edition, 2026-12-17 snapshot).</p>
 </div>
 
-<h2>Table 1 — General-purpose cloud LLMs, ranked by AAII (current-page values)</h2>
+<h2>Table 1 — General-purpose cloud LLMs, ranked by AAII v5.1 (research snapshot)</h2>
+<p class="legend"><span class="warn">Partly revalidated 2026-12-22.</span> In this table V = AAII checked against an Artificial Analysis page by web search; C = from the research handoff or secondary sources. Other values are handoff data unless a note says otherwise. opencode access is unconfirmed. Do not compare with v5.0.1 (Table 1b).</p>
+<table><thead>
+<tr>
+  <th style="min-width:14rem">Model (opencode path)</th> <th>★</th> <th>AAII</th>
+  <th>Cl.</th> <th>IFBench</th> <th>Ctx</th> <th>$/task</th>
+  <th style="min-width:22rem">Notes / other AA evals</th>
+</tr>
+</thead><tbody><tr><td><strong>1.</strong> <strong>Claude Opus 5.6 Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>65</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">~$11.40</td><td style="text-align:center">—</td><td>AA index confirmed: 65 max, 62 xhigh, 61 high. Omniscience hallucination 31% (non-halluc. 69). Accuracy 76% is from the handoff, not rechecked. $4 in / $20 out per M tokens.</td></tr><tr><td><strong>2.</strong> <strong>Claude Fable 5.2 Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>62</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">$32.63</td><td>Omniscience acc 79.13%; non-halluc. 40.73%; AutomationBench 81.3%; FrontierCode 48.8%; Terminal-Bench 61.6%; HLE 80.2%; API $8 in / $40 out per M tokens. TB-Science 73.3; 50.8 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>3.</strong> <strong>GPT-6.3 Astra Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>61</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$8.06</td><td>non-halluc. 36%; API $8 in / $40 out per M tokens. Hallucination 64% (non-halluc. derived); accuracy not verified; 15.8 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>4.</strong> <strong>Gemini 4 Neon (xhigh)</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>59</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">$7.52</td><td>Omniscience acc 60.47%; non-halluc. 85.58%; AutomationBench 89.3%; FrontierCode 44.4%; Terminal-Bench 65.2%; HLE 71.3%. Configuration needs recheck. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>5.</strong> <strong>Claude Sonnet 5.6 Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>59</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">~$7.80</td><td style="text-align:center">—</td><td>Corrected from 57: 59 is max, 57 is xhigh ($2.80/task). Accuracy 72% and non-halluc. 65 are from the handoff, not rechecked. $2 in / $10 out per M tokens.</td></tr><tr><td><strong>6.</strong> <strong>Claude Opus 5.5 Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>55</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>Omniscience acc 65.50%; non-halluc. 49.66%. Not reverified. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>7.</strong> <strong>Gemini 4 Carbon (high)</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>55</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>Omniscience (high): accuracy 58.3%, hallucination 11.4% (non-halluc. 88.6). The 4% figure is medium effort. AAII 55 is from the handoff; the 59 in launch coverage is v5.0. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>8.</strong> <strong>Gemini Helium (xhigh)</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>55</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$3.80</td><td>Omniscience acc 55.93%; non-halluc. 81.92%; AutomationBench 85.2%; FrontierCode 40.2%; Terminal-Bench 61.6%; HLE 64.7%; API $1.5 in / $7.5 out per M tokens. 11.4 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>9.</strong> <strong>GPT-6.2 Sol Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>54</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$1.14</td><td>non-halluc. 45%; API $2 in / $10 out per M tokens. Hallucination 55%; accuracy not verified; 11 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>10.</strong> <strong>Claude Sonnet 5.5 Max</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>52</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$12.25</td><td>Omniscience acc 51.47%; non-halluc. 56.73%; AutomationBench 69.3%; FrontierCode 41.9%; Terminal-Bench 65.2%; HLE 53.3%; API $2 in / $10 out per M tokens. 37.9 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>11.</strong> <strong>Gemini Hydrogen</strong></td><td style="text-align:center">★★★★★</td><td style="text-align:center"><b>50</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>Historical leaderboard score only. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>12.</strong> <strong>MiniMax M4 Max</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>43</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$1.91</td><td>Omniscience acc 40.97%; non-halluc. 58.39%; AutomationBench 71.4%; FrontierCode 32.9%; Terminal-Bench 56.1%; HLE 43.7%; API $0.8 in / $3.1 out per M tokens. 2.7T/66B active; 34.5 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>13.</strong> <strong>Kimi K3.2 Flash</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>43</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>AA index confirmed. Hallucination 31% (secondary source). 277k output tokens/task. Accuracy 35.8% from the handoff, not rechecked. Weights pending.</td></tr><tr><td><strong>14.</strong> <strong>Qwen4 Max (xhigh)</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>39</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">984K</td><td style="text-align:center">$3.72</td><td>Omniscience acc 43.70%; non-halluc. 71.58%; AutomationBench 73.6%; FrontierCode 26.5%; Terminal-Bench 47.5%; HLE 44.9%; API $1.5 in / $4.5 out per M tokens. 22.5 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>15.</strong> <strong>DeepSeek V4.1 Flash 1214 (max)</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>38</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$0.97</td><td>Omniscience acc 38.77%; non-halluc. 35.82%; AutomationBench 75.8%; FrontierCode 28.4%; Terminal-Bench 53.0%; HLE 33.1%; API $0.3 in / $1.2 out per M tokens. 552B/16B active; 16.4 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>16.</strong> <strong>Muse Ember 1.1 Max</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>37</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$0.09</td><td>Omniscience acc 24.97%; non-halluc. 75.83%; AutomationBench 61.4%; FrontierCode 29.7%; Terminal-Bench 54%; HLE 29%; API $0.07 in / $0.35 out per M tokens. 6.3 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>17.</strong> <strong>Mistral 5 Flash</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>37</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>422B/24.1B active. Open weights under a modified MIT license; hosts and very large companies need a separate agreement. Model cards quote 40.4 on v5.0.2; do not mix.</td></tr><tr><td><strong>18.</strong> <strong>Amazon Ergo</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>35</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>1.1T/55B active. Amazon Ergo Open-Weights License; model hosts above $20M revenue need a separate agreement. Coverage quoting 38 uses v5.0.2.</td></tr><tr><td><strong>19.</strong> <strong>Mistral 5 Nano</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>33</b></td><td><span class="fa fa-V">V</span></td><td style="text-align:center">n/p</td><td style="text-align:center">n/p</td><td style="text-align:center">—</td><td>95B/6.7B active. Same modified MIT license. Accuracy 19.7% from the handoff, not rechecked.</td></tr><tr><td><strong>20.</strong> <strong>Muse Glimmer 1.5 (xhigh)</strong></td><td style="text-align:center">★★★★</td><td style="text-align:center"><b>31</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">—</td><td>Omniscience acc 20.90%; non-halluc. 66.08%; AutomationBench 54.7%; FrontierCode 26.2%; Terminal-Bench 34.8%; HLE 24.7%. 30B, Apache-2.0. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>21.</strong> <strong>Qwen4 35B-A3B (xhigh)</strong></td><td style="text-align:center">★★★</td><td style="text-align:center"><b>24</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">984K</td><td style="text-align:center">$0.71</td><td>Omniscience acc 18.93%; non-halluc. 79.56%; AutomationBench 49.1%; FrontierCode 16.1%; Terminal-Bench 21.2%; HLE 11.1%; API $0.06 in / $0.36 out per M tokens. Apache-2.0; 46 min/task. <em>AAII rechecked 2026-12-22.</em></td></tr><tr><td><strong>22.</strong> <strong>Gemini 4 Argon (high)</strong></td><td style="text-align:center">—</td><td style="text-align:center"><b>n/a</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">—</td><td><span class="warn">Retired 2026-12-15:</span> API requests from existing projects route to gemini-4-carbon; new projects cannot call it. No v5.1 score found, so the handoff value of 51 was removed. Other handoff figures not rechecked.</td></tr><tr><td><strong>23.</strong> <strong>MiniMax-M3.1-Flash</strong></td><td style="text-align:center">—</td><td style="text-align:center"><b>n/a</b></td><td><span class="fa fa-C">C</span></td><td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">—</td><td>Omniscience acc 45.07%; non-halluc. 6.31%; API $0.15 in / $0.6 out per M tokens. 428B/23B active. No AAII in this snapshot; v5.0.1 row in Table 1b.</td></tr></tbody></table>
+<div class="section-gap"></div>
+<h2>Table 1b — Previous ranking: AAII v5.0.1 (2026-11-10), unchanged</h2>
 <table>
 <thead>
 <tr>
@@ -67,12 +78,12 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
 <tr><td><strong>1.</strong> <strong>Gemini 4 Argon (high)</strong><br><span style="font-size:0.75rem;color:#777">google/gemini-4-argon · flagship reasoning tier</span><br><span style="font-size:0.75rem;color:#999">Google</span></td>
   <td style="text-align:center;font-size:1.1rem">★★★★★</td><td style="text-align:center;font-weight:bold">50</td><td><span class="fa fa-V">V</span></td>
   <td style="text-align:center">n/p</td><td style="text-align:center">1M</td><td style="text-align:center">$9.95</td>
-  <td style="font-size:0.85rem">Lowest hallucination rate at 45+ (AA-Omniscience 46, 4% err rate vs 15% cited at GA). Terminal-Bench 4.0 57.1; CAB-Elo 1483 (AA-#20). Best general model reachable today; launch article quoted "50s scale" values differ.</td></tr>
+  <td style="font-size:0.85rem">Lowest hallucination rate at 45+ (AA-Omniscience 46, 4% err rate vs 15% cited at GA). Terminal-Bench 4.0 57.1; CAB-Elo 1483 (AA-#20). Best general model reachable today; launch article quoted "50s scale" values differ. <span class="warn">Update 2026-12-22: retired Dec 15; requests route to gemini-4-carbon.</span></td></tr>
 
 <tr><td><strong>2.</strong> <strong>DeepSeek V4.1 Flash 1017 (max)</strong><br><span style="font-size:0.75rem;color:#777">nvidia/deepseek-ai/deepseek-v4.1-flash (NIM, +1Y RR ×16)</span><br><span style="font-size:0.75rem;color:#999">DeepSeek via NIM</span></td>
   <td style="text-align:center;font-size:1.1rem">★★★</td><td style="text-align:center;font-weight:bold">33</td><td><span class="fa fa-V">V</span></td>
   <td style="text-align:center">~79.8 <span class="fa fa-C">C</span></td><td style="text-align:center">1M</td><td style="text-align:center">$0.60</td>
-  <td style="font-size:0.85rem">AAII 29 (high) / 19 (non-reasoning). AA-Omniscience idx 5 (43% acc). Rim of value tier; 1017 checkpoint is the successor to the Sept build the <em>opencode</em> free alias still serves (that alias is unscored, see Table 5). opencode free ctx cap: <b>200K</b>.</td></tr>
+  <td style="font-size:0.85rem">AAII 29 (high) / 19 (non-reasoning). AA-Omniscience idx 5 (43% acc). Rim of value tier; 1017 checkpoint is the successor to the Sept build the <em>opencode</em> free alias still serves (that alias is unscored, see Table 5). opencode free ctx cap: **200K**.</td></tr>
 
 <tr><td><strong>3.</strong> <strong>Gemini 3.8 Flash (high)</strong><br><span style="font-size:0.75rem;color:#777">google/gemini-3.8-flash — also served by google/gemini-flash-latest (forced by Dec 1 2026 per AI Studio changelog)</span><br><span style="font-size:0.75rem;color:#999">Google</span></td>
   <td style="text-align:center;font-size:1.1rem">★★★</td><td style="text-align:center;font-weight:bold">31</td><td><span class="fa fa-V">V</span></td>
@@ -142,7 +153,7 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
 <tr><td><strong>16.</strong> <strong>LongCat-2.5</strong><br><span style="font-size:0.75rem;color:#777">opencode/longcat-2.5-free (Meituan, 1.6T/48B)</span><br><span style="font-size:0.75rem;color:#999">opencode free tier</span></td>
   <td style="text-align:center;font-size:1.1rem">—</td><td style="text-align:center;font-weight:bold">n/a <span class="fa fa-U">U</span> (est ~20s)</td><td><span class="fa fa-U">U</span></td>
   <td style="text-align:center">not measured</td><td style="text-align:center">1M advertised (config 524K)</td><td style="text-align:center">—</td>
-  <td style="font-size:0.85rem">No AA page. All "benchmarks" (e.g. TB4.0 38.5) vendor-only. Uncertain config context vs advertised; use with caution.</td></tr>
+  <td style="font-size:0.85rem">No AA page. All "benchmarks" (e.g. TB4.0 38.5) vendor-only. Uncertain config ctx vs advertised. Use at your own risk.</td></tr>
 
 <tr><td><strong>17.</strong> <strong>Gemini 3.1 Pro Preview</strong><br><span style="font-size:0.75rem;color:#777">google/gemini-3.1-pro-preview — also served by google/gemini-pro-latest (peg per third-party docs, med conf)</span><br><span style="font-size:0.75rem;color:#999">Google</span></td>
   <td style="text-align:center;font-size:1.1rem">—</td><td style="text-align:center;font-weight:bold">legacy <span class="fa fa-E">E</span></td><td><span class="fa fa-E">E</span></td>
@@ -186,13 +197,13 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
 <tr><td><strong>Deep Research Max preview 04-2026</strong><br><span style="font-size:0.75rem;color:#777">google/deep-research-max-preview-04-2026 (agentic research on Gemini 3.1 Pro reasoning; billed at 3.1 Pro pricing)</span></td><td><span class="fa fa-S">S</span></td>
   <td style="font-size:0.85rem">Research-agent system, not a chat LLM. DeepSearchQA <b>93.3</b>, HLE <b>54.6</b>, BrowseComp leader (Google blog / VentureBeat, Apr 2026). In-category Tier-1; excluded from Table 1.</td></tr>
 <tr><td><strong>Deep Research preview 04-2026</strong><br><span style="font-size:0.75rem;color:#777">google/deep-research-preview-04-2026 (fast tier)</span></td><td><span class="fa fa-U">U</span></td>
-  <td style="font-size:0.85rem">Lighter sibling of the above; no per-eval numbers published.</td></tr>
+  <td style="font-size:0.85rem">-lighter sibling of the above; no per-eval numbers published.</td></tr>
 <tr><td><strong>Laguna XS 2.1</strong><br><span style="font-size:0.75rem;color:#777">nvidia/poolside/laguna-xs-2.1 (NIM, 33B-A3B coding specialist)</span></td><td><span class="fa fa-S">S</span></td>
   <td style="font-size:0.85rem">No AAII. Coding lane: SWE-bench Verified <b>70.9</b>, SWE-Multilingual 63.1, SWE-Pro 47.6, TB 2.0 37.5 at 262K ctx (vendor run, Harbor framework). Ranks mid-table on the specialist's lane, low general.</td></tr>
 <tr><td><strong>Flint (40B-A2.5B)</strong><br><span style="font-size:0.75rem;color:#777">opencode/flint-40b-free (Recursive, Apache-2.0)</span></td><td><span class="fa fa-S">S</span></td>
   <td style="font-size:0.85rem">No AAII. Self-reported SWE-V 74.2, <b>IFEval 95.1</b> (easier test than IFBench — do not cross-compare), 262K ctx.</td></tr>
 <tr><td><strong>Gemma 4 26B-A4B (R)</strong><br><span style="font-size:0.75rem;color:#777">google/gemma-4-26b-a4b-it, nvidia/google/…</span></td><td><span class="fa fa-C">C</span></td>
-  <td style="font-size:0.85rem">Not on current AA page. IFBench 72.4 (R) / 45.4 (NR); GPQA-D 79.2; per-launch-era would land near Gemma 31B-ish band. Local twin of the same class is in the <a href="../local/fleet-ranking-quality.html">local fleet ranking</a>.</td></tr>
+  <td style="font-size:0.85rem">Not on current AA page. IFBench 72.4 (R) / 45.4 (NR); GPQA-D 79.2; per-launch-era would land near Gemma 31B-ish band. Local twin of the same class live in <code>fleet-ranking-quality.html</code>.</td></tr>
 <tr><td><strong>DiffusionGemma 26B-A4B</strong><br><span style="font-size:0.75rem;color:#777">nvidia/google/diffusiongemma-26b-a4b-it (NIM)</span></td><td><span class="fa fa-U">U</span></td>
   <td style="font-size:0.85rem">Experimental block-diffusion LM (~4× parallel decode, higher error profile per community tests). No AA sub-obs; treat as pilot-grade.</td></tr>
 <tr><td><strong>Nemotron 3 Nano-Omni 30B-A3B (reasoning)</strong><br><span style="font-size:0.75rem;color:#777">nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (NIM)</span></td><td><span class="fa fa-U">U</span></td>
@@ -211,6 +222,12 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
   <td style="font-size:0.85rem">Safety classifiers (23-category / 12-language / 4B moderator). Never on AAII/IFBench by design — not fleet material. NIM to NIM: Content-Safety ~half the Guard-4 latency.</td></tr>
 <tr><td><strong>Nemotron VoiceChat</strong><br><span style="font-size:0.75rem;color:#777">nvidia/nvidia/nemotron-voicechat (NIM, full-duplex S2S + native tool calling)</span></td><td><span class="fa fa-U">U</span></td>
   <td style="font-size:0.85rem">Speech-to-speech runtime, not a text fleet member.</td></tr>
+<tr><td><strong>INTELLECT-4</strong></td><td><span class="fa fa-S">S</span></td><td style="font-size:0.85rem">284B/13B active, 1M ctx, 2026-12-18. Agentic; publisher benchmarks only, awaiting independent evaluation.</td></tr>
+<tr><td><strong>Flint 1.1 (39.8B-A2.5B)</strong></td><td><span class="fa fa-S">S</span></td><td style="font-size:0.85rem">262K ctx. Developer-reported: SWE-Pro v2 91.5, SWE-V 76.6, TB 2.1 64.5, IFEval 96.2, WideSearch 66.6, MCP-Atlas (filtered) 66.8. Estimated AAII 9 is not an AA measurement.</td></tr>
+<tr><td><strong>Hydra 1 Flash (321B)</strong></td><td><span class="fa fa-C">C</span></td><td style="font-size:0.85rem">MIT. Multi-agent research model with a reported shared message-board design (secondary source).</td></tr>
+<tr><td><strong>Sage-A1.5-27B</strong></td><td><span class="fa fa-U">U</span></td><td style="font-size:0.85rem">Research-agent model, 2026-12-21, reported Apache-2.0. Unverified.</td></tr>
+<tr><td><strong>Nemotron-Labs Cascade-3 (30B-A3B)</strong></td><td><span class="fa fa-U">U</span></td><td style="font-size:0.85rem">Agentic model, 2026-12-18. Unverified.</td></tr>
+<tr><td><strong>LFM3-DFlash2 (338.8M)</strong></td><td><span class="fa fa-C">C</span></td><td style="font-size:0.85rem">Speculative-decoding drafter, not a general-purpose model (secondary source).</td></tr>
 </tbody>
 </table>
 
@@ -221,7 +238,7 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
 <tbody>
 <tr><td><strong>opencode/iceman-free</strong></td><td style="font-size:0.85rem">Unclaimed stealth model — token-tracker suspects MS MAI-Thinking-1 but no lab confirms. Zero public AA data; serving cap ~262K.</td></tr>
 <tr><td><strong>opencode/big-pickle</strong></td><td style="font-size:0.85rem">Rotating stealth/capacity alias, historically served at least 3 different labs' models (GLM-4.6 → DeepSeek-V4-Flash → Qwen/GDM-class). Not a fixed model; no stable AAII can exist.</td></tr>
-<tr><td><strong>opencode/deepseek-v4.1-flash-free</strong></td><td style="font-size:0.85rem">Serves the deprecated Sept build of DeepSeek-V4.1-Flash, NOT the AA-scored 1017 successor (AAII 33). ctx free-alias cap 200K (model is 1M). See Table 1 #2 for the NIM/1017 row.</td></tr>
+<tr><td><strong>opencode/deepseek-v4.1-flash-free</strong></td><td style="font-size:0.85rem">Serves the deprecated Sept build of DeepSeek-V4.1-Flash, NOT the AA-scored 1017 successor (AAII 33). ctx free-alias cap 200K (model is 1M). See Table 1b #2 for the NIM/1017 row.</td></tr>
 </tbody>
 </table>
 
@@ -231,11 +248,13 @@ OpenVINO) are ranked separately in the <a href="../local/fleet-ranking-quality.h
 model cards, NVIDIA NIM model cards, models.dev (opencode alias canonical ids), huggingface
 model cards (poolside/Laguna-XS-2.1, meituan-longcat/LongCat-2.5). Independent corroboration
 of problem pages: benchlm.ai, OpenRouter model compare pages.</p>
-<p>Claim classes: V/C/E/S/U legend above.
+<p>Claim classes: claim-classification policy (V/C/E/S/U legend above).
 AAII = current-page v5.0.1 0–100 index; launch-era articles quoted different scales and were
-not mixed in. Generated 2026-11-10; supersedes the July-2026 table.
+not mixed in. Base generated 2026-11-10 (in-place refresh of the July-2026 frozen table; July
+state preserved in git history).
 Free-tier caveat: opencode free aliases may serve context caps below the underlying model's
 window (noted inline) — the "1M" ratings of these models apply to paid integration paths.</p>
+<p>Static repo artifact published via Actions Pages; no local deploy path.</p>
 </div>
 </body>
 </html>

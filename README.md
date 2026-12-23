@@ -16,12 +16,14 @@ locally on CPU and GPU (tokens/s), with relative device deltas shown. The report
 includes a routing matrix derived from an answer-quality audit and historical
 audit records for retired/superseded variants.
 
-## Cloud fleet — 2026-11-10 snapshot
+## Cloud fleet — 2026-12-22 snapshot
 
-- [HTML report](docs/rankings/cloud/fleet-ranking-cloud-quality.html)
+- [Current HTML report](docs/rankings/cloud/fleet-ranking-cloud-quality.html)
+- [2026-12-22 snapshot](docs/rankings/cloud/fleet-ranking-cloud-2026-12-22.html)
+- [2026-11-10 snapshot (AAII v5.0.1)](docs/rankings/cloud/fleet-ranking-cloud-2026-11-10.html)
 
 Cloud models are ranked by the **Artificial Analysis Intelligence Index
-(AAII) v5.0.1** with claim classes (V/C/E/S/U) and cost-per-task figures. The
+(AAII) v5.1** with claim classes (V/C/E/S/U) and cost-per-task figures. The
 report also lists specialized and unrankable models separately.
 
 ## Ocak engine diagnostics
