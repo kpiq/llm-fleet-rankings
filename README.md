@@ -7,8 +7,8 @@ Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
 ## Local fleet — 2026-12-17 snapshot
 
-- [Interactive HTML report](docs/rankings/local/fleet-ranking-quality.html)
-- [Spreadsheet (XLSX)](docs/rankings/local/fleet-ranking-quality.xlsx)
+- [Interactive HTML report](https://kpiq.github.io/llm-fleet-rankings/rankings/local/fleet-ranking-quality.html)
+- [Spreadsheet (XLSX)](https://kpiq.github.io/llm-fleet-rankings/rankings/local/fleet-ranking-quality.xlsx)
 
 Models are ranked by **Composite Quality × Speed**. Quality composites combine
 MMLU-Pro, GPQA, AIME, LiveCodeBench, and HumanEval+ results; speed is measured
@@ -18,9 +18,9 @@ audit records for retired/superseded variants.
 
 ## Cloud fleet — 2026-12-22 snapshot
 
-- [Current HTML report](docs/rankings/cloud/fleet-ranking-cloud-quality.html)
-- [2026-12-22 snapshot](docs/rankings/cloud/fleet-ranking-cloud-2026-12-22.html)
-- [2026-11-10 snapshot (AAII v5.0.1)](docs/rankings/cloud/fleet-ranking-cloud-2026-11-10.html)
+- [Current HTML report](https://kpiq.github.io/llm-fleet-rankings/rankings/cloud/fleet-ranking-cloud-quality.html)
+- [2026-12-22 snapshot](https://kpiq.github.io/llm-fleet-rankings/rankings/cloud/fleet-ranking-cloud-2026-12-22.html)
+- [2026-11-10 snapshot (AAII v5.0.1)](https://kpiq.github.io/llm-fleet-rankings/rankings/cloud/fleet-ranking-cloud-2026-11-10.html)
 
 Cloud models are ranked by the **Artificial Analysis Intelligence Index
 (AAII) v5.1** with claim classes (V/C/E/S/U) and cost-per-task figures. The
