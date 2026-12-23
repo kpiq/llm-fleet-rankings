@@ -31,7 +31,7 @@ a { color: #1d4ed8; }
 not a quality ranking. Every model completed all 6 runs (3 prompts × 2 runs) with one warmup request per prompt.
 <br><strong>Configuration:</strong> Ocak v0.16.0, commit <code>2ac1b986839a1e2d64e490cc505de7241c7a2b2d</code>,
 native Vulkan on GPU 0, context 16384, seed 42, temperature 0.0, 512-token cap, 60 s inter-model cooldown.
-See <a href="config.json">config.json</a> for effective per-model settings and <a href="environment.json">environment.json</a> for hardware/driver details.
+See <a href="config.json">config.json</a> for effective fleet-level and per-model settings and <a href="environment.json">environment.json</a> for hardware/driver details.
 </div>
 <h2>Model-level results</h2>
 <table>
@@ -55,7 +55,7 @@ See <a href="config.json">config.json</a> for effective per-model settings and <
 <a href="summary.csv">summary.csv</a> — model-level aggregate results ·
 <a href="runs.csv">runs.csv</a> — every timed run, prompt ID, TTFT, decode speed and warnings ·
 <a href="prompts.json">prompts.json</a> — exact prompts and HTTP request template<br>
-<a href="config.json">config.json</a> — engine/build, global settings and effective per-model configuration ·
+<a href="config.json">config.json</a> — engine/build, global fleet-level settings and effective per-model configuration ·
 <a href="environment.json">environment.json</a> — hardware, software and observed operating envelope ·
 <a href="SHA256SUMS">SHA256SUMS</a> — integrity manifest for this bundle<br>
 The <code>logs/</code>, <code>drift/</code> and <code>turbostat/</code> directories contain the corresponding sanitized raw evidence, including generated model outputs and time-series telemetry.

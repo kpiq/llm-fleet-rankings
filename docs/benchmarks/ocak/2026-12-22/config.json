@@ -69,6 +69,19 @@
       "desktop_gpu_contention": "warning issued for desktop GPU-using processes; the sweep proceeded"
     }
   },
+  "fleet_environment": {
+    "shared": {
+      "OCAK_BACKEND": "vk",
+      "OCAK_GPU": "0",
+      "OCAK_MODELS": "Ornith-1.5-35B-A3B-Q4_K_M,Inkling-2-Mini-UD-Q4_K_XL,NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,Ornith-1.5-35B-A3B-APEX-MTP-Compact,Qwen3.6-35B-A3B-UD-Q5_K_M,Qwen3.8-35B-A3B-Q5_K_M,Qwen4-35B-A3B-UD-IQ4_XS,gemma-3-4b-it-UD-Q4_K_XL,gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,nemotron-3-nano",
+      "OCAK_MODELS_DIR": "./models",
+      "OCAK_PORT": "17600",
+      "OCAK_QMMT_MIN": "4096"
+    },
+    "benchmark_overlay": {
+      "OCAK_SEED": "42"
+    }
+  },
   "models": [
     {
       "id": "Inkling-2-Mini-UD-Q4_K_XL",
