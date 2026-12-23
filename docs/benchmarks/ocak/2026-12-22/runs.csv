@@ -1,0 +1,67 @@
+model,prompt_id,run,runs_expected,tokens,ttft_s,decode_tps,warning
+Inkling-2-Mini-UD-Q4_K_XL,p1,1,2,512.0,5.387,2.12,
+Inkling-2-Mini-UD-Q4_K_XL,p1,2,2,512.0,5.522,2.14,
+Inkling-2-Mini-UD-Q4_K_XL,p2,1,2,512.0,7.045,2.14,thinking tokens only — increase --tokens
+Inkling-2-Mini-UD-Q4_K_XL,p2,2,2,512.0,7.047,2.14,thinking tokens only — increase --tokens
+Inkling-2-Mini-UD-Q4_K_XL,p3,1,2,512.0,7.437,2.13,thinking tokens only — increase --tokens
+Inkling-2-Mini-UD-Q4_K_XL,p3,2,2,512.0,7.437,2.14,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p1,1,2,369.0,2.339,6.09,
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p1,2,2,369.0,2.357,6.09,
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p2,1,2,512.0,3.152,6.18,
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p2,2,2,512.0,3.147,6.18,
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p3,1,2,512.0,3.839,6.01,
+NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,p3,2,2,512.0,3.754,6.06,
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p1,1,2,512.0,2.492,5.44,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p1,2,2,512.0,2.496,5.44,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p2,1,2,512.0,3.33,5.32,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p2,2,2,512.0,3.338,5.32,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p3,1,2,512.0,3.897,5.37,thinking tokens only — increase --tokens
+NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,p3,2,2,512.0,3.89,5.36,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p1,1,2,512.0,1.611,10.21,
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p1,2,2,512.0,1.574,10.38,
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p2,1,2,512.0,2.155,10.13,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p2,2,2,512.0,2.155,10.13,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p3,1,2,512.0,2.593,10.18,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-APEX-MTP-Compact,p3,2,2,512.0,2.589,10.18,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-Q4_K_M,p1,1,2,512.0,1.457,9.77,
+Ornith-1.5-35B-A3B-Q4_K_M,p1,2,2,512.0,1.48,9.78,
+Ornith-1.5-35B-A3B-Q4_K_M,p2,1,2,512.0,2.041,9.56,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-Q4_K_M,p2,2,2,512.0,2.038,9.56,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-Q4_K_M,p3,1,2,512.0,2.476,9.99,thinking tokens only — increase --tokens
+Ornith-1.5-35B-A3B-Q4_K_M,p3,2,2,512.0,2.473,9.99,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p1,1,2,512.0,1.913,6.54,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p1,2,2,512.0,1.923,6.54,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p2,1,2,512.0,2.607,6.45,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p2,2,2,512.0,2.611,6.45,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p3,1,2,512.0,3.329,6.31,thinking tokens only — increase --tokens
+Qwen3.6-35B-A3B-UD-Q5_K_M,p3,2,2,512.0,3.329,6.31,thinking tokens only — increase --tokens
+Qwen3.8-35B-A3B-Q5_K_M,p1,1,2,464.0,1.548,10.07,
+Qwen3.8-35B-A3B-Q5_K_M,p1,2,2,464.0,1.551,10.08,
+Qwen3.8-35B-A3B-Q5_K_M,p2,1,2,512.0,2.054,10.13,
+Qwen3.8-35B-A3B-Q5_K_M,p2,2,2,512.0,2.055,10.14,
+Qwen3.8-35B-A3B-Q5_K_M,p3,1,2,512.0,2.527,9.81,
+Qwen3.8-35B-A3B-Q5_K_M,p3,2,2,512.0,2.522,9.82,
+Qwen4-35B-A3B-UD-IQ4_XS,p1,1,2,512.0,2.145,8.2,
+Qwen4-35B-A3B-UD-IQ4_XS,p1,2,2,512.0,2.204,8.55,
+Qwen4-35B-A3B-UD-IQ4_XS,p2,1,2,512.0,2.763,8.74,thinking tokens only — increase --tokens
+Qwen4-35B-A3B-UD-IQ4_XS,p2,2,2,512.0,2.828,9.09,thinking tokens only — increase --tokens
+Qwen4-35B-A3B-UD-IQ4_XS,p3,1,2,512.0,3.319,9.08,
+Qwen4-35B-A3B-UD-IQ4_XS,p3,2,2,512.0,3.386,9.38,
+gemma-3-4b-it-UD-Q4_K_XL,p1,1,2,293.0,0.082,11.15,
+gemma-3-4b-it-UD-Q4_K_XL,p1,2,2,293.0,0.086,11.16,
+gemma-3-4b-it-UD-Q4_K_XL,p2,1,2,512.0,0.43,10.98,
+gemma-3-4b-it-UD-Q4_K_XL,p2,2,2,512.0,0.432,10.98,
+gemma-3-4b-it-UD-Q4_K_XL,p3,1,2,499.0,0.372,10.95,
+gemma-3-4b-it-UD-Q4_K_XL,p3,2,2,499.0,0.369,10.95,
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p1,1,2,512.0,1.037,6.53,thinking tokens only — increase --tokens
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p1,2,2,512.0,1.038,6.54,thinking tokens only — increase --tokens
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p2,1,2,512.0,0.866,6.5,thinking tokens only — increase --tokens
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p2,2,2,512.0,0.868,6.5,thinking tokens only — increase --tokens
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p3,1,2,512.0,0.618,6.49,
+gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,p3,2,2,512.0,0.617,6.49,
+nemotron-3-nano,p1,1,2,355.0,3.125,6.89,
+nemotron-3-nano,p1,2,2,355.0,3.273,7.49,
+nemotron-3-nano,p2,1,2,512.0,4.421,7.05,
+nemotron-3-nano,p2,2,2,512.0,4.493,7.37,
+nemotron-3-nano,p3,1,2,512.0,5.853,7.2,
+nemotron-3-nano,p3,2,2,512.0,5.954,7.39,

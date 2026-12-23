@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261222-230748
+### instance:   Ornith-1.5-35B-A3B-APEX-MTP-Compact
+### env file:   ./Ornith-1.5-35B-A3B-APEX-MTP-Compact.env
+### model:      Ornith-1.5-35B-A3B-APEX-MTP-Compact
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.16.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-22 23:54:58
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'Ornith-1.5-35B-A3B-APEX-MTP-Compact'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=Ornith-1.5-35B-A3B-APEX-MTP-Compact
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=Ornith-1.5-35B-A3B-APEX-MTP-Compact samples=303 gt_cur_mean=1275MHz gt_cur_min=300MHz gt_cur_max=1300MHz gt_act_mean=1289MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=17.7W pkg_temp_max=82.0C
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-APEX-MTP-Compact TTFT=2.113000s tokens=512.000000 decode_s=50.187000s decode_tps=10.202333 total_s=52.300000s total_tps=9.791667 runs_ok=6 status=ok

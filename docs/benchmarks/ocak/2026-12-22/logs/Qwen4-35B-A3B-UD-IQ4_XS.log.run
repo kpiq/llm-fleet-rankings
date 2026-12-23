@@ -1,0 +1,307 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 2.145s  decode 8.20 t/s
+
+The user wants an explanation of quantum computing in three paragraphs. Straightforward request. Let me write a clear, accurate, accessible explanation in exactly three paragraphs.
+
+Paragraph 1: What quantum computing is — qubits, superposition, entanglement, contrast with classical bits.
+Paragraph 2: How computation works — interference, gates, algorithms (Shor's, Grover's), why it's hard (decoherence, error correction).
+Paragraph 3: Current state and realistic expectations — NISQ era, not a replacement for classical computers, applications, timeline.
+
+Keep it engaging and accurate. Avoid overhyping.## Quantum Computing in Three Paragraphs
+
+**The Basic Idea**
+
+Classical computers store information in bits, which are always either 0 or 1. Quantum computers store information in *qubits*, which can exist in a state called superposition — a blend of 0 and 1 simultaneously. This isn't just a metaphor for "we don't know which it is"; a qubit genuinely occupies a combination of both states until it's measured. Worse (or better, depending on your perspective), qubits can become *entangled* with one another, meaning the state of one qubit is mathematically linked to others no matter how far apart they are. A group of 300 entangled qubits can represent more possible states than there are atoms in the observable universe. This gives quantum machines an enormous potential computational space to work in.
+
+**How the Computation Actually Works**
+
+The cleverness isn't in holding all those possibilities — it's in manipulating them. Quantum algorithms apply sequences of operations (quantum gates) that cause the probability amplitudes of wrong answers to cancel each other out through *interference*, while correct answers reinforce one another. When you finally measure the qubits, you get a definite classical answer that's very likely to be the right one. This is why quantum computers aren't simply "faster at everything" — they only offer advantages for specific problems with the right mathematical structure, such as factoring large numbers (Shor's algorithm), searching unsorted databases (Grover's algorithm), and simulating quantum systems like molecules, which is arguably the most promising real-world application.
+
+**Where Things Actually Stand**
+
+Today's quantum computers face a brutal obstacle: decoherence. Qubits are extraordinarily fragile, and stray heat, vibration, or electromagnetic noise collapses their delicate states almost immediately. Current machines have roughly hundreds to a few
+
+(364 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 2.204s  decode 8.55 t/s
+
+The user wants an explanation of quantum computing in three paragraphs. Straightforward request. Let me write a clear, accurate, accessible explanation in exactly three paragraphs.
+
+Paragraph 1: What quantum computing is — qubits, superposition, entanglement, contrast with classical bits.
+Paragraph 2: How computation works — interference, gates, algorithms (Shor's, Grover's), why it's hard (decoherence, error correction).
+Paragraph 3: Current state and realistic expectations — NISQ era, not a replacement for classical computers, applications, timeline.
+
+Keep it engaging and accurate. Avoid overhyping.## Quantum Computing in Three Paragraphs
+
+**The Basic Idea**
+
+Classical computers store information in bits, which are always either 0 or 1. Quantum computers store information in *qubits*, which can exist in a state called superposition — a blend of 0 and 1 simultaneously. This isn't just a metaphor for "we don't know which it is"; a qubit genuinely occupies a combination of both states until it's measured. Worse (or better, depending on your perspective), qubits can become *entangled* with one another, meaning the state of one qubit is mathematically linked to others no matter how far apart they are. A group of 300 entangled qubits can represent more possible states than there are atoms in the observable universe. This gives quantum machines an enormous potential computational space to work in.
+
+**How the Computation Actually Works**
+
+The cleverness isn't in holding all those possibilities — it's in manipulating them. Quantum algorithms apply sequences of operations (quantum gates) that cause the probability amplitudes of wrong answers to cancel each other out through *interference*, while correct answers reinforce one another. When you finally measure the qubits, you get a definite classical answer that's very likely to be the right one. This is why quantum computers aren't simply "faster at everything" — they only offer advantages for specific problems with the right mathematical structure, such as factoring large numbers (Shor's algorithm), searching unsorted databases (Grover's algorithm), and simulating quantum systems like molecules, which is arguably the most promising real-world application.
+
+**Where Things Actually Stand**
+
+Today's quantum computers face a brutal obstacle: decoherence. Qubits are extraordinarily fragile, and stray heat, vibration, or electromagnetic noise collapses their delicate states almost immediately. Current machines have roughly hundreds to a few
+
+(364 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 2.175 ± 0.042s  [min 2.145  max 2.204]
+  decode  t/s  : 8.373 ± 0.249  [min 8.197  max 8.549]  <- decode phase only
+  decode time  : 61.178 ± 1.818s  [min 59.893  max 62.464]
+  total  time  : 63.353 ± 1.777s  [min 62.097  max 64.609]
+  total   t/s  : 8.085 ± 0.227  [min 7.925  max 8.245]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.175s → 512 tok → decode 61.178s (8.37 t/s) → total 63.353s (8.08 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 2.763s  decode 8.74 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time, with a docstring and type hints. Let me write a clean, well-documented implementation.
+
+I should consider:
+- Type hints: `list[int]` or `Sequence[int]`? Generic would be nice with `TypeVar` and `SupportsRichComparison`.
+- Docstring: Google style or reST style with Args, Returns, Raises, Examples.
+- O(n) time: standard two-pointer merge.
+- Stability: when equal, take from first list (stable).
+- Maybe mention `heapq.merge` as an alternative for lazy/iterable inputs.
+
+Let me write it.
+
+```python
+from typing import TypeVar
+from typing_extensions import SupportsRichComparison
+
+T = TypeVar("T", bound=SupportsRichComparison)
+
+
+def merge_sorted(a: list[T], b: list[T]) -> list[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    ...
+    """
+```
+
+Actually `SupportsRichComparison` is in `typing_extensions` (PEP 677-ish / actually it's in typing_extensions). In Python 3.12+? Let me check: `typing.SupportsRichComparison` doesn't exist in stdlib typing. It's in `typing_extensions`. To keep it dependency-free, I could just use `TypeVar("T")` and note that elements must support `<`. Or use `collections.abc` — no. Let me keep it simple but mention it.
+
+I'll provide a straightforward version with `list[int]` maybe, but generic is nicer. Let me do generic with a plain TypeVar and note the requirement in the docstring. Actually, I can use `SupportsRichComparison` from typing_extensions and mention it's optional. Hmm, simpler: use a plain TypeVar.
+
+Let me write the implementation:
+
+```python
+def merge_sorted(left: list[T], right: list[T]) -> list[T]:
+    result: list[T] = []
+    i = j = 0
+    len_left, len_right = len(left), len(right)
+
+    while i < len_left and j < len_right:
+        if right[j] < left[i]:
+            result.append(right[j])
+            j += 1
+        else:
+            result.append(left[i])
+            i += 1
+
+    # One of the tails
+
+(270 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 2.828s  decode 9.09 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time, with a docstring and type hints. Let me write a clean, well-documented implementation.
+
+I should consider:
+- Type hints: `list[int]` or `Sequence[int]`? Generic would be nice with `TypeVar` and `SupportsRichComparison`.
+- Docstring: Google style or reST style with Args, Returns, Raises, Examples.
+- O(n) time: standard two-pointer merge.
+- Stability: when equal, take from first list (stable).
+- Maybe mention `heapq.merge` as an alternative for lazy/iterable inputs.
+
+Let me write it.
+
+```python
+from typing import TypeVar
+from typing_extensions import SupportsRichComparison
+
+T = TypeVar("T", bound=SupportsRichComparison)
+
+
+def merge_sorted(a: list[T], b: list[T]) -> list[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    ...
+    """
+```
+
+Actually `SupportsRichComparison` is in `typing_extensions` (PEP 677-ish / actually it's in typing_extensions). In Python 3.12+? Let me check: `typing.SupportsRichComparison` doesn't exist in stdlib typing. It's in `typing_extensions`. To keep it dependency-free, I could just use `TypeVar("T")` and note that elements must support `<`. Or use `collections.abc` — no. Let me keep it simple but mention it.
+
+I'll provide a straightforward version with `list[int]` maybe, but generic is nicer. Let me do generic with a plain TypeVar and note the requirement in the docstring. Actually, I can use `SupportsRichComparison` from typing_extensions and mention it's optional. Hmm, simpler: use a plain TypeVar.
+
+Let me write the implementation:
+
+```python
+def merge_sorted(left: list[T], right: list[T]) -> list[T]:
+    result: list[T] = []
+    i = j = 0
+    len_left, len_right = len(left), len(right)
+
+    while i < len_left and j < len_right:
+        if right[j] < left[i]:
+            result.append(right[j])
+            j += 1
+        else:
+            result.append(left[i])
+            i += 1
+
+    # One of the tails
+
+(270 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 2.796 ± 0.046s  [min 2.763  max 2.828]
+  decode  t/s  : 8.914 ± 0.242  [min 8.743  max 9.086]  <- decode phase only
+  decode time  : 57.458 ± 1.563s  [min 56.352  max 58.563]
+  total  time  : 60.253 ± 1.517s  [min 59.181  max 61.326]
+  total   t/s  : 8.500 ± 0.214  [min 8.349  max 8.651]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.796s → 512 tok → decode 57.458s (8.91 t/s) → total 60.253s (8.50 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.319s  decode 9.08 t/s
+
+The user asks a classic "train problem" but wants step by step. Let me solve it.
+
+Two trains leave Chicago and NYC, 800 miles apart, traveling toward each other at 60 mph and 80 mph. Combined closing speed = 140 mph. Time = 800/140 = 40/7 hours ≈ 5.714 hours = 5 hours 42.857 minutes ≈ 5 h 42 min 51.4 s.
+
+Distance from Chicago: 60 × 40/7 = 2400/7 ≈ 342.857 miles. From NYC: 80 × 40/7 = 3200/7 ≈ 457.14 miles. Check sum: 5600/7 = 800. ✓
+
+I should note the assumption that they're traveling toward each other. Also note the classic caveat: the problem doesn't specify direction — assume toward each other.
+
+Let me present step by step clearly.
+
+40/7 hours = 5.714285... hours. 0.714285 × 60 = 42.857 minutes. 0.857 × 60 = 51.4 seconds. So 5 h 42 min 51 s.
+
+Let me write it up nicely.## Setting Up
+
+**Assumption:** The trains are heading *toward* each other (the standard reading of this problem). If they were going the same direction, the answer would be different — I'll note that at the end.
+
+---
+
+### Step 1: Find the closing speed
+
+Since they're moving toward each other, the gap between them shrinks at the *sum* of their speeds:
+
+$$60 + 80 = 140 \text{ mph}$$
+
+### Step 2: Divide distance by closing speed
+
+$$t = \frac{800 \text{ mi}}{140 \text{ mph}} = \frac{40}{7} \approx 5.714 \text{ hours}$$
+
+### Step 3: Convert to hours/minutes
+
+$$0.714 \times 60 = 42.86 \text{ minutes}$$
+
+(253 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.386s  decode 9.38 t/s
+
+The user asks a classic "train problem" but wants step by step. Let me solve it.
+
+Two trains leave Chicago and NYC, 800 miles apart, traveling toward each other at 60 mph and 80 mph. Combined closing speed = 140 mph. Time = 800/140 = 40/7 hours ≈ 5.714 hours = 5 hours 42.857 minutes ≈ 5 h 42 min 51.4 s.
+
+Distance from Chicago: 60 × 40/7 = 2400/7 ≈ 342.857 miles. From NYC: 80 × 40/7 = 3200/7 ≈ 457.14 miles. Check sum: 5600/7 = 800. ✓
+
+I should note the assumption that they're traveling toward each other. Also note the classic caveat: the problem doesn't specify direction — assume toward each other.
+
+Let me present step by step clearly.
+
+40/7 hours = 5.714285... hours. 0.714285 × 60 = 42.857 minutes. 0.857 × 60 = 51.4 seconds. So 5 h 42 min 51 s.
+
+Let me write it up nicely.## Setting Up
+
+**Assumption:** The trains are heading *toward* each other (the standard reading of this problem). If they were going the same direction, the answer would be different — I'll note that at the end.
+
+---
+
+### Step 1: Find the closing speed
+
+Since they're moving toward each other, the gap between them shrinks at the *sum* of their speeds:
+
+$$60 + 80 = 140 \text{ mph}$$
+
+### Step 2: Divide distance by closing speed
+
+$$t = \frac{800 \text{ mi}}{140 \text{ mph}} = \frac{40}{7} \approx 5.714 \text{ hours}$$
+
+### Step 3: Convert to hours/minutes
+
+$$0.714 \times 60 = 42.86 \text{ minutes}$$
+
+(253 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.352 ± 0.047s  [min 3.319  max 3.386]
+  decode  t/s  : 9.230 ± 0.214  [min 9.079  max 9.381]  <- decode phase only
+  decode time  : 55.487 ± 1.286s  [min 54.577  max 56.396]
+  total  time  : 58.839 ± 1.239s  [min 57.963  max 59.715]
+  total   t/s  : 8.704 ± 0.183  [min 8.574  max 8.833]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.352s → 512 tok → decode 55.487s (9.23 t/s) → total 58.839s (8.70 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Qwen4-35B-A3B-UD-IQ4_XS TTFT=2.774333s tokens=512.000000 decode_s=58.041000s decode_tps=8.839000 total_s=60.815000s total_tps=8.429667 runs_ok=6 status=ok

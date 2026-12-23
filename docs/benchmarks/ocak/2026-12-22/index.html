@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocak v0.16.0 — Native Vulkan Benchmark Diagnostics (2026-12-22)</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem; color: #222; }
+h1 { font-size: 1.55rem; margin-bottom: .25rem; }
+h2 { font-size: 1.1rem; margin-top: 2rem; }
+.subtitle { color: #666; font-size: .9rem; margin-bottom: 1.5rem; }
+table { border-collapse: collapse; width: 100%; max-width: 1500px; font-size: .84rem; }
+th { text-align: left; padding: .5rem; border-bottom: 2px solid #333; white-space: nowrap; font-size: .78rem; }
+td { padding: .45rem .5rem; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:hover { background: #f0f4ff; }
+.num { text-align: right; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+.small { font-size: .72rem; color: #777; }
+.ok { color: #15803d; font-weight: bold; }
+.legend, .footer { max-width: 1100px; padding: .8rem 1rem; background: #f8f9fa; border-radius: 6px; font-size: .88rem; line-height: 1.45; }
+.footer { margin-top: 1.5rem; background: none; padding-left: 0; color: #555; }
+.warn { color: #a16207; }
+code { background: #f3f4f6; padding: .05rem .25rem; border-radius: 3px; }
+a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+<h1>Ocak v0.16.0 — Native Vulkan Benchmark Diagnostics</h1>
+<div class="subtitle">11 native-Vulkan GGUF models · 2026-12-22 · Intel Iris Xe integrated GPU · 6 measured runs per model</div>
+<div class="legend">
+<strong>Purpose:</strong> reproducible upstream diagnostics for <a href="https://github.com/Mechres/ocak">Ocak</a>,
+not a quality ranking. Every model completed all 6 runs (3 prompts × 2 runs) with one warmup request per prompt.
+<br><strong>Configuration:</strong> Ocak v0.16.0, commit <code>2ac1b986839a1e2d64e490cc505de7241c7a2b2d</code>,
+native Vulkan on GPU 0, context 16384, seed 42, temperature 0.0, 512-token cap, 60 s inter-model cooldown.
+See <a href="config.json">config.json</a> for effective per-model settings and <a href="environment.json">environment.json</a> for hardware/driver details.
+</div>
+<h2>Model-level results</h2>
+<table>
+<thead><tr><th>Model / evidence</th><th>Runs</th><th>Ctx</th><th>TTFT (s)</th><th>Decode (t/s)</th><th>Total (t/s)</th><th>Tokens avg</th><th>Pkg W mean</th><th>Temp max °C</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>Inkling-2-Mini-UD-Q4_K_XL</strong><br><span class="small"><a href="logs/Inkling-2-Mini-UD-Q4_K_XL.log.run">run log</a> · <a href="drift/Inkling-2-Mini-UD-Q4_K_XL.drift.csv">drift</a> · <a href="turbostat/Inkling-2-Mini-UD-Q4_K_XL.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">6.646</td><td class="num"><strong>2.135</strong></td><td class="num">2.078</td><td class="num">512.0</td><td class="num">15.1</td><td class="num">82.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0</strong><br><span class="small"><a href="logs/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.log.run">run log</a> · <a href="drift/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.drift.csv">drift</a> · <a href="turbostat/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">3.098</td><td class="num"><strong>6.102</strong></td><td class="num">5.864</td><td class="num">464.3</td><td class="num">18.2</td><td class="num">84.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M</strong><br><span class="small"><a href="logs/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M.log.run">run log</a> · <a href="drift/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M.drift.csv">drift</a> · <a href="turbostat/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">3.241</td><td class="num"><strong>5.375</strong></td><td class="num">5.199</td><td class="num">512.0</td><td class="num">19.1</td><td class="num">84.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>Ornith-1.5-35B-A3B-APEX-MTP-Compact</strong><br><span class="small"><a href="logs/Ornith-1.5-35B-A3B-APEX-MTP-Compact.log.run">run log</a> · <a href="drift/Ornith-1.5-35B-A3B-APEX-MTP-Compact.drift.csv">drift</a> · <a href="turbostat/Ornith-1.5-35B-A3B-APEX-MTP-Compact.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">2.113</td><td class="num"><strong>10.202</strong></td><td class="num">9.792</td><td class="num">512.0</td><td class="num">17.7</td><td class="num">82.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>Ornith-1.5-35B-A3B-Q4_K_M</strong><br><span class="small"><a href="logs/Ornith-1.5-35B-A3B-Q4_K_M.log.run">run log</a> · <a href="drift/Ornith-1.5-35B-A3B-Q4_K_M.drift.csv">drift</a> · <a href="turbostat/Ornith-1.5-35B-A3B-Q4_K_M.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">1.994</td><td class="num"><strong>9.774</strong></td><td class="num">9.414</td><td class="num">512.0</td><td class="num">17.3</td><td class="num">82.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>Qwen3.6-35B-A3B-UD-Q5_K_M</strong><br><span class="small"><a href="logs/Qwen3.6-35B-A3B-UD-Q5_K_M.log.run">run log</a> · <a href="drift/Qwen3.6-35B-A3B-UD-Q5_K_M.drift.csv">drift</a> · <a href="turbostat/Qwen3.6-35B-A3B-UD-Q5_K_M.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">2.619</td><td class="num"><strong>6.435</strong></td><td class="num">6.232</td><td class="num">512.0</td><td class="num">18.0</td><td class="num">83.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>Qwen3.8-35B-A3B-Q5_K_M</strong><br><span class="small"><a href="logs/Qwen3.8-35B-A3B-Q5_K_M.log.run">run log</a> · <a href="drift/Qwen3.8-35B-A3B-Q5_K_M.drift.csv">drift</a> · <a href="turbostat/Qwen3.8-35B-A3B-Q5_K_M.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">2.043</td><td class="num"><strong>10.009</strong></td><td class="num">9.616</td><td class="num">496.0</td><td class="num">17.9</td><td class="num">83.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>Qwen4-35B-A3B-UD-IQ4_XS</strong><br><span class="small"><a href="logs/Qwen4-35B-A3B-UD-IQ4_XS.log.run">run log</a> · <a href="drift/Qwen4-35B-A3B-UD-IQ4_XS.drift.csv">drift</a> · <a href="turbostat/Qwen4-35B-A3B-UD-IQ4_XS.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">2.774</td><td class="num"><strong>8.839</strong></td><td class="num">8.430</td><td class="num">512.0</td><td class="num">16.7</td><td class="num">82.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>gemma-3-4b-it-UD-Q4_K_XL</strong><br><span class="small"><a href="logs/gemma-3-4b-it-UD-Q4_K_XL.log.run">run log</a> · <a href="drift/gemma-3-4b-it-UD-Q4_K_XL.drift.csv">drift</a> · <a href="turbostat/gemma-3-4b-it-UD-Q4_K_XL.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">0.295</td><td class="num"><strong>11.030</strong></td><td class="num">10.955</td><td class="num">434.7</td><td class="num">18.5</td><td class="num">81.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>gemma-4-26B-A4B-it-qat-UD-Q4_K_XL</strong><br><span class="small"><a href="logs/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.log.run">run log</a> · <a href="drift/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.drift.csv">drift</a> · <a href="turbostat/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">0.841</td><td class="num"><strong>6.508</strong></td><td class="num">6.439</td><td class="num">512.0</td><td class="num">17.4</td><td class="num">82.0</td><td class="ok">ok</td></tr>
+<tr><td><strong>nemotron-3-nano</strong><br><span class="small"><a href="logs/nemotron-3-nano.log.run">run log</a> · <a href="drift/nemotron-3-nano.drift.csv">drift</a> · <a href="turbostat/nemotron-3-nano.turbostat.csv">turbostat</a></span></td><td class="num">6</td><td class="num">16384</td><td class="num">4.520</td><td class="num"><strong>7.233</strong></td><td class="num">6.756</td><td class="num">459.7</td><td class="num">18.5</td><td class="num">86.0</td><td class="ok">ok</td></tr>
+</tbody>
+</table>
+<h2>Reproduction data</h2>
+<div class="legend">
+<a href="summary.csv">summary.csv</a> — model-level aggregate results ·
+<a href="runs.csv">runs.csv</a> — every timed run, prompt ID, TTFT, decode speed and warnings ·
+<a href="prompts.json">prompts.json</a> — exact prompts and HTTP request template<br>
+<a href="config.json">config.json</a> — engine/build, global settings and effective per-model configuration ·
+<a href="environment.json">environment.json</a> — hardware, software and observed operating envelope ·
+<a href="SHA256SUMS">SHA256SUMS</a> — integrity manifest for this bundle<br>
+The <code>logs/</code>, <code>drift/</code> and <code>turbostat/</code> directories contain the corresponding sanitized raw evidence, including generated model outputs and time-series telemetry.
+</div>
+<div class="footer">
+<p><strong>Caveats.</strong> This is an Ocak-only sweep: there is no llama.cpp arm in this dataset, so cross-engine comparisons are indicative rather than controlled A/B results.
+The raw client label <code>backend: llama [CPU]</code> is a generic endpoint/proc-metadata label, not the actual engine or device; the measured engine is Ocak native Vulkan on GPU 0.
+Throughput measures emitted tokens, including reasoning tokens where applicable, not answer quality or completed-answer throughput.</p>
+<p><strong>Observed conditions.</strong> Host maintenance services were paused during the sweep and restored afterwards; transparent hugepages were set to <code>never</code> and the CPU governor to <code>powersave</code>.
+Package power averaged 15.1–19.1 W across models and maximum package temperature stayed at 81–86 °C. No failed runs were recorded in summary.csv; kernel-log GPU-hang/device-lost review is outside this publisher.
+<span class="warn">Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=27MHz, gt_act=n/aMHz; benchmark status remained OK.</span></p>
+<p><strong>Privacy.</strong> This is the single canonical sanitized publication used locally and publicly. Private paths are normalized to <code>./models</code>; hostnames, usernames, process IDs, device UUIDs and serial numbers are excluded. The private raw sweep remains separate and unchanged.</p>
+</div>
+</body>
+</html>
