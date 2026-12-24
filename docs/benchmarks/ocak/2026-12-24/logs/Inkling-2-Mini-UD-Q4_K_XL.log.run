@@ -1,0 +1,289 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 2.673s  decode 2.29 t/s
+
+The user asks for an explanation of quantum computing in 3 paragraphs. Need answer concise, accurate, 3 paragraphs. Need ensure exactly 3 paragraphs. Explain basics: qubits vs bits, superposition/entanglement, algorithms/applications and challenges. No need for citations. Need final only. Ensure no extra paragraphs. Let's craft 3 paragraphs.
+
+Paragraph 1: classical computing uses bits 0/1; quantum uses qubits, can exist in superposition of 0 and 1, with amplitudes; measurement yields probabilistic outcome; entanglement links qubits so system state not just independent bits.
+Paragraph 2: quantum computers manipulate these states with gates; interference can amplify correct answers and cancel wrong ones; not just faster brute force; suited to problems like factoring, simulation of quantum systems, optimization, machine learning.
+Paragraph 3: current status: noisy intermediate-scale quantum devices limited qubit counts/coherence; error correction and fault tolerance needed; practical impact expected in chemistry/materials, cryptography, optimization, but not general replacement for classical computers.
+
+Need be careful: "3 paragraphs" exactly. Final with 3 paragraphs separated by blank lines. No bullets. Good.Quantum computing is a model of computation that uses quantum bits, or qubits, instead of classical bits. A classical bit is either 0 or 1, while a qubit can exist in a superposition of 0 and 1, described by probabilities or amplitudes. When measured, a qubit collapses to one definite outcome, so quantum computers do not simply “try all answers at once”; they use carefully arranged interference so that wrong answers cancel out and useful answers are more likely to appear.
+
+The key resources are superposition, entanglement, and interference. Entanglement means qubits can be correlated in ways impossible for ordinary bits, allowing a small number of qubits to represent a very large state space. Quantum gates transform this state, and algorithms such as Shor’s algorithm for factoring or quantum simulation methods for molecules and materials exploit these effects to solve certain problems more efficiently than known classical approaches.
+
+Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on
+
+(346 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 2.661s  decode 2.31 t/s
+
+The user asks for an explanation of quantum computing in 3 paragraphs. Need answer concise, accurate, 3 paragraphs. Need ensure exactly 3 paragraphs. Explain basics: qubits vs bits, superposition/entanglement, algorithms/applications and challenges. No need for citations. Need final only. Ensure no extra paragraphs. Let's craft 3 paragraphs.
+
+Paragraph 1: classical computing uses bits 0/1; quantum uses qubits, can exist in superposition of 0 and 1, with amplitudes; measurement yields probabilistic outcome; entanglement links qubits so system state not just independent bits.
+Paragraph 2: quantum computers manipulate these states with gates; interference can amplify correct answers and cancel wrong ones; not just faster brute force; suited to problems like factoring, simulation of quantum systems, optimization, machine learning.
+Paragraph 3: current status: noisy intermediate-scale quantum devices limited qubit counts/coherence; error correction and fault tolerance needed; practical impact expected in chemistry/materials, cryptography, optimization, but not general replacement for classical computers.
+
+Need be careful: "3 paragraphs" exactly. Final with 3 paragraphs separated by blank lines. No bullets. Good.Quantum computing is a model of computation that uses quantum bits, or qubits, instead of classical bits. A classical bit is either 0 or 1, while a qubit can exist in a superposition of 0 and 1, described by probabilities or amplitudes. When measured, a qubit collapses to one definite outcome, so quantum computers do not simply “try all answers at once”; they use carefully arranged interference so that wrong answers cancel out and useful answers are more likely to appear.
+
+The key resources are superposition, entanglement, and interference. Entanglement means qubits can be correlated in ways impossible for ordinary bits, allowing a small number of qubits to represent a very large state space. Quantum gates transform this state, and algorithms such as Shor’s algorithm for factoring or quantum simulation methods for molecules and materials exploit these effects to solve certain problems more efficiently than known classical approaches.
+
+Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on
+
+(346 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Inkling-2-Mini-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 2.667 ± 0.008s  [min 2.661  max 2.673]
+  decode  t/s  : 2.301 ± 0.011  [min 2.293  max 2.309]  <- decode phase only
+  decode time  : 222.524 ± 1.074s  [min 221.765  max 223.284]
+  total  time  : 225.191 ± 1.082s  [min 224.426  max 225.956]
+  total   t/s  : 2.274 ± 0.011  [min 2.266  max 2.281]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.667s → 512 tok → decode 222.524s (2.30 t/s) → total 225.191s (2.27 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.149s  decode 2.30 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time with docstring and type hints. This is a classic algorithmic problem. Let me think about the implementation.
+
+The standard approach: use two pointers, one for each list, and compare elements, appending the smaller one to the result. This is O(n + m) where n and m are the lengths of the two lists, which is O(n) if we consider total size.
+
+Type hints: I should use generics. Something like:
+
+```python
+from typing import List, TypeVar, Sequence
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    ...
+```
+
+Or use `Sequence[T]` for input and `List[T]` for output. Since the lists are sorted, we can assume they're sorted ascending.
+
+Implementation:
+
+```python
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        list1: A sorted list of comparable elements.
+        list2: A sorted list of comparable elements.
+
+    Returns:
+        A new sorted list containing all elements from both input lists.
+
+    Time complexity: O(n + m), where n and m are the lengths of the input lists.
+    Space complexity: O(n + m) for the output list.
+    """
+    result: List[T] = []
+    i = j = 0
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    return result
+```
+
+Note: `result.extend(list1[i:])` creates a slice copy, which is O(
+
+(238 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.150s  decode 2.31 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time with docstring and type hints. This is a classic algorithmic problem. Let me think about the implementation.
+
+The standard approach: use two pointers, one for each list, and compare elements, appending the smaller one to the result. This is O(n + m) where n and m are the lengths of the two lists, which is O(n) if we consider total size.
+
+Type hints: I should use generics. Something like:
+
+```python
+from typing import List, TypeVar, Sequence
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    ...
+```
+
+Or use `Sequence[T]` for input and `List[T]` for output. Since the lists are sorted, we can assume they're sorted ascending.
+
+Implementation:
+
+```python
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        list1: A sorted list of comparable elements.
+        list2: A sorted list of comparable elements.
+
+    Returns:
+        A new sorted list containing all elements from both input lists.
+
+    Time complexity: O(n + m), where n and m are the lengths of the input lists.
+    Space complexity: O(n + m) for the output list.
+    """
+    result: List[T] = []
+    i = j = 0
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    return result
+```
+
+Note: `result.extend(list1[i:])` creates a slice copy, which is O(
+
+(238 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Inkling-2-Mini-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.149 ± 0.001s  [min 3.149  max 3.150]
+  decode  t/s  : 2.306 ± 0.001  [min 2.305  max 2.307]  <- decode phase only
+  decode time  : 222.060 ± 0.115s  [min 221.979  max 222.141]
+  total  time  : 225.209 ± 0.114s  [min 225.129  max 225.290]
+  total   t/s  : 2.273 ± 0.001  [min 2.273  max 2.274]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.149s → 512 tok → decode 222.060s (2.31 t/s) → total 225.209s (2.27 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   497 tok  ttft 3.204s  decode 2.30 t/s
+
+The user asks: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+Need answer step by step. Need consider ambiguity: directions? Chicago and NYC are cities; trains leave toward each other presumably. Distance 800 mi apart. Relative speed = 60+80=140 mph if moving toward each other. Time = distance / relative speed = 800/140 = 40/7 ≈ 5.714 hours ≈ 5 h 43 min. Need mention assumptions: leave at same time, travel directly toward each other, constant speeds, no stops, 800 mi apart initially. If they leave at different times or same direction, different. Need maybe compute positions: Chicago train travels 60*(40/7)=2400/7≈342.857 mi; NYC train travels 80*(40/7)=3200/7≈457.143 mi; sum=5600/7=800. Good.
+
+Need be careful: Chicago to NYC actual distance ~790-800 mi, okay.
+
+Need produce final with steps. Since user asked step by step, provide concise step-by-step. No need to mention hidden thinking. Ensure no unsupported claims. Could include formula.
+
+Need answer maybe "after 5 5/7 hours". Let's craft with equations.
+
+Need note if they are moving toward each other. If not, cannot determine. Start with assumption.
+
+Final should be moderate detail.Assuming they leave at the same time, travel directly toward each other, and maintain constant speeds:
+
+1. Initial distance apart: 800 miles  
+2. Closing speed = 60 mph + 80 mph = 140 mph  
+3. Time to meet = distance ÷ closing speed  
+   = 800 ÷ 140  
+   = 40/7 hours  
+   ≈ 5.714 hours  
+
+Convert to hours/minutes:  
+0.714 hours × 60 ≈ 42.9 minutes  
+
+So they meet about **5 hours and 43 minutes** after leaving.
+
+Check: Chicago train goes 60 × 40/7 ≈ 342.9 mi; NYC train goes 80 × 40/7 ≈ 457.1 mi; total ≈ 800 mi.
+
+(289 words, 497 tokens)
+
+── run 2/2   497 tok  ttft 3.211s  decode 2.29 t/s
+
+The user asks: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+Need answer step by step. Need consider ambiguity: directions? Chicago and NYC are cities; trains leave toward each other presumably. Distance 800 mi apart. Relative speed = 60+80=140 mph if moving toward each other. Time = distance / relative speed = 800/140 = 40/7 ≈ 5.714 hours ≈ 5 h 43 min. Need mention assumptions: leave at same time, travel directly toward each other, constant speeds, no stops, 800 mi apart initially. If they leave at different times or same direction, different. Need maybe compute positions: Chicago train travels 60*(40/7)=2400/7≈342.857 mi; NYC train travels 80*(40/7)=3200/7≈457.143 mi; sum=5600/7=800. Good.
+
+Need be careful: Chicago to NYC actual distance ~790-800 mi, okay.
+
+Need produce final with steps. Since user asked step by step, provide concise step-by-step. No need to mention hidden thinking. Ensure no unsupported claims. Could include formula.
+
+Need answer maybe "after 5 5/7 hours". Let's craft with equations.
+
+Need note if they are moving toward each other. If not, cannot determine. Start with assumption.
+
+Final should be moderate detail.Assuming they leave at the same time, travel directly toward each other, and maintain constant speeds:
+
+1. Initial distance apart: 800 miles  
+2. Closing speed = 60 mph + 80 mph = 140 mph  
+3. Time to meet = distance ÷ closing speed  
+   = 800 ÷ 140  
+   = 40/7 hours  
+   ≈ 5.714 hours  
+
+Convert to hours/minutes:  
+0.714 hours × 60 ≈ 42.9 minutes  
+
+So they meet about **5 hours and 43 minutes** after leaving.
+
+Check: Chicago train goes 60 × 40/7 ≈ 342.9 mi; NYC train goes 80 × 40/7 ≈ 457.1 mi; total ≈ 800 mi.
+
+(289 words, 497 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Inkling-2-Mini-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 497.000 ± 0.000  [min 497.000  max 497.000]
+  TTFT         : 3.207 ± 0.005s  [min 3.204  max 3.211]
+  decode  t/s  : 2.295 ± 0.001  [min 2.294  max 2.296]  <- decode phase only
+  decode time  : 216.593 ± 0.123s  [min 216.506  max 216.680]
+  total  time  : 219.800 ± 0.128s  [min 219.710  max 219.891]
+  total   t/s  : 2.261 ± 0.001  [min 2.260  max 2.262]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.207s → 497 tok → decode 216.593s (2.29 t/s) → total 219.800s (2.26 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Inkling-2-Mini-UD-Q4_K_XL TTFT=3.007667s tokens=507.000000 decode_s=220.392333s decode_tps=2.300667 total_s=223.400000s total_tps=2.269333 runs_ok=6 status=ok

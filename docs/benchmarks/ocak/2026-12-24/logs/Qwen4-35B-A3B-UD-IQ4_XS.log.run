@@ -1,0 +1,299 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.248s  decode 8.15 t/s
+
+The user wants an explanation of quantum computing in three paragraphs. Straightforward request. Let me write a clear, accurate, accessible explanation in exactly three paragraphs.
+
+Paragraph 1: What a quantum computer is — qubits, superposition, contrast with classical bits.
+Paragraph 2: The mechanics — entanglement, interference, gates, why it's hard (decoherence, error correction).
+Paragraph 3: What it's good for / applications and realistic expectations.
+
+Keep it well-paced, not too long per paragraph.## Quantum Computing in Three Paragraphs
+
+**The basic idea.** A classical computer stores all its information as bits — tiny switches that are either 0 or 1. A quantum computer stores information in *qubits*, which can exist in a **superposition** of both states at once. This isn't just a case of "we don't know which it is"; a qubit genuinely occupies a blend of 0 and 1, described by a pair of numbers (amplitudes) whose squared magnitudes give the probability of measuring each outcome. The power comes from scaling: while 3 classical bits describe one of 8 states, 3 qubits are described by a superposition spanning all 8 simultaneously, and 300 qubits span more combinations than there are atoms in the observable universe. Physically, qubits are built from things that obey quantum mechanics — trapped ions, superconducting circuits, photon polarizations, electron spins — each engineered so its quantum state can be manipulated and read out.
+
+**Why it's hard, and where the magic actually comes from.** Superposition alone doesn't give you anything, because measuring a qubit collapses it to a single random answer. The real work happens through two other quantum properties. **Entanglement** links qubits so their states can't be described independently, creating correlations with no classical equivalent. **Interference** is the crucial trick: quantum algorithms are choreographed so that amplitudes leading to wrong answers cancel out destructively while amplitudes leading to the right answer reinforce each other, so that when you finally measure, the correct result is overwhelmingly likely. Designing those choreographies — sequences of quantum logic gates — is the heart of algorithm research, and only a handful of algorithms (Shor's factoring, Grover's search, quantum simulation of molecules) show clear advantage. Meanwhile, qubits are extraordinarily fragile: stray heat, vibration, or electromagnetic noise destroys their delicate states in microseconds. This
+
+(370 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.325s  decode 8.49 t/s
+
+The user wants an explanation of quantum computing in three paragraphs. Straightforward request. Let me write a clear, accurate, accessible explanation in exactly three paragraphs.
+
+Paragraph 1: What a quantum computer is — qubits, superposition, contrast with classical bits.
+Paragraph 2: The mechanics — entanglement, interference, gates, why it's hard (decoherence, error correction).
+Paragraph 3: What it's good for / applications and realistic expectations.
+
+Keep it well-paced, not too long per paragraph.## Quantum Computing in Three Paragraphs
+
+**The basic idea.** A classical computer stores all its information as bits — tiny switches that are either 0 or 1. A quantum computer stores information in *qubits*, which can exist in a **superposition** of both states at once. This isn't just a case of "we don't know which it is"; a qubit genuinely occupies a blend of 0 and 1, described by a pair of numbers (amplitudes) whose squared magnitudes give the probability of measuring each outcome. The power comes from scaling: while 3 classical bits describe one of 8 states, 3 qubits are described by a superposition spanning all 8 simultaneously, and 300 qubits span more combinations than there are atoms in the observable universe. Physically, qubits are built from things that obey quantum mechanics — trapped ions, superconducting circuits, photon polarizations, electron spins — each engineered so its quantum state can be manipulated and read out.
+
+**Why it's hard, and where the magic actually comes from.** Superposition alone doesn't give you anything, because measuring a qubit collapses it to a single random answer. The real work happens through two other quantum properties. **Entanglement** links qubits so their states can't be described independently, creating correlations with no classical equivalent. **Interference** is the crucial trick: quantum algorithms are choreographed so that amplitudes leading to wrong answers cancel out destructively while amplitudes leading to the right answer reinforce each other, so that when you finally measure, the correct result is overwhelmingly likely. Designing those choreographies — sequences of quantum logic gates — is the heart of algorithm research, and only a handful of algorithms (Shor's factoring, Grover's search, quantum simulation of molecules) show clear advantage. Meanwhile, qubits are extraordinarily fragile: stray heat, vibration, or electromagnetic noise destroys their delicate states in microseconds. This
+
+(370 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.286 ± 0.054s  [min 1.248  max 1.325]
+  decode  t/s  : 8.321 ± 0.238  [min 8.152  max 8.489]  <- decode phase only
+  decode time  : 61.557 ± 1.762s  [min 60.311  max 62.803]
+  total  time  : 62.843 ± 1.708s  [min 61.636  max 64.051]
+  total   t/s  : 8.150 ± 0.222  [min 7.994  max 8.307]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.286s → 512 tok → decode 61.557s (8.32 t/s) → total 62.843s (8.15 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.513s  decode 8.60 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time, with docstring and type hints. Let me write a clean, well-documented implementation.
+
+I should consider:
+- Type hints: `list[int]` or `Sequence[int]`? Generic would be nice with `TypeVar` and `SupportsRichComparison`.
+- Docstring: Google-style or NumPy-style with Args, Returns, Raises, Examples.
+- O(n) time: two-pointer merge.
+- Stability: when equal, take from first list.
+
+Let me write a generic version but keep it readable. I'll provide the main implementation plus maybe a brief note on variants.
+
+Let me write:
+
+```python
+from typing import TypeVar
+from typing_extensions import SupportsRichComparison
+
+T = TypeVar("T", bound=SupportsRichComparison)
+
+
+def merge_sorted(a: list[T], b: list[T]) -> list[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    ...
+    """
+    result: list[T] = []
+    i = j = 0
+    len_a, len_b = len(a), len(b)
+    while i < len_a and j < len_b:
+        if b[j] < a[i]:
+            result.append(b[j])
+            j += 1
+        else:
+            result.append(a[i])
+            i += 1
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result
+```
+
+Note: `if b[j] < a[i]` gives stability (ties go to a). Good.
+
+Complexity: O(n + m) time, O(n + m) space.
+
+I could also mention using `heapq.merge` for laziness, and `sorted(a + b)` is O(n log n).
+
+Let me include a doctest-style example in the docstring.
+
+I'll keep the answer focused: the function, a short explanation, and maybe a note about the generic version / heapq.merge. Format with code block and brief prose. Not too long.
+
+Should I use `Sequence[T]` for inputs to be more permissive? That's nicer — accepts tuples, ranges, etc. But then slicing works on Sequence too. Yes, `Sequence[T]` is fine and slicing works. I'll use `Sequence[T]` for inputs and return `list[T]`.
+
+For the Type
+
+(280 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.586s  decode 8.95 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time, with docstring and type hints. Let me write a clean, well-documented implementation.
+
+I should consider:
+- Type hints: `list[int]` or `Sequence[int]`? Generic would be nice with `TypeVar` and `SupportsRichComparison`.
+- Docstring: Google-style or NumPy-style with Args, Returns, Raises, Examples.
+- O(n) time: two-pointer merge.
+- Stability: when equal, take from first list.
+
+Let me write a generic version but keep it readable. I'll provide the main implementation plus maybe a brief note on variants.
+
+Let me write:
+
+```python
+from typing import TypeVar
+from typing_extensions import SupportsRichComparison
+
+T = TypeVar("T", bound=SupportsRichComparison)
+
+
+def merge_sorted(a: list[T], b: list[T]) -> list[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    ...
+    """
+    result: list[T] = []
+    i = j = 0
+    len_a, len_b = len(a), len(b)
+    while i < len_a and j < len_b:
+        if b[j] < a[i]:
+            result.append(b[j])
+            j += 1
+        else:
+            result.append(a[i])
+            i += 1
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result
+```
+
+Note: `if b[j] < a[i]` gives stability (ties go to a). Good.
+
+Complexity: O(n + m) time, O(n + m) space.
+
+I could also mention using `heapq.merge` for laziness, and `sorted(a + b)` is O(n log n).
+
+Let me include a doctest-style example in the docstring.
+
+I'll keep the answer focused: the function, a short explanation, and maybe a note about the generic version / heapq.merge. Format with code block and brief prose. Not too long.
+
+Should I use `Sequence[T]` for inputs to be more permissive? That's nicer — accepts tuples, ranges, etc. But then slicing works on Sequence too. Yes, `Sequence[T]` is fine and slicing works. I'll use `Sequence[T]` for inputs and return `list[T]`.
+
+For the Type
+
+(280 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.549 ± 0.051s  [min 1.513  max 1.586]
+  decode  t/s  : 8.777 ± 0.243  [min 8.605  max 8.948]  <- decode phase only
+  decode time  : 58.359 ± 1.615s  [min 57.217  max 59.501]
+  total  time  : 59.908 ± 1.564s  [min 58.802  max 61.014]
+  total   t/s  : 8.549 ± 0.223  [min 8.391  max 8.707]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.549s → 512 tok → decode 58.359s (8.78 t/s) → total 59.908s (8.55 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.648s  decode 8.95 t/s
+
+The user asks a classic "train problem" but wants step by step. Let me solve it.
+
+Two trains, 800 miles apart, moving toward each other. Train A leaves Chicago at 60 mph, Train B leaves NYC at 80 mph.
+
+Combined closing speed = 140 mph. Time = 800/140 = 5.714... hours = 5 hours 42.857 minutes ≈ 5 h 42 min 51.4 s.
+
+Distance from Chicago: 60 × 40/7 = 2400/7 ≈ 342.857 miles. From NYC: 80 × 40/7 = 3200/7 ≈ 457.14 miles.
+
+Check: 342.857 + 457.143 = 800. ✓
+
+Note: 800/140 = 40/7 hours = 5 5/7 hours. 5/7 hour = 3000/7 minutes ≈ 42.857 min = 42 min 51.43 s.
+
+Also worth noting the caveat: actual Chicago–NYC distance is ~790-800 miles by rail, but the problem says 800. Also assumption: they travel toward each other on the same track, constant speeds, no stops.
+
+Let me present step by step clearly.
+
+Also could give an alternative algebraic setup: 60t + 80t = 800.
+
+Let me write it nicely.
+
+If they left at, say, noon, they'd meet at 5:42:51 pm. But no start time given, so express as elapsed time.
+
+Let me be careful with the seconds: 0.857142857 min × 60 = 51.43 s. So 5 h 42 min 51.4 s.
+
+Distances: 2400/7 = 342.857142857 mi. 3200/7 = 457.142857 mi.
+
+I'll present the steps.## Setting Up
+
+**Assumptions
+
+(228 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.694s  decode 9.22 t/s
+
+The user asks a classic "train problem" but wants step by step. Let me solve it.
+
+Two trains, 800 miles apart, moving toward each other. Train A leaves Chicago at 60 mph, Train B leaves NYC at 80 mph.
+
+Combined closing speed = 140 mph. Time = 800/140 = 5.714... hours = 5 hours 42.857 minutes ≈ 5 h 42 min 51.4 s.
+
+Distance from Chicago: 60 × 40/7 = 2400/7 ≈ 342.857 miles. From NYC: 80 × 40/7 = 3200/7 ≈ 457.14 miles.
+
+Check: 342.857 + 457.143 = 800. ✓
+
+Note: 800/140 = 40/7 hours = 5 5/7 hours. 5/7 hour = 3000/7 minutes ≈ 42.857 min = 42 min 51.43 s.
+
+Also worth noting the caveat: actual Chicago–NYC distance is ~790-800 miles by rail, but the problem says 800. Also assumption: they travel toward each other on the same track, constant speeds, no stops.
+
+Let me present step by step clearly.
+
+Also could give an alternative algebraic setup: 60t + 80t = 800.
+
+Let me write it nicely.
+
+If they left at, say, noon, they'd meet at 5:42:51 pm. But no start time given, so express as elapsed time.
+
+Let me be careful with the seconds: 0.857142857 min × 60 = 51.43 s. So 5 h 42 min 51.4 s.
+
+Distances: 2400/7 = 342.857142857 mi. 3200/7 = 457.142857 mi.
+
+I'll present the steps.## Setting Up
+
+**Assumptions
+
+(228 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.671 ± 0.033s  [min 1.648  max 1.694]
+  decode  t/s  : 9.082 ± 0.194  [min 8.945  max 9.220]  <- decode phase only
+  decode time  : 56.386 ± 1.205s  [min 55.534  max 57.237]
+  total  time  : 58.057 ± 1.172s  [min 57.228  max 58.885]
+  total   t/s  : 8.821 ± 0.178  [min 8.695  max 8.947]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.671s → 512 tok → decode 56.386s (9.08 t/s) → total 58.057s (8.82 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Qwen4-35B-A3B-UD-IQ4_XS TTFT=1.502000s tokens=512.000000 decode_s=58.767333s decode_tps=8.726667 total_s=60.269333s total_tps=8.506667 runs_ok=6 status=ok

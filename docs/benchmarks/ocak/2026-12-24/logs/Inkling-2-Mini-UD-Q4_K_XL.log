@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261223-205653
+### instance:   Inkling-2-Mini-UD-Q4_K_XL
+### env file:   ./Inkling-2-Mini-UD-Q4_K_XL.env
+### model:      Inkling-2-Mini-UD-Q4_K_XL
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.17.0-preview
+### oneapi:     n/a (vulkan)
+### started:    2026-12-23 20:57:04
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'Inkling-2-Mini-UD-Q4_K_XL'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=Inkling-2-Mini-UD-Q4_K_XL
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=Inkling-2-Mini-UD-Q4_K_XL samples=1271 gt_cur_mean=1281MHz gt_cur_min=300MHz gt_cur_max=1300MHz gt_act_mean=1294MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=15.6W pkg_temp_max=78.0C
+# SWEEP-SUMMARY instance=Inkling-2-Mini-UD-Q4_K_XL TTFT=3.007667s tokens=507.000000 decode_s=220.392333s decode_tps=2.300667 total_s=223.400000s total_tps=2.269333 runs_ok=6 status=ok

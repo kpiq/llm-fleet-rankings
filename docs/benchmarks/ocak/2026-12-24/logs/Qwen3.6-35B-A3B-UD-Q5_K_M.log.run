@@ -1,0 +1,281 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.725s  decode 6.43 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Thinking Process:
+
+1.  **Deconstruct the Request:**
+    *   Topic: Quantum Computing.
+    *   Constraint: 3 paragraphs.
+    *   Goal: Explain the concept clearly within the constraint.
+
+2.  **Drafting - Paragraph 1: Core Concepts (Qubits vs. Bits, Superposition, Entanglement).**
+    *   *Key ideas:* Classical computers use bits (0 or 1). Quantum computers use qubits. Qubits can be 0, 1, or both simultaneously (superposition). Qubits can be linked (entanglement).
+    *   *Drafting text:* Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+
+3.  **Drafting - Paragraph 2: Mechanism/Advantage (Interference, Speedup, Specific Problems).**
+    *   *Key ideas:* How do we get the answer? Interference amplifies correct answers, cancels wrong ones. What is it good for? Factoring, simulation, optimization. Not faster at everything.
+    *   *Drafting text:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+
+4.  **Drafting - Paragraph 3: Current State/Challenges/Future (Decoherence, Error Correction, Hybrid).**
+    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential
+
+(332 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.732s  decode 6.48 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Thinking Process:
+
+1.  **Deconstruct the Request:**
+    *   Topic: Quantum Computing.
+    *   Constraint: 3 paragraphs.
+    *   Goal: Explain the concept clearly within the constraint.
+
+2.  **Drafting - Paragraph 1: Core Concepts (Qubits vs. Bits, Superposition, Entanglement).**
+    *   *Key ideas:* Classical computers use bits (0 or 1). Quantum computers use qubits. Qubits can be 0, 1, or both simultaneously (superposition). Qubits can be linked (entanglement).
+    *   *Drafting text:* Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+
+3.  **Drafting - Paragraph 2: Mechanism/Advantage (Interference, Speedup, Specific Problems).**
+    *   *Key ideas:* How do we get the answer? Interference amplifies correct answers, cancels wrong ones. What is it good for? Factoring, simulation, optimization. Not faster at everything.
+    *   *Drafting text:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+
+4.  **Drafting - Paragraph 3: Current State/Challenges/Future (Decoherence, Error Correction, Hybrid).**
+    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential
+
+(332 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.6-35B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.729 ± 0.006s  [min 0.725  max 0.732]
+  decode  t/s  : 6.457 ± 0.035  [min 6.432  max 6.482]  <- decode phase only
+  decode time  : 79.294 ± 0.429s  [min 78.990  max 79.597]
+  total  time  : 80.022 ± 0.424s  [min 79.723  max 80.322]
+  total   t/s  : 6.398 ± 0.034  [min 6.374  max 6.422]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.729s → 512 tok → decode 79.294s (6.46 t/s) → total 80.022s (6.40 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.866s  decode 6.39 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Understand the User Request:**
+   - **Task:** Write a Python function to merge two sorted lists.
+   - **Time Complexity:** O(n) where n is the total number of elements in both lists.
+   - **Requirements:** Include a docstring and type hints.
+
+2.  **Key Algorithm:**
+   - Merging two sorted lists is a classic problem, typically solved using a two-pointer approach.
+   - Initialize two pointers, one for each list.
+   - Compare elements at the pointers, append the smaller one to the result list, and advance that pointer.
+   - When one list is exhausted, append the remaining elements of the other list.
+   - This runs in O(n + m) time, which is O(n) if we consider n as the total number of elements.
+
+3.  **Type Hints:**
+   - Input: Two lists of comparable elements (e.g., `list[int]` or `list[float]`, but to be general, `list[T]` where `T` is comparable). Python's `typing` module provides `List` (or `list` in Python 3.9+) and `TypeVar`.
+   - Output: A new sorted list of the same type.
+   - I'll use `list[int]` for simplicity, but I can make it generic with `TypeVar` for better practice. Actually, `list[int]` is fine, but I'll use `list[int]` or `list[float]` or just `list[int]` as a common case. Let's stick to `list[int]` for simplicity, but I'll mention it can be generalized. Actually, Python 3.9+ supports `list[int]`, and I'll use `typing.List` for broader compatibility if needed, but modern Python prefers built-in `list`. I'll use `list[int]` and note it works for any comparable type.
+
+   Let's use:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T', bound=Comparable) # Wait, Python doesn't have Comparable in typing.
+   ```
+   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or
+
+(296 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.870s  decode 6.39 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Understand the User Request:**
+   - **Task:** Write a Python function to merge two sorted lists.
+   - **Time Complexity:** O(n) where n is the total number of elements in both lists.
+   - **Requirements:** Include a docstring and type hints.
+
+2.  **Key Algorithm:**
+   - Merging two sorted lists is a classic problem, typically solved using a two-pointer approach.
+   - Initialize two pointers, one for each list.
+   - Compare elements at the pointers, append the smaller one to the result list, and advance that pointer.
+   - When one list is exhausted, append the remaining elements of the other list.
+   - This runs in O(n + m) time, which is O(n) if we consider n as the total number of elements.
+
+3.  **Type Hints:**
+   - Input: Two lists of comparable elements (e.g., `list[int]` or `list[float]`, but to be general, `list[T]` where `T` is comparable). Python's `typing` module provides `List` (or `list` in Python 3.9+) and `TypeVar`.
+   - Output: A new sorted list of the same type.
+   - I'll use `list[int]` for simplicity, but I can make it generic with `TypeVar` for better practice. Actually, `list[int]` is fine, but I'll use `list[int]` or `list[float]` or just `list[int]` as a common case. Let's stick to `list[int]` for simplicity, but I'll mention it can be generalized. Actually, Python 3.9+ supports `list[int]`, and I'll use `typing.List` for broader compatibility if needed, but modern Python prefers built-in `list`. I'll use `list[int]` and note it works for any comparable type.
+
+   Let's use:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T', bound=Comparable) # Wait, Python doesn't have Comparable in typing.
+   ```
+   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or
+
+(296 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.6-35B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.868 ± 0.003s  [min 0.866  max 0.870]
+  decode  t/s  : 6.389 ± 0.001  [min 6.389  max 6.390]  <- decode phase only
+  decode time  : 80.137 ± 0.009s  [min 80.131  max 80.144]
+  total  time  : 81.005 ± 0.012s  [min 80.997  max 81.014]
+  total   t/s  : 6.321 ± 0.001  [min 6.320  max 6.321]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.868s → 512 tok → decode 80.137s (6.39 t/s) → total 81.005s (6.32 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.986s  decode 6.23 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - Train 1: Leaves Chicago at 60 mph
+   - Train 2: Leaves NYC at 80 mph
+   - Distance between them: 800 miles
+   - Question: When do they meet?
+
+2.  **Identify Key Concepts:**
+   - This is a classic relative speed/meeting problem.
+   - Both trains are moving toward each other (implied by "when do they meet").
+   - Combined speed = speed of train 1 + speed of train 2
+   - Time to meet = Total distance / Combined speed
+
+3.  **Check for Ambiguities/Assumptions:**
+   - The problem doesn't explicitly state they're moving toward each other, but "when do they meet" strongly implies it.
+   - Distance between Chicago and NYC is actually ~790-800 miles by rail, so 800 miles is a reasonable approximation.
+   - I'll assume they start at the same time and move directly toward each other.
+
+4.  **Calculate:**
+   - Combined speed = 60 mph + 80 mph = 140 mph
+   - Distance = 800 miles
+   - Time = Distance / Speed = 800 / 140 = 80/14 = 40/7 ≈ 5.714 hours
+   - Convert to hours and minutes: 0.714 hours × 60 minutes/hour ≈ 42.86 minutes
+   - So, approximately 5 hours and 43 minutes.
+
+5.  **Formulate Response:**
+   - State assumptions clearly (moving toward each other, starting at the same time)
+   - Show step-by-step calculation
+   - Provide final answer in hours and minutes
+   - Keep it concise
+
+   Steps:
+   1. Identify combined speed: 60 + 80 = 140 mph
+   2. Use formula: Time = Distance / Speed
+   3. Calculate: 800 / 140 = 5.714 hours
+   4. Convert: 0.714 × 60 ≈ 43 minutes
+   5. Final answer: ~5 hours 43 minutes after they start
+
+6.
+
+(278 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.988s  decode 6.24 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - Train 1: Leaves Chicago at 60 mph
+   - Train 2: Leaves NYC at 80 mph
+   - Distance between them: 800 miles
+   - Question: When do they meet?
+
+2.  **Identify Key Concepts:**
+   - This is a classic relative speed/meeting problem.
+   - Both trains are moving toward each other (implied by "when do they meet").
+   - Combined speed = speed of train 1 + speed of train 2
+   - Time to meet = Total distance / Combined speed
+
+3.  **Check for Ambiguities/Assumptions:**
+   - The problem doesn't explicitly state they're moving toward each other, but "when do they meet" strongly implies it.
+   - Distance between Chicago and NYC is actually ~790-800 miles by rail, so 800 miles is a reasonable approximation.
+   - I'll assume they start at the same time and move directly toward each other.
+
+4.  **Calculate:**
+   - Combined speed = 60 mph + 80 mph = 140 mph
+   - Distance = 800 miles
+   - Time = Distance / Speed = 800 / 140 = 80/14 = 40/7 ≈ 5.714 hours
+   - Convert to hours and minutes: 0.714 hours × 60 minutes/hour ≈ 42.86 minutes
+   - So, approximately 5 hours and 43 minutes.
+
+5.  **Formulate Response:**
+   - State assumptions clearly (moving toward each other, starting at the same time)
+   - Show step-by-step calculation
+   - Provide final answer in hours and minutes
+   - Keep it concise
+
+   Steps:
+   1. Identify combined speed: 60 + 80 = 140 mph
+   2. Use formula: Time = Distance / Speed
+   3. Calculate: 800 / 140 = 5.714 hours
+   4. Convert: 0.714 × 60 ≈ 43 minutes
+   5. Final answer: ~5 hours 43 minutes after they start
+
+6.
+
+(278 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen3.6-35B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.987 ± 0.001s  [min 0.986  max 0.988]
+  decode  t/s  : 6.237 ± 0.009  [min 6.231  max 6.243]  <- decode phase only
+  decode time  : 82.096 ± 0.112s  [min 82.017  max 82.176]
+  total  time  : 83.083 ± 0.111s  [min 83.005  max 83.162]
+  total   t/s  : 6.162 ± 0.008  [min 6.157  max 6.168]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.987s → 512 tok → decode 82.096s (6.24 t/s) → total 83.083s (6.16 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Qwen3.6-35B-A3B-UD-Q5_K_M TTFT=0.861333s tokens=512.000000 decode_s=80.509000s decode_tps=6.361000 total_s=81.370000s total_tps=6.293667 runs_ok=6 status=ok

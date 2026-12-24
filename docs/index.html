@@ -18,13 +18,13 @@ h1 { font-size: 1.8rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
 <h2>Ocak engine diagnostics — current</h2>
 <div class="card">
 <p>Reproducible diagnostics for <strong>Ocak native Vulkan</strong> on Intel Iris Xe: model-level and per-run measurements, exact prompts and effective configuration, hardware/driver environment, sanitized model outputs, and GPU/CPU/thermal telemetry. This is not a quality ranking or a controlled cross-engine A/B comparison.</p>
-<p><strong>Current publication:</strong> Ocak v0.16.0 (<code>2ac1b986…</code>), 2026-12-23 sweep (13 models × 6 runs, quiesced, 512-token cap, temperature 0, seed 42, context 16384), with config-only <code>OCAK_QMMT_MIN=4096</code>. This edition adds <code>Muse-Glimmer-1.5-30B-INT4-Q4_K</code> and <code>Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M</code>; the 11 earlier models reproduce the 2026-12-22 cells within ~1%.</p>
-<p><a href="benchmarks/ocak/current/"><strong>Open the current Ocak diagnostic bundle</strong></a> · <a href="benchmarks/ocak/2026-12-23/">2026-12-23 snapshot</a> · <a href="benchmarks/ocak/2026-12-22/">2026-12-22 snapshot</a><br>
+<p><strong>Current publication:</strong> Ocak v0.17.0-preview (upstream master <code>7103af7…</code>), 2026-12-24 sweep (13 models × 6 runs, quiesced, 512-token cap, temperature 0, seed 42, context 16384), with bench override <code>OCAK_VK_QMM_ANY_WIDTH=1</code> and <code>OCAK_QMMT_MIN=9</code>. This preview of v0.17.0 (driver-picked-width tiled matmuls on Intel integrated GPUs) improves TTFT on 12/13 models vs v0.16.0 (median ~56%; MoE 55–68%; dense Muse Glimmer 1.5 +5.5%); decode stays within ±1% except Inkling +8.1% and Muse +3.8%. An official v0.17.0 bundle is pending a full sweep on the released tag.</p>
+<p><a href="benchmarks/ocak/current/"><strong>Open the current Ocak diagnostic bundle</strong></a> · <a href="benchmarks/ocak/2026-12-24/">2026-12-24 snapshot</a> · <a href="benchmarks/ocak/2026-12-23/">2026-12-23 snapshot</a> · <a href="benchmarks/ocak/2026-12-22/">2026-12-22 snapshot</a><br>
 <span class="note"><code>current/</code> is a relative symlink advanced to the latest timestamped benchmark publication.</span></p>
 </div>
 
 <h2>Local fleet — 2026-12-17 snapshot</h2>
-<p>Ranked by <strong>Composite Quality × Speed</strong> (quality composite from MMLU-Pro, GPQA, AIME, LiveCodeBench, and HumanEval+; local CPU/GPU tokens/s measurements).</p>
+<p>Ranked by <strong>Composite Quality × Speed</strong> (quality composite from MMLU-Pro, GPQA, AIME, LiveCodeBench, and HumanEval+; local CPU/GPU tokens/s measurements). Updated 2026-12-24: two GPU cells are Ocak native-vk (Vulkan) runs where they beat the llama.cpp SYCL GPU cell on the same GGUF/host (noted in the model rows).</p>
 <ul>
 <li><a href="rankings/local/fleet-ranking-quality.html">Local fleet ranking — HTML</a></li>
 <li><a href="rankings/local/fleet-ranking-quality.xlsx">Local fleet ranking — XLSX</a></li>

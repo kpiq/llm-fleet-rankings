@@ -1,0 +1,535 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.110s  decode 2.35 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to explain quantum computing in 3 paragraphs.
+
+We need to consider: Is there any trick? The user prompt: "Explain quantum computing in 3 paragraphs."
+
+We need to produce exactly 3 paragraphs? Probably yes. Need to be careful: Paragraph definition: separated by blank line. Must be exactly 3 paragraphs.
+
+We should explain quantum computing. Probably simple explanation.
+
+Potential pitfalls: If we add title? That would count as paragraph? Safer to just output 3 paragraphs, no extra headings, no bullet lists? Bullet lists might break paragraph count? Probably avoid.
+
+Make 3 paragraphs.
+
+Paragraph 1: What is quantum computing, qubits vs bits, superposition, entanglement.
+
+Paragraph 2: How quantum algorithms work, interference, parallelism, examples Shor, Grover.
+
+Paragraph 3: Current state, challenges, decoherence, error correction, future applications.
+
+Make sure exactly 3 paragraphs separated by double newline.
+
+Don't add introductory "Here is..." as separate paragraph? That would count. So just start directly.
+
+Ensure no trailing extra paragraph? Trailing newline okay.
+
+Probably need to ensure not accidentally create 4th paragraph via line breaks. Use single block paragraphs.
+
+Make each paragraph reasonably long.
+
+Should we avoid using line breaks within paragraph? Single newline might be considered? Safer to have each paragraph as one line? Or wrapped? In markdown, single newline is not paragraph break, double newline is. But to be safe, write each paragraph as continuous text, then blank line.
+
+Make sure not to use bullet points.
+
+Probably answer should be accessible.
+
+User wants 3 paragraphs. Provide exactly 3.
+
+Potential nuance: The system? No special instructions.
+
+We should comply.
+
+Make sure tone educational.
+
+Paragraph 1: Quantum computing is a new approach... Unlike classical computers that use bits 0 or 1, quantum computers use qubits... superposition... entanglement...
+
+Paragraph 2: ... By manipulating... interference amplifies correct answers... algorithms like Shor's for factoring, Grover's for search... Not magic, not faster for everything...
+
+Paragraph 3: ... Today quantum computers are noisy, fragile... decoherence... need cryogenic... error correction... research... potential applications cryptography, drug discovery, materials, optimization...
+
+Make sure 3 paragraphs.
+
+Check count.
+
+Draft:
+
+Paragraph1: "Quantum computing is a way of using the strange rules of quantum mechanics to process information. Instead of classical bits, which are always either 0 or 1, a quantum computer uses qubits, which can exist in
+
+(369 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 4.261s  decode 2.31 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to explain quantum computing in 3 paragraphs.
+
+We need to consider: Is there any hidden instruction? The user prompt: "Explain quantum computing in 3 paragraphs."
+
+We should just do 3 paragraphs. Probably straightforward.
+
+But need to think: Is there any trick? Possibly the system wants something? The user is simple.
+
+We should produce exactly 3 paragraphs. Paragraphs separated by blank lines.
+
+Make sure not to accidentally create extra paragraphs via line breaks? Typically paragraph = block separated by blank line. Single line breaks maybe okay but safer to have 3 blocks.
+
+Explain quantum computing.
+
+Paragraph 1: What it is, qubits vs bits, superposition, entanglement.
+
+Paragraph 2: How it works, quantum gates, interference, algorithms like Shor, Grover.
+
+Paragraph 3: Current state, challenges, decoherence, error correction, applications, future.
+
+Make sure exactly 3 paragraphs.
+
+Potential pitfalls: Don't add title? Title would count as paragraph? Safer not to add title, introduction line separate. Just output 3 paragraphs.
+
+Don't add bullet points? Bullet points might be considered separate paragraphs? Safer avoid.
+
+Make sure not to add trailing explanation.
+
+Probably need to be concise but thorough.
+
+User wants 3 paragraphs. Provide 3 paragraphs.
+
+Should we ensure length? Probably moderate length paragraphs.
+
+Make sure not to accidentally split paragraph with line wrap? In markdown, line breaks within paragraph are okay if not double newline. We'll write each paragraph as one long block.
+
+Let's draft:
+
+Paragraph 1: Quantum computing is a fundamentally different approach to computation that leverages the principles of quantum mechanics... Unlike classical bits that are 0 or 1, qubits can exist in superposition... Entanglement...
+
+Paragraph 2: Computation is performed by applying quantum gates... Unlike classical... interference amplifies correct answers... This enables exponential speedup for certain problems... Shor's algorithm for factoring, Grover's search...
+
+Paragraph 3: Despite promise, building practical quantum computers is extremely difficult... qubits fragile, decoherence, noise... Need cryogenic temperatures, error correction... Today we have noisy intermediate-scale quantum devices... Potential applications cryptography, materials science, drug discovery, optimization... Future...
+
+Make sure exactly 3 paragraphs.
+
+Check: Do not add "Here is explanation:" as separate paragraph. That would be 4. So start directly.
+
+Make sure final output has exactly two blank line separators.
+
+Probably use \n\n between.
+
+Ensure no extra leading/trailing blank lines? Trailing newline okay.
+
+Probably answer should be
+
+(374 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.686 ± 0.814s  [min 3.110  max 4.261]
+  decode  t/s  : 2.332 ± 0.027  [min 2.312  max 2.351]  <- decode phase only
+  decode time  : 219.591 ± 2.568s  [min 217.776  max 221.407]
+  total  time  : 223.277 ± 3.382s  [min 220.886  max 225.668]
+  total   t/s  : 2.293 ± 0.035  [min 2.269  max 2.318]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.686s → 512 tok → decode 219.591s (2.33 t/s) → total 223.277s (2.29 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 4.220s  decode 2.47 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to write Python function that merges two sorted lists in O(n) time with docstring and type hints.
+
+Probably simple task. Provide function merge_sorted_lists? Or merge? Need type hints. Use typing List? Or built-in list generic Python 3.9+.
+
+Probably provide:
+
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """..."""
+    ...
+
+Implementation O(n) two pointers.
+
+Should we handle? Probably provide code block.
+
+User request simple. Probably answer with just function.
+
+Maybe also include example usage? Probably good.
+
+Make docstring thorough: Args, Returns, Complexity.
+
+Use Python 3.9+ syntax: list[T] -> list[T]
+
+Better to use typing for compatibility? Modern is list[T].
+
+Provide function name: merge_sorted_lists
+
+Implementation:
+
+def merge_sorted_lists(a: list[T], b: list[T]) -> list[T]:
+    merged = []
+    i = j = 0
+    len_a, len_b = len(a), len(b)
+    while i < len_a and j < len_b:
+        if a[i] <= b[j]:
+            merged.append(a[i])
+            i += 1
+        else:
+            merged.append(b[j])
+            j += 1
+    merged.extend(a[i:])
+    merged.extend(b[j:])
+    return merged
+
+That's O(n+m).
+
+Add docstring.
+
+Possibly also handle None? No.
+
+Should we ensure stable? Using <= ensures stability.
+
+Provide final answer concise but complete.
+
+Probably user expects just code.
+
+We can output code block python.
+
+Maybe add if __name__ == "__main__": example.
+
+Probably best to keep simple.
+
+The instruction: Write a Python function...
+
+Answer: Provide function.
+
+Probably no extra fluff? Might be okay to have brief intro.
+
+Probably deliver:
+
+```python
+...
+```
+
+Make sure type hints correct.
+
+Use TypeVar bound? Could be Comparable. Use T = TypeVar("T") . Could add bound? Not necessary.
+
+Better: from typing import TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(first: list[T], second: list[T]) -> list[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        first: A list sorted in ascending order.
+        second: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both
+
+(300 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 4.209s  decode 2.49 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to write Python function that merges two sorted lists in O(n) time with docstring and type hints.
+
+Probably simple task. Provide function merge_sorted_lists? Or merge? Need type hints. Use typing List? Or built-in list generic Python 3.9+.
+
+Probably provide:
+
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """..."""
+    ...
+
+Implementation O(n) two pointers.
+
+Should we handle? Probably provide code block.
+
+User request simple. Probably answer with just function.
+
+Maybe also include example usage? Probably good.
+
+Make docstring thorough: Args, Returns, Complexity.
+
+Use Python 3.9+ syntax: list[T] -> list[T]
+
+Better to use typing for compatibility? Modern is list[T].
+
+Provide function name: merge_sorted_lists
+
+Implementation:
+
+def merge_sorted_lists(a: list[T], b: list[T]) -> list[T]:
+    merged = []
+    i = j = 0
+    len_a, len_b = len(a), len(b)
+    while i < len_a and j < len_b:
+        if a[i] <= b[j]:
+            merged.append(a[i])
+            i += 1
+        else:
+            merged.append(b[j])
+            j += 1
+    merged.extend(a[i:])
+    merged.extend(b[j:])
+    return merged
+
+That's O(n+m).
+
+Add docstring.
+
+Possibly also handle None? No.
+
+Should we ensure stable? Using <= ensures stability.
+
+Provide final answer concise but complete.
+
+Probably user expects just code.
+
+We can output code block python.
+
+Maybe add if __name__ == "__main__": example.
+
+Probably best to keep simple.
+
+The instruction: Write a Python function...
+
+Answer: Provide function.
+
+Probably no extra fluff? Might be okay to have brief intro.
+
+Probably deliver:
+
+```python
+...
+```
+
+Make sure type hints correct.
+
+Use TypeVar bound? Could be Comparable. Use T = TypeVar("T") . Could add bound? Not necessary.
+
+Better: from typing import TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(first: list[T], second: list[T]) -> list[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        first: A list sorted in ascending order.
+        second: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both
+
+(300 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 4.214 ± 0.008s  [min 4.209  max 4.220]
+  decode  t/s  : 2.479 ± 0.012  [min 2.470  max 2.487]  <- decode phase only
+  decode time  : 206.548 ± 0.992s  [min 205.847  max 207.250]
+  total  time  : 210.763 ± 1.000s  [min 210.056  max 211.469]
+  total   t/s  : 2.429 ± 0.012  [min 2.421  max 2.437]  <- incl. prefill latency
+  PIPELINE     : TTFT=4.214s → 512 tok → decode 206.548s (2.48 t/s) → total 210.763s (2.43 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.693s  decode 2.33 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to answer step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?
+
+We need to interpret problem. Probably trains heading towards each other? Chicago to NYC distance ~ 800 miles? Actually Chicago to NYC is about 800 miles by rail? Approx 790 miles. So they leave simultaneously? Assume they leave at same time, heading towards each other.
+
+Then relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800 / 140 = 5.714... hours = 5 hours 42 minutes 51 seconds approx.
+
+Step by step.
+
+Probably need to explain.
+
+User prompt: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+We should provide step-by-step solution.
+
+Possibly ambiguous: direction? Assume towards each other. If same direction? Probably towards each other.
+
+We can provide steps:
+
+1. Identify given.
+2. Find closing speed.
+3. Use formula time = distance / speed.
+4. Calculate.
+5. Convert decimal to hours minutes.
+
+800/140 = 80/14 = 40/7 = 5.7142857...
+
+0.7142857 * 60 = 42.857142 minutes. 0.857142 * 60 = 51.428 seconds.
+
+So about 5h 43 min after departure.
+
+Also distance each traveled: Chicago train: 60 * 40/7 = 2400/7 ≈ 342.86 miles. NYC train: 80 * 40/7 = 3200/7 ≈ 457.14 miles. Sum = 800.
+
+Check.
+
+Possibly if they don't leave at same time? Assume same time.
+
+We could also show alternative method: Let t be time, 60t + 80t = 800.
+
+Solve.
+
+Probably answer simple.
+
+User likely wants step-by-step tutorial.
+
+Should we ask clarifying? No, just answer.
+
+Probably format nicely.
+
+Use bullet points or numbered steps.
+
+Potentially also note assumptions: constant speed, start same time, travel toward each other, straight line distance 800 mi.
+
+Make answer clear.
+
+Possibly user is testing? Might be simple math problem.
+
+We should respond helpfully.
+
+Probably use friendly tone.
+
+Should we include units?
+
+Yes.
+
+Potentially also mention if they leave at e
+
+(333 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.682s  decode 2.37 t/s  ⚠️  thinking tokens only — increase --tokens
+
+We need to answer step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?
+
+We need to interpret problem. Probably trains heading towards each other? Chicago to NYC distance ~ 800 miles? Actually Chicago to NYC is about 800 miles by rail? Approx 790 miles. So they leave simultaneously? Assume they leave at same time, heading towards each other.
+
+Then relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800 / 140 = 5.714... hours = 5 hours 42 minutes 51 seconds approx.
+
+Step by step.
+
+Probably need to explain.
+
+User prompt: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+We should provide step-by-step solution.
+
+Possibly ambiguous: direction? Assume towards each other. If same direction? Probably towards each other.
+
+We can provide steps:
+
+1. Identify given.
+2. Determine closing speed.
+3. Use formula time = distance / speed.
+4. Calculate.
+5. Convert decimal to hours minutes.
+
+800/140 = 80/14 = 40/7 = 5.7142857...
+
+0.7142857 * 60 = 42.857142 minutes. 0.857142 * 60 = 51.428 seconds.
+
+So about 5h 43 min after departure.
+
+Also distance traveled: Chicago train: 60 * 40/7 = 2400/7 ≈ 342.86 miles. NYC train: 80 * 40/7 = 3200/7 ≈ 457.14 miles. Sum = 800.
+
+Check.
+
+Possibly user wants simple answer.
+
+We should be careful: Might be trick? Train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart? Could be they leave at same time? Assume yes.
+
+Provide step by step.
+
+Probably use friendly tone.
+
+Maybe also mention assumptions: constant speed, start same time, travel toward each other, straight line distance 800 mi.
+
+If they leave at different times? Not given.
+
+Provide final answer.
+
+Probably user is testing? Might be simple math problem.
+
+We should answer concisely but step by step.
+
+Use bullet points or numbered list.
+
+Potentially also show alternative method: Let t be time, 60
+
+(338 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.688 ± 0.007s  [min 3.682  max 3.693]
+  decode  t/s  : 2.348 ± 0.025  [min 2.331  max 2.366]  <- decode phase only
+  decode time  : 218.049 ± 2.305s  [min 216.419  max 219.679]
+  total  time  : 221.737 ± 2.313s  [min 220.101  max 223.372]
+  total   t/s  : 2.309 ± 0.024  [min 2.292  max 2.326]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.688s → 512 tok → decode 218.049s (2.35 t/s) → total 221.737s (2.31 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Muse-Glimmer-1.5-30B-INT4-Q4_K TTFT=3.862667s tokens=512.000000 decode_s=214.729333s decode_tps=2.386333 total_s=218.592333s total_tps=2.343667 runs_ok=6 status=ok

@@ -1,0 +1,289 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   355 tok  ttft 2.934s  decode 6.73 t/s
+
+We need to produce three paragraphs explaining quantum computing. Should be concise, clear. No disallowed content. Just explanation. Provide three paragraphs.
+Quantum computing is a field of study that explores how to perform calculations using the principles of quantum mechanics. Unlike classical bits, which are either 0 or 1, quantum bits—called qubits—can exist in a superposition of both states simultaneously. This means a qubit can represent a 0, a 1, or any probabilistic combination of the two, allowing a quantum computer to process a vast number of possibilities at once. The power of this superposition is a key resource that enables quantum algorithms to solve certain problems far more efficiently than classical computers.
+
+Another important quantum feature is entanglement, a phenomenon where qubits become linked so that the state of one instantly influences the state of another, regardless of the distance between them. Entanglement allows quantum computers to coordinate operations across many qubits, creating correlations that classical bits cannot achieve. By entangling a set of qubits, a quantum algorithm can explore many computational paths in parallel, which is essential for tasks like factoring large numbers or searching unsorted databases.
+
+Quantum computers also rely on interference, a principle where the amplitudes of quantum states add together constructively or destructively. By carefully designing quantum circuits, engineers can cause destructive interference to cancel out the wrong answers and constructive interference to amplify the correct ones. This selective amplification is what makes quantum algorithms such as Shor’s for integer factorization and Grover’s for unstructured search so powerful. While quantum computers are still in the early stages of development and face challenges like error rates and decoherence, they promise to revolutionize fields such as cryptography, optimization, and materials science.
+
+(284 words, 355 tokens)
+
+── run 2/2   355 tok  ttft 3.244s  decode 7.43 t/s
+
+We need to produce three paragraphs explaining quantum computing. Should be concise, clear. No disallowed content. Just explanation. Provide three paragraphs.
+Quantum computing is a field of study that explores how to perform calculations using the principles of quantum mechanics. Unlike classical bits, which are either 0 or 1, quantum bits—called qubits—can exist in a superposition of both states simultaneously. This means a qubit can represent a 0, a 1, or any probabilistic combination of the two, allowing a quantum computer to process a vast number of possibilities at once. The power of this superposition is a key resource that enables quantum algorithms to solve certain problems far more efficiently than classical computers.
+
+Another important quantum feature is entanglement, a phenomenon where qubits become linked so that the state of one instantly influences the state of another, regardless of the distance between them. Entanglement allows quantum computers to coordinate operations across many qubits, creating correlations that classical bits cannot achieve. By entangling a set of qubits, a quantum algorithm can explore many computational paths in parallel, which is essential for tasks like factoring large numbers or searching unsorted databases.
+
+Quantum computers also rely on interference, a principle where the amplitudes of quantum states add together constructively or destructively. By carefully designing quantum circuits, engineers can cause destructive interference to cancel out the wrong answers and constructive interference to amplify the correct ones. This selective amplification is what makes quantum algorithms such as Shor’s for integer factorization and Grover’s for unstructured search so powerful. While quantum computers are still in the early stages of development and face challenges like error rates and decoherence, they promise to revolutionize fields such as cryptography, optimization, and materials science.
+
+(284 words, 355 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 2/2
+  tokens/run   : 355.000 ± 0.000  [min 355.000  max 355.000]
+  TTFT         : 3.089 ± 0.219s  [min 2.934  max 3.244]
+  decode  t/s  : 7.080 ± 0.496  [min 6.729  max 7.430]  <- decode phase only
+  decode time  : 50.266 ± 3.522s  [min 47.776  max 52.757]
+  total  time  : 53.355 ± 3.303s  [min 51.020  max 55.691]
+  total   t/s  : 6.666 ± 0.413  [min 6.374  max 6.958]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.089s → 355 tok → decode 50.266s (7.08 t/s) → total 53.355s (6.67 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 4.719s  decode 6.97 t/s
+
+We need to write a Python function merging two sorted lists in O(n) time, with docstring and type hints. Provide code. Should be straightforward. Use typing List, typing.Union. Provide docstring explaining. Also maybe handle any iterable? But typical list. Provide function merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]. Use while loops. Provide O(n) time. Provide docstring. Provide type hints. Also maybe include example usage. Provide final answer.
+Here is a compact, well‑documented implementation that merges two **sorted** Python lists in linear time \(O(n)\) where \(n = len(list1) + len(list2)\).  
+The function works for any comparable element type (ints, floats, strings, custom objects that implement `__lt__`, etc.).
+
+```python
+from typing import List, Any
+
+def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
+    """
+    Merge two sorted lists into a new sorted list.
+
+    The algorithm runs in O(n) time and O(n) extra space, where
+    n = len(list1) + len(list2). It uses a classic two‑pointer technique:
+    * ``i`` walks through ``list1``.
+    * ``j`` walks through ``list2``.
+    * At each step the smaller (or equal) element is appended to the result.
+
+    Parameters
+    ----------
+    list1 : List[Any]
+        First sorted list (ascending order).
+    list2 : List[Any]
+        Second sorted list (ascending order).
+
+    Returns
+    -------
+    List[Any]
+        A new list containing all elements from ``list1`` and ``list2`` in
+        sorted order.
+
+    Example
+    -------
+    >>> a = [1, 3, 5]
+    >>> b = [2, 4, 6]
+    >>> merge_sorted_lists(a, b)
+    [1, 2, 3, 4, 5, 6]
+    """
+    i, j = 0, 0
+    merged: List[Any] = []
+
+    # Walk through both lists until one is exhausted
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i +=
+
+(265 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 4.459s  decode 7.22 t/s
+
+We need to write a Python function merging two sorted lists in O(n) time, with docstring and type hints. Provide code. Should be straightforward. Use typing List, typing.Union. Provide docstring explaining. Also maybe handle any iterable? But typical list. Provide function merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]. Use while loops. Provide O(n) time. Provide docstring. Provide type hints. Also maybe include example usage. Provide final answer.
+Here is a compact, well‑documented implementation that merges two **sorted** Python lists in linear time \(O(n)\) where \(n = len(list1) + len(list2)\).  
+The function works for any comparable element type (ints, floats, strings, custom objects that implement `__lt__`, etc.).
+
+```python
+from typing import List, Any
+
+def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
+    """
+    Merge two sorted lists into a new sorted list.
+
+    The algorithm runs in O(n) time and O(n) extra space, where
+    n = len(list1) + len(list2). It uses a classic two‑pointer technique:
+    * ``i`` walks through ``list1``.
+    * ``j`` walks through ``list2``.
+    * At each step the smaller (or equal) element is appended to the result.
+
+    Parameters
+    ----------
+    list1 : List[Any]
+        First sorted list (ascending order).
+    list2 : List[Any]
+        Second sorted list (ascending order).
+
+    Returns
+    -------
+    List[Any]
+        A new list containing all elements from ``list1`` and ``list2`` in
+        sorted order.
+
+    Example
+    -------
+    >>> a = [1, 3, 5]
+    >>> b = [2, 4, 6]
+    >>> merge_sorted_lists(a, b)
+    [1, 2, 3, 4, 5, 6]
+    """
+    i, j = 0, 0
+    merged: List[Any] = []
+
+    # Walk through both lists until one is exhausted
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i +=
+
+(265 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 4.589 ± 0.184s  [min 4.459  max 4.719]
+  decode  t/s  : 7.093 ± 0.178  [min 6.967  max 7.219]  <- decode phase only
+  decode time  : 72.209 ± 1.814s  [min 70.927  max 73.492]
+  total  time  : 76.798 ± 1.998s  [min 75.385  max 78.211]
+  total   t/s  : 6.669 ± 0.174  [min 6.546  max 6.792]  <- incl. prefill latency
+  PIPELINE     : TTFT=4.589s → 512 tok → decode 72.209s (7.09 t/s) → total 76.798s (6.67 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 5.797s  decode 7.02 t/s
+
+We need to interpret the problem: Two trains, one leaves Chicago at 60 mph, another leaves NYC at 80 mph. They are 800 miles apart initially? Probably they start 800 miles apart. When do they meet? Need to find time until they meet, assuming they travel towards each other. Distance between cities is 800 miles. Speeds: 60 mph from Chicago, 80 mph from NYC. Relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800/140 = 5.714285... hours = 5 hours 42.857 minutes = 5 hours 42 minutes 51 seconds approx. So they meet after about 5.71 hours.
+
+But maybe they start at same time? Yes. So answer: about 5.71 hours after departure.
+
+Provide step-by-step.
+
+Let's produce final answer.
+**Step‑by‑step solution**
+
+1. **Identify the given data**  
+   - Distance between Chicago and New York City = **800 mi**.  
+   - Train A (Chicago) speed = **60 mph**.  
+   - Train B (New York) speed = **80 mph**.  
+   - Both trains start at the same time and travel **toward each other**.
+
+2. **Find the relative (closing) speed**  
+   When two objects move toward each other, their speeds add:  
+
+   \[
+   v_{\text{rel}} = 60\ \text{mph} + 80\ \text{mph} = 140\ \text{mph}
+   \]
+
+3. **Use the relationship “distance = speed × time”**  
+   The distance that must be closed is 800 mi, and the closing speed is 140 mph.  
+
+   \[
+   t = \frac{\text{distance}}{\text{relative speed}} = \frac{800\ \text{mi}}{140\ \text{mph}}
+   \]
+
+4. **Calculate the time**  
+
+   \[
+   t = \frac{800}{140} = 5.7142857\ \text{hours}
+   \]
+
+5
+
+(247 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 6.161s  decode 7.25 t/s
+
+We need to interpret the problem: Two trains, one leaves Chicago at 60 mph, another leaves NYC at 80 mph. They are 800 miles apart initially? Probably they start 800 miles apart. When do they meet? Need to find time until they meet, assuming they travel towards each other. Distance between cities is 800 miles. Speeds: 60 mph from Chicago, 80 mph from NYC. Relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800/140 = 5.714285... hours = 5 hours 42.857 minutes = 5 hours 42 minutes 51 seconds approx. So they meet after about 5.71 hours.
+
+But maybe they start at same time? Yes. So answer: about 5.71 hours after departure.
+
+Provide step-by-step.
+
+Let's produce final answer.
+**Step‑by‑step solution**
+
+1. **Identify the given data**  
+   - Distance between Chicago and New York City = **800 mi**.  
+   - Train A (Chicago) speed = **60 mph**.  
+   - Train B (New York) speed = **80 mph**.  
+   - Both trains start at the same time and travel **toward each other**.
+
+2. **Find the relative (closing) speed**  
+   When two objects move toward each other, their speeds add:  
+
+   \[
+   v_{\text{rel}} = 60\ \text{mph} + 80\ \text{mph} = 140\ \text{mph}
+   \]
+
+3. **Use the relationship “distance = speed × time”**  
+   The distance that must be closed is 800 mi, and the closing speed is 140 mph.  
+
+   \[
+   t = \frac{\text{distance}}{\text{relative speed}} = \frac{800\ \text{mi}}{140\ \text{mph}}
+   \]
+
+4. **Calculate the time**  
+
+   \[
+   t = \frac{800}{140} = 5.7142857\ \text{hours}
+   \]
+
+5
+
+(247 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 5.979 ± 0.258s  [min 5.797  max 6.161]
+  decode  t/s  : 7.132 ± 0.162  [min 7.017  max 7.246]  <- decode phase only
+  decode time  : 71.813 ± 1.628s  [min 70.661  max 72.964]
+  total  time  : 77.792 ± 1.370s  [min 76.823  max 78.761]
+  total   t/s  : 6.583 ± 0.116  [min 6.501  max 6.665]  <- incl. prefill latency
+  PIPELINE     : TTFT=5.979s → 512 tok → decode 71.813s (7.13 t/s) → total 77.792s (6.58 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=nemotron-3-nano TTFT=4.552333s tokens=459.666667 decode_s=64.762667s decode_tps=7.101667 total_s=69.315000s total_tps=6.639333 runs_ok=6 status=ok

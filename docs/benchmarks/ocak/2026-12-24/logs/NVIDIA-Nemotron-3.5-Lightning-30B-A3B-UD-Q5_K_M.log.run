@@ -1,0 +1,307 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.873s  decode 5.45 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - User wants an explanation of quantum computing
+   - Constraint: Exactly 3 paragraphs
+   - Need to cover key concepts: basics, qubits/superposition/entanglement, and implications/challenges
+
+2.  **Identify Key Concepts for 3 Paragraphs:**
+   - Paragraph 1: Classical vs quantum computing, introduction to qubits, superposition
+   - Paragraph 2: Entanglement, interference, how quantum gates/algorithms work
+   - Paragraph 3: Current state, applications, challenges (decoherence, error correction), future outlook
+
+3.  **Draft - Paragraph 1:**
+   Classical computers process information using bits that are either 0 or 1. Quantum computers, however, use quantum bits, or qubits, which can exist in a state of 0, 1, or both simultaneously thanks to a principle called superposition. This allows a system of n qubits to represent 2^n states at once, providing an exponential increase in computational capacity for certain types of problems. While classical computers perform operations sequentially or in parallel using deterministic logic, quantum computers leverage the probabilistic nature of quantum mechanics to explore many possibilities at the same time.
+
+   Check length/flow: Good. ~5 sentences.
+
+4.  **Draft - Paragraph 2:**
+   The second key quantum phenomenon is entanglement, where qubits become correlated in such a way that the state of one instantly influences the state of another, regardless of distance. When combined with superposition, entanglement enables quantum algorithms to process complex correlations that would be infeasible for classical systems. Quantum logic gates manipulate qubits through carefully timed pulses of microwave or laser radiation, steering them toward states that amplify correct answers through constructive interference while canceling out incorrect ones through destructive interference. This framework underpins algorithms like Shor’s factorization and Grover’s search, which can solve specific problems dramatically faster than the best known classical algorithms.
+
+   Check: Good. Covers entanglement, algorithms, interference.
+
+5.  **Draft - Paragraph 3:**
+   Despite these theoretical advantages, building practical quantum computers faces major engineering hurdles. Qubits are extremely fragile; interactions with heat, electromagnetic noise, or even slight vibrations can cause decoherence, destroying the quantum state. Maintaining quantum coherence requires temperatures near absolute zero and sophisticated error-correction schemes, such as topological qubits
+
+(340 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.890s  decode 5.46 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - User wants an explanation of quantum computing
+   - Constraint: Exactly 3 paragraphs
+   - Need to cover key concepts: basics, qubits/superposition/entanglement, and implications/challenges
+
+2.  **Identify Key Concepts for 3 Paragraphs:**
+   - Paragraph 1: Classical vs quantum computing, introduction to qubits, superposition
+   - Paragraph 2: Entanglement, interference, how quantum gates/algorithms work
+   - Paragraph 3: Current state, applications, challenges (decoherence, error correction), future outlook
+
+3.  **Draft - Paragraph 1:**
+   Classical computers process information using bits that are either 0 or 1. Quantum computers, however, use quantum bits, or qubits, which can exist in a state of 0, 1, or both simultaneously thanks to a principle called superposition. This allows a system of n qubits to represent 2^n states at once, providing an exponential increase in computational capacity for certain types of problems. While classical computers perform operations sequentially or in parallel using deterministic logic, quantum computers leverage the probabilistic nature of quantum mechanics to explore many possibilities at the same time.
+
+   Check length/flow: Good. ~5 sentences.
+
+4.  **Draft - Paragraph 2:**
+   The second key quantum phenomenon is entanglement, where qubits become correlated in such a way that the state of one instantly influences the state of another, regardless of distance. When combined with superposition, entanglement enables quantum algorithms to process complex correlations that would be infeasible for classical systems. Quantum logic gates manipulate qubits through carefully timed pulses of microwave or laser radiation, steering them toward states that amplify correct answers through constructive interference while canceling out incorrect ones through destructive interference. This framework underpins algorithms like Shor’s factorization and Grover’s search, which can solve specific problems dramatically faster than the best known classical algorithms.
+
+   Check: Good. Covers entanglement, algorithms, interference.
+
+5.  **Draft - Paragraph 3:**
+   Despite these theoretical advantages, building practical quantum computers faces major engineering hurdles. Qubits are extremely fragile; interactions with heat, electromagnetic noise, or even slight vibrations can cause decoherence, destroying the quantum state. Maintaining quantum coherence requires temperatures near absolute zero and sophisticated error-correction schemes, such as topological qubits
+
+(340 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.881 ± 0.012s  [min 0.873  max 0.890]
+  decode  t/s  : 5.455 ± 0.001  [min 5.454  max 5.456]  <- decode phase only
+  decode time  : 93.863 ± 0.022s  [min 93.847  max 93.878]
+  total  time  : 94.744 ± 0.010s  [min 94.737  max 94.751]
+  total   t/s  : 5.404 ± 0.001  [min 5.404  max 5.404]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.881s → 512 tok → decode 93.863s (5.45 t/s) → total 94.744s (5.40 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.086s  decode 5.36 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - Write a Python function
+   - Merges two sorted lists
+   - O(n) time complexity
+   - Include docstring
+   - Include type hints
+
+2.  **Identify Key Requirements:**
+   - Function name: something descriptive like `merge_sorted_lists`
+   - Input: two sorted lists
+   - Output: merged sorted list
+   - Time complexity: O(n) where n is total length of both lists
+   - Docstring: explain purpose, params, returns, maybe complexity
+   - Type hints: use `List` or better `Sequence`/`Iterable`, but standard is `list[int]` or generic. I'll use generic type `T` or just `int` for simplicity, but better to show generic approach. I'll use `TypeVar` or just `int` with comments. Actually, Python's `typing` supports `List[int]`. I'll do generic with `TypeVar` to be proper, or just use `int` and mention it works for any comparable type. I'll stick to `int` for simplicity but note it's generic, or use `Generic[T]`). Let's use `int` for the example, but add a note, or better use `TypeVar` for a truly generic solution. I'll do `T` via `TypeVar`.
+   - O(n) time: standard merge algorithm using two pointers.
+
+3.  **Design the Algorithm:**
+   - Initialize empty result list
+   - Use two indices i, j starting at 0
+   - Compare list1[i] and list2[j], append smaller, increment respective index
+   - When one list exhausted, extend result with remaining of the other
+   - This is O(n+m) which is O(n) where n = len(list1)+len(list2)
+
+4.  **Draft the Code:**
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T', bound='SupportsRichComparison')  # or just use comparable
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1 (List[T]): The first sorted list.
+        list2 (List[T]): The second sorted list.
+
+    Returns:
+        List[T]: A new list containing all elements
+
+(290 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.088s  decode 5.35 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - Write a Python function
+   - Merges two sorted lists
+   - O(n) time complexity
+   - Include docstring
+   - Include type hints
+
+2.  **Identify Key Requirements:**
+   - Function name: something descriptive like `merge_sorted_lists`
+   - Input: two sorted lists
+   - Output: merged sorted list
+   - Time complexity: O(n) where n is total length of both lists
+   - Docstring: explain purpose, params, returns, maybe complexity
+   - Type hints: use `List` or better `Sequence`/`Iterable`, but standard is `list[int]` or generic. I'll use generic type `T` or just `int` for simplicity, but better to show generic approach. I'll use `TypeVar` or just `int` with comments. Actually, Python's `typing` supports `List[int]`. I'll do generic with `TypeVar` to be proper, or just use `int` and mention it works for any comparable type. I'll stick to `int` for simplicity but note it's generic, or use `Generic[T]`). Let's use `int` for the example, but add a note, or better use `TypeVar` for a truly generic solution. I'll do `T` via `TypeVar`.
+   - O(n) time: standard merge algorithm using two pointers.
+
+3.  **Design the Algorithm:**
+   - Initialize empty result list
+   - Use two indices i, j starting at 0
+   - Compare list1[i] and list2[j], append smaller, increment respective index
+   - When one list exhausted, extend result with remaining of the other
+   - This is O(n+m) which is O(n) where n = len(list1)+len(list2)
+
+4.  **Draft the Code:**
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T', bound='SupportsRichComparison')  # or just use comparable
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1 (List[T]): The first sorted list.
+        list2 (List[T]): The second sorted list.
+
+    Returns:
+        List[T]: A new list containing all elements
+
+(290 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.087 ± 0.002s  [min 1.086  max 1.088]
+  decode  t/s  : 5.356 ± 0.002  [min 5.355  max 5.358]  <- decode phase only
+  decode time  : 95.588 ± 0.040s  [min 95.559  max 95.616]
+  total  time  : 96.675 ± 0.042s  [min 96.645  max 96.705]
+  total   t/s  : 5.296 ± 0.002  [min 5.294  max 5.298]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.087s → 512 tok → decode 95.588s (5.36 t/s) → total 96.675s (5.30 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.147s  decode 5.51 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - Train 1 leaves Chicago at 60 mph
+   - Train 2 leaves NYC at 80 mph
+   - They are 800 miles apart (initially)
+   - Question: When do they meet?
+
+2.  **Identify Key Physics/Math Concepts:**
+   - Relative speed when two objects move toward each other
+   - Distance = speed × time
+   - Total distance covered when they meet = initial distance between them
+   - Time = distance / relative speed
+
+3.  **Check for Missing/Ambiguous Information:**
+   - Directions: Are they moving toward each other? The problem says "800mi apart" but doesn't explicitly state direction. Standard interpretation: one leaves Chicago, one leaves NYC, and these cities are typically ~800 miles apart, and they're heading toward each other. I'll assume they're moving toward each other.
+   - Departure times: Does one leave later? Problem says "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" It implies they leave at the same time, or at least we're calculating from when the second one leaves, or maybe they leave simultaneously. I'll assume simultaneous departure unless stated otherwise.
+   - Route: Chicago to NYC is roughly the direction, but not exactly straight line, but we'll take the 800mi as the distance between their starting points along the track.
+
+4.  **Formulate Solution:**
+   - Relative speed = 60 mph + 80 mph = 140 mph (since approaching each other)
+   - Total distance = 800 miles
+   - Time to meet = 800 miles / 140 mph = 80/14 = 40/7 ≈ 5.714 hours
+   - Convert to hours/minutes: 5 hours + 0.714*60 ≈ 5 hours 42.86 minutes ≈ 5 hours 43 minutes
+   - If they leave at the same time, they meet ~5 hours 43 minutes after departure.
+
+   I should also note the assumption that they're traveling toward each other and depart simultaneously. I'll state that clearly.
+
+5.  **Draft Response (step-by-step):**
+   - Step 1:
+
+(319 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.141s  decode 5.51 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - Train 1 leaves Chicago at 60 mph
+   - Train 2 leaves NYC at 80 mph
+   - They are 800 miles apart (initially)
+   - Question: When do they meet?
+
+2.  **Identify Key Physics/Math Concepts:**
+   - Relative speed when two objects move toward each other
+   - Distance = speed × time
+   - Total distance covered when they meet = initial distance between them
+   - Time = distance / relative speed
+
+3.  **Check for Missing/Ambiguous Information:**
+   - Directions: Are they moving toward each other? The problem says "800mi apart" but doesn't explicitly state direction. Standard interpretation: one leaves Chicago, one leaves NYC, and these cities are typically ~800 miles apart, and they're heading toward each other. I'll assume they're moving toward each other.
+   - Departure times: Does one leave later? Problem says "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" It implies they leave at the same time, or at least we're calculating from when the second one leaves, or maybe they leave simultaneously. I'll assume simultaneous departure unless stated otherwise.
+   - Route: Chicago to NYC is roughly the direction, but not exactly straight line, but we'll take the 800mi as the distance between their starting points along the track.
+
+4.  **Formulate Solution:**
+   - Relative speed = 60 mph + 80 mph = 140 mph (since approaching each other)
+   - Total distance = 800 miles
+   - Time to meet = 800 miles / 140 mph = 80/14 = 40/7 ≈ 5.714 hours
+   - Convert to hours/minutes: 5 hours + 0.714*60 ≈ 5 hours 42.86 minutes ≈ 5 hours 43 minutes
+   - If they leave at the same time, they meet ~5 hours 43 minutes after departure.
+
+   I should also note the assumption that they're traveling toward each other and depart simultaneously. I'll state that clearly.
+
+5.  **Draft Response (step-by-step):**
+   - Step 1:
+
+(319 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.144 ± 0.004s  [min 1.141  max 1.147]
+  decode  t/s  : 5.507 ± 0.000  [min 5.507  max 5.508]  <- decode phase only
+  decode time  : 92.966 ± 0.006s  [min 92.962  max 92.970]
+  total  time  : 94.110 ± 0.002s  [min 94.108  max 94.112]
+  total   t/s  : 5.440 ± 0.000  [min 5.440  max 5.441]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.144s → 512 tok → decode 92.966s (5.51 t/s) → total 94.110s (5.44 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M TTFT=1.037333s tokens=512.000000 decode_s=94.139000s decode_tps=5.439333 total_s=95.176333s total_tps=5.380000 runs_ok=6 status=ok
