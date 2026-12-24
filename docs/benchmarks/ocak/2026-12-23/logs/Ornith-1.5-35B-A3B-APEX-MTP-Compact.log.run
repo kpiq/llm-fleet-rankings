@@ -1,0 +1,317 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.558s  decode 10.41 t/s
+
+The user wants me to explain quantum computing in 3 paragraphs. This is a straightforward educational request. Let me think about what the key concepts are that I should cover:
+
+1. What quantum computing is fundamentally (vs classical computing) - the basic building blocks
+2. The key quantum principles that make it powerful (superposition, entanglement, interference)
+3. What it's good for / applications and current state
+
+Let me write three clear, well-structured paragraphs that build on each other. I should be accurate but accessible, avoiding excessive jargon while still being precise.
+
+Paragraph 1: The basics - qubits vs bits, the fundamental difference
+Paragraph 2: The quantum phenomena that enable power - superposition, entanglement, interference
+Paragraph 3: Applications and current limitations/state
+
+I'll aim for clarity and accuracy. Not too long, not too short. Three solid paragraphs as requested.
+Quantum computing is a type of computation that harnesses the principles of quantum mechanics to process information in ways that classical computers cannot. Where a classical computer stores data in bits that exist as either 0 or 1, a quantum computer uses quantum bits, or "qubits." Thanks to a property called superposition, a qubit can exist in a state of 0, 1, or both simultaneously—a bit like a coin that is spinning in the air rather than lying flat as either heads or tails. This allows quantum computers to represent and manipulate a vast number of possibilities at once, giving them the potential to tackle certain problems far more efficiently than their classical counterparts.
+
+The power of quantum computing comes from two key quantum phenomena: superposition and entanglement. Superposition lets qubits explore many computational paths in parallel, while entanglement is a strange connection in which two or more qubits become correlated so that the state of one instantly relates to the state of another, no matter how far apart they are. Quantum algorithms also exploit interference, a process that amplifies the correct answers while canceling out wrong ones as the computation unfolds. Together, these effects allow quantum computers to solve specific classes of problems—such as factoring large numbers, simulating molecular and chemical systems, and optimizing complex networks—that would take classical computers an impractically long time, sometimes effectively forever.
+
+Despite this promise, quantum computing is still in its early stages. Building reliable qubits is extremely difficult because they are fragile and prone to errors from any interference with their environment, a problem known as decoherence
+
+(401 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.580s  decode 10.41 t/s
+
+The user wants me to explain quantum computing in 3 paragraphs. This is a straightforward educational request. Let me think about what the key concepts are that I should cover:
+
+1. What quantum computing is fundamentally (vs classical computing) - the basic building blocks
+2. The key quantum principles that make it powerful (superposition, entanglement, interference)
+3. What it's good for / applications and current state
+
+Let me write three clear, well-structured paragraphs that build on each other. I should be accurate but accessible, avoiding excessive jargon while still being precise.
+
+Paragraph 1: The basics - qubits vs bits, the fundamental difference
+Paragraph 2: The quantum phenomena that enable power - superposition, entanglement, interference
+Paragraph 3: Applications and current limitations/state
+
+I'll aim for clarity and accuracy. Not too long, not too short. Three solid paragraphs as requested.
+Quantum computing is a type of computation that harnesses the principles of quantum mechanics to process information in ways that classical computers cannot. Where a classical computer stores data in bits that exist as either 0 or 1, a quantum computer uses quantum bits, or "qubits." Thanks to a property called superposition, a qubit can exist in a state of 0, 1, or both simultaneously—a bit like a coin that is spinning in the air rather than lying flat as either heads or tails. This allows quantum computers to represent and manipulate a vast number of possibilities at once, giving them the potential to tackle certain problems far more efficiently than their classical counterparts.
+
+The power of quantum computing comes from two key quantum phenomena: superposition and entanglement. Superposition lets qubits explore many computational paths in parallel, while entanglement is a strange connection in which two or more qubits become correlated so that the state of one instantly relates to the state of another, no matter how far apart they are. Quantum algorithms also exploit interference, a process that amplifies the correct answers while canceling out wrong ones as the computation unfolds. Together, these effects allow quantum computers to solve specific classes of problems—such as factoring large numbers, simulating molecular and chemical systems, and optimizing complex networks—that would take classical computers an impractically long time, sometimes effectively forever.
+
+Despite this promise, quantum computing is still in its early stages. Building reliable qubits is extremely difficult because they are fragile and prone to errors from any interference with their environment, a problem known as decoherence
+
+(401 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.569 ± 0.016s  [min 1.558  max 1.580]
+  decode  t/s  : 10.409 ± 0.004  [min 10.406  max 10.412]  <- decode phase only
+  decode time  : 49.187 ± 0.020s  [min 49.173  max 49.201]
+  total  time  : 50.756 ± 0.004s  [min 50.754  max 50.759]
+  total   t/s  : 10.087 ± 0.001  [min 10.087  max 10.088]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.569s → 512 tok → decode 49.187s (10.41 t/s) → total 50.756s (10.09 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 2.155s  decode 10.13 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean implementation with:
+
+1. Type hints
+2. A docstring
+3. O(n) time complexity (linear)
+
+The approach uses two pointers, one for each list. At each step, compare the elements at both pointers and append the smaller one to the result. Advance the pointer of the list we took from. When one list is exhausted, append the remaining elements of the other list.
+
+Let me write this:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(a: List[T], b: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Both input lists must be sorted in ascending order. The function uses a
+    two-pointer technique to combine them in linear time.
+
+    Args:
+        a: A sorted (ascending) list.
+        b: A sorted (ascending) list.
+
+    Returns:
+        A new list containing all elements from `a` and `b`, sorted in
+        ascending order.
+
+    Complexity:
+        Time:  O(n + m), where n and m are the lengths of `a` and `b`.
+        Space: O(n + m) for the output list.
+    """
+    i = j = 0
+    merged: List[T] = []
+    n, m = len(a), len(b)
+
+    while i < n and j < m:
+        if a[i] <= b[j]:
+            merged.append(a[i])
+            i += 1
+        else:
+            merged.append(b[j])
+            j += 1
+
+    # Append any remaining elements from either list.
+    merged.extend(a[i:])
+    merged.extend(b[j:])
+    return merged
+```
+
+This is correct and O(n) where n is the total number of elements. Let me verify with an example:
+- a = [1, 3, 5], b = [2, 4, 6]
+- i=0, j=0: a[0]=1 <= b[0]=2, append 1, i=1
+- i=1, j=0: a[1]=3 > b[0]=2, append 2
+
+(286 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 2.151s  decode 10.14 t/s  ⚠️  thinking tokens only — increase --tokens
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean implementation with:
+
+1. Type hints
+2. A docstring
+3. O(n) time complexity (linear)
+
+The approach uses two pointers, one for each list. At each step, compare the elements at both pointers and append the smaller one to the result. Advance the pointer of the list we took from. When one list is exhausted, append the remaining elements of the other list.
+
+Let me write this:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(a: List[T], b: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Both input lists must be sorted in ascending order. The function uses a
+    two-pointer technique to combine them in linear time.
+
+    Args:
+        a: A sorted (ascending) list.
+        b: A sorted (ascending) list.
+
+    Returns:
+        A new list containing all elements from `a` and `b`, sorted in
+        ascending order.
+
+    Complexity:
+        Time:  O(n + m), where n and m are the lengths of `a` and `b`.
+        Space: O(n + m) for the output list.
+    """
+    i = j = 0
+    merged: List[T] = []
+    n, m = len(a), len(b)
+
+    while i < n and j < m:
+        if a[i] <= b[j]:
+            merged.append(a[i])
+            i += 1
+        else:
+            merged.append(b[j])
+            j += 1
+
+    # Append any remaining elements from either list.
+    merged.extend(a[i:])
+    merged.extend(b[j:])
+    return merged
+```
+
+This is correct and O(n) where n is the total number of elements. Let me verify with an example:
+- a = [1, 3, 5], b = [2, 4, 6]
+- i=0, j=0: a[0]=1 <= b[0]=2, append 1, i=1
+- i=1, j=0: a[1]=3 > b[0]=2, append 2
+
+(286 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 2.153 ± 0.002s  [min 2.151  max 2.155]
+  decode  t/s  : 10.135 ± 0.005  [min 10.132  max 10.138]  <- decode phase only
+  decode time  : 50.519 ± 0.023s  [min 50.503  max 50.535]
+  total  time  : 52.672 ± 0.025s  [min 52.654  max 52.689]
+  total   t/s  : 9.721 ± 0.005  [min 9.717  max 9.724]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.153s → 512 tok → decode 50.519s (10.13 t/s) → total 52.672s (9.72 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 2.573s  decode 10.19 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Let me parse this question carefully.
+
+The user asks: "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+This is a bit of a trick/confusing question. Let me think about it.
+
+First, the distance between Chicago and NYC is about 790-800 miles by rail (actually it's more like 792 miles or so by typical rail route, but the straight-line distance is about 713 miles). Let's not get bogged down.
+
+The question asks "when do they meet 800mi apart?" This is oddly phrased. Let me interpret.
+
+Actually, I think the question is somewhat nonsensical or a trick. Let me think about what's being asked.
+
+Interpretation 1: The two trains start 800 miles apart (Chicago to NYC ≈ 800 miles). They travel toward each other. When do they meet?
+
+If they travel toward each other, their closing speed is 60 + 80 = 140 mph. Distance = 800 miles. Time to meet = 800 / 140 = 5.71 hours ≈ 5 hours 43 minutes.
+
+Interpretation 2: "when do they meet 800mi apart?" - This is contradictory. If they meet, they're at the same place (0 miles apart). So "meet 800 miles apart" doesn't make sense literally.
+
+I think the user might be confused or testing me. Let me address the confusion.
+
+Actually, I think the most sensible interpretation is: The trains start 800 miles apart and travel toward each other. When do they meet?
+
+But wait, the phrasing "when do they meet 800mi apart" suggests they want to know when the trains are 800 miles apart. But if they start 800 miles apart and move toward each other, they'd be less than 800 miles apart immediately.
+
+Hmm, let me reconsider. Maybe the trains are moving away from each other? No, Chicago and NYC are fixed points.
+
+Let me think about the most likely intent. I believe the user is asking a classic "two trains" problem but has phrased it awkwardly. The classic problem: Two trains are 8
+
+(335 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 2.599s  decode 10.20 t/s  ⚠️  thinking tokens only — increase --tokens
+
+Let me parse this question carefully.
+
+The user asks: "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+This is a bit of a trick/confusing question. Let me think about it.
+
+First, the distance between Chicago and NYC is about 790-800 miles by rail (actually it's more like 792 miles or so by typical rail route, but the straight-line distance is about 713 miles). Let's not get bogged down.
+
+The question asks "when do they meet 800mi apart?" This is oddly phrased. Let me interpret.
+
+Actually, I think the question is somewhat nonsensical or a trick. Let me think about what's being asked.
+
+Interpretation 1: The two trains start 800 miles apart (Chicago to NYC ≈ 800 miles). They travel toward each other. When do they meet?
+
+If they travel toward each other, their closing speed is 60 + 80 = 140 mph. Distance = 800 miles. Time to meet = 800 / 140 = 5.71 hours ≈ 5 hours 43 minutes.
+
+Interpretation 2: "when do they meet 800mi apart?" - This is contradictory. If they meet, they're at the same place (0 miles apart). So "meet 800 miles apart" doesn't make sense literally.
+
+I think the user might be confused or testing me. Let me address the confusion.
+
+Actually, I think the most sensible interpretation is: The trains start 800 miles apart and travel toward each other. When do they meet?
+
+But wait, the phrasing "when do they meet 800mi apart" suggests they want to know when the trains are 800 miles apart. But if they start 800 miles apart and move toward each other, they'd be less than 800 miles apart immediately.
+
+Hmm, let me reconsider. Maybe the trains are moving away from each other? No, Chicago and NYC are fixed points.
+
+Let me think about the most likely intent. I believe the user is asking a classic "two trains" problem but has phrased it awkwardly. The classic problem: Two trains are 8
+
+(335 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 2.586 ± 0.019s  [min 2.573  max 2.599]
+  decode  t/s  : 10.195 ± 0.005  [min 10.192  max 10.198]  <- decode phase only
+  decode time  : 50.221 ± 0.023s  [min 50.205  max 50.237]
+  total  time  : 52.807 ± 0.004s  [min 52.804  max 52.810]
+  total   t/s  : 9.696 ± 0.001  [min 9.695  max 9.696]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.586s → 512 tok → decode 50.221s (10.19 t/s) → total 52.807s (9.70 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-APEX-MTP-Compact TTFT=2.102667s tokens=512.000000 decode_s=49.975667s decode_tps=10.246333 total_s=52.078333s total_tps=9.834667 runs_ok=6 status=ok

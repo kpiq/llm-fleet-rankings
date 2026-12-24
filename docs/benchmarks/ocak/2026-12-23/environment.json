@@ -1,0 +1,56 @@
+{
+  "hardware": {
+    "cpu": "13th Gen Intel Core i7-1365U",
+    "physical_cores": 10,
+    "logical_cpus": 12,
+    "memory_gib": 61,
+    "swap_gib": 15,
+    "gpu": {
+      "name": "Intel(R) Iris(R) Xe Graphics (RPL-U)",
+      "type": "integrated",
+      "vendor_id": "0x8086",
+      "device_id": "0xa7a1",
+      "driver": "Intel open-source Mesa driver",
+      "driver_info": "Mesa 26.2.4-1ubuntu1~26.04.1",
+      "api_version": "1.4.354",
+      "driver_version": "26.2.4"
+    }
+  },
+  "software": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.3.0-23-generic",
+    "vulkan_instance_version": "1.4.341",
+    "ocak_version": "v0.16.0",
+    "ocak_commit": "2ac1b986839a1e2d64e490cc505de7241c7a2b2d",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "observed_envelope": {
+    "package_power_w_range_across_models": [
+      15.5,
+      19.3
+    ],
+    "maximum_package_temperature_c_range_across_models": [
+      82.0,
+      87.0
+    ],
+    "failed_runs": 0,
+    "gpu_hang_or_device_lost_events_observed": null,
+    "gpu_hang_review": "not independently re-checked by this publisher; summary.csv contains no failed runs"
+  },
+  "anomalies": [
+    {
+      "model": "nemotron-3-nano",
+      "description": "Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=89MHz, gt_act=300MHz; benchmark status remained OK."
+    }
+  ],
+  "privacy": {
+    "excluded": [
+      "hostnames",
+      "usernames",
+      "device UUIDs",
+      "serial numbers",
+      "private absolute paths"
+    ],
+    "path_normalization": "the model directory is represented as ./models"
+  }
+}

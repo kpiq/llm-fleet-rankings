@@ -29,12 +29,15 @@ report also lists specialized and unrankable models separately.
 ## Ocak engine diagnostics
 
 - [Current benchmark diagnostics bundle](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/current/)
+- [2026-12-23 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-23/)
 - [2026-12-22 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-22/)
 
-Current publication: **Ocak v0.16.0** (`2ac1b986…`), 11 models × 6 runs,
+Current publication: **Ocak v0.16.0** (`2ac1b986…`), 13 models × 6 runs,
 quiesced, 512-token cap, temperature 0, seed 42, context 16384, with the
-config-only `OCAK_QMMT_MIN=4096`. Decode stayed within ±7% of v0.14.0 while
-TTFT improved on 10/11 models; `gemma-3-4b` TTFT returned to 0.295 s.
+config-only `OCAK_QMMT_MIN=4096`. This edition adds
+`Muse-Glimmer-1.5-30B-INT4-Q4_K` (Meta, dense) and
+`Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M` (bartowski, MoE); the 11 earlier
+models reproduce the 2026-12-22 cells within ~1%.
 
 Reproducible diagnostic bundles for **Ocak native Vulkan** on Intel Iris Xe:
 model-level and per-run measurements, exact prompts and effective configuration,

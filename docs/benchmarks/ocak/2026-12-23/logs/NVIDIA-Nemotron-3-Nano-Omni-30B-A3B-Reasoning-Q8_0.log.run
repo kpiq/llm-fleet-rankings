@@ -1,0 +1,287 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   369 tok  ttft 2.351s  decode 6.08 t/s
+
+We need to explain quantum computing in 3 paragraphs. Should be concise, clear, accessible. Ensure three paragraphs separated by blank lines. No extra content.
+Quantum computing is a new paradigm of information processing that leverages the principles of quantum mechanics—superposition, entanglement, and interference—to perform calculations. Unlike classical bits, which can only be 0 or 1, a quantum bit (qubit) can exist in a combination of both states simultaneously, thanks to superposition. This allows a quantum processor to explore many possible solutions at once, potentially offering exponential speed‑ups for certain problems such as factoring large numbers, searching unsorted databases, or simulating quantum systems themselves.
+
+The power of quantum computers also comes from entanglement, a phenomenon where qubits become correlated in such a way that the state of one instantly influences the state of another, no matter how far apart they are. By arranging qubits into entangled states, algorithms can create highly coordinated computational pathways that amplify correct answers while canceling out incorrect ones through interference. Quantum gates manipulate these states, and when measured, the interference pattern collapses the qubits to a definitive result with high probability.
+
+Despite their promise, practical quantum computers face major challenges, including maintaining coherence (keeping qubits stable long enough to perform operations) and minimizing errors caused by decoherence and noise. Current devices are largely experimental, with a few dozen to a few hundred relatively noisy qubits, and they require cryogenic environments and sophisticated error‑correction techniques. Ongoing research in hardware design, algorithms, and software is steadily advancing the field, aiming to move from noisy intermediate‑scale quantum (NISQ) machines toward fault‑tolerant, large‑scale quantum computers that can solve real‑world problems beyond the reach of classical supercomputers.
+
+(276 words, 369 tokens)
+
+── run 2/2   369 tok  ttft 2.356s  decode 6.08 t/s
+
+We need to explain quantum computing in 3 paragraphs. Should be concise, clear, accessible. Ensure three paragraphs separated by blank lines. No extra content.
+Quantum computing is a new paradigm of information processing that leverages the principles of quantum mechanics—superposition, entanglement, and interference—to perform calculations. Unlike classical bits, which can only be 0 or 1, a quantum bit (qubit) can exist in a combination of both states simultaneously, thanks to superposition. This allows a quantum processor to explore many possible solutions at once, potentially offering exponential speed‑ups for certain problems such as factoring large numbers, searching unsorted databases, or simulating quantum systems themselves.
+
+The power of quantum computers also comes from entanglement, a phenomenon where qubits become correlated in such a way that the state of one instantly influences the state of another, no matter how far apart they are. By arranging qubits into entangled states, algorithms can create highly coordinated computational pathways that amplify correct answers while canceling out incorrect ones through interference. Quantum gates manipulate these states, and when measured, the interference pattern collapses the qubits to a definitive result with high probability.
+
+Despite their promise, practical quantum computers face major challenges, including maintaining coherence (keeping qubits stable long enough to perform operations) and minimizing errors caused by decoherence and noise. Current devices are largely experimental, with a few dozen to a few hundred relatively noisy qubits, and they require cryogenic environments and sophisticated error‑correction techniques. Ongoing research in hardware design, algorithms, and software is steadily advancing the field, aiming to move from noisy intermediate‑scale quantum (NISQ) machines toward fault‑tolerant, large‑scale quantum computers that can solve real‑world problems beyond the reach of classical supercomputers.
+
+(276 words, 369 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 2/2
+  tokens/run   : 369.000 ± 0.000  [min 369.000  max 369.000]
+  TTFT         : 2.353 ± 0.004s  [min 2.351  max 2.356]
+  decode  t/s  : 6.083 ± 0.002  [min 6.082  max 6.085]  <- decode phase only
+  decode time  : 60.658 ± 0.024s  [min 60.641  max 60.674]
+  total  time  : 63.011 ± 0.020s  [min 62.997  max 63.025]
+  total   t/s  : 5.856 ± 0.002  [min 5.855  max 5.857]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.353s → 369 tok → decode 60.658s (6.08 t/s) → total 63.011s (5.86 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.150s  decode 6.18 t/s
+
+We need to write a Python function that merges two sorted lists in O(n) time, with docstring and type hints. Provide code. Probably using two pointers. Ensure type hints for List elements comparable. Use typing.List, TypeVar. Provide docstring explaining algorithm, complexity. Return new list. Also maybe handle any iterable? But requirement: two sorted lists. We'll produce function merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T] where T is TypeVar bound to SupportsLessThan? Actually need comparable. Use TypeVar('T', int, float, str, ...) but better use TypeVar('T', bound='SupportsLessThan') but that's not built-in. Simpler: TypeVar('T', int, float, str). Or just use TypeVar('T') and note that elements must be comparable.
+
+We'll write:
+
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a new sorted list in O(n) time.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from list1 and list2 in sorted order.
+
+    Time Complexity:
+        O(len(list1) + len(list2))
+
+    Space Complexity:
+        O(len(list1) + len(list2)) for the result list.
+    """
+    i, j = 0, 0
+    merged: List[T] = []
+    len1, len2 = len(list1), len(list2)
+
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append remaining elements
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+
+That's it. Provide final answer.
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")  # Elements must be comparable (support <=)
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two already‑sorted lists
+
+(255 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.135s  decode 6.18 t/s
+
+We need to write a Python function that merges two sorted lists in O(n) time, with docstring and type hints. Provide code. Probably using two pointers. Ensure type hints for List elements comparable. Use typing.List, TypeVar. Provide docstring explaining algorithm, complexity. Return new list. Also maybe handle any iterable? But requirement: two sorted lists. We'll produce function merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T] where T is TypeVar bound to SupportsLessThan? Actually need comparable. Use TypeVar('T', int, float, str, ...) but better use TypeVar('T', bound='SupportsLessThan') but that's not built-in. Simpler: TypeVar('T', int, float, str). Or just use TypeVar('T') and note that elements must be comparable.
+
+We'll write:
+
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a new sorted list in O(n) time.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from list1 and list2 in sorted order.
+
+    Time Complexity:
+        O(len(list1) + len(list2))
+
+    Space Complexity:
+        O(len(list1) + len(list2)) for the result list.
+    """
+    i, j = 0, 0
+    merged: List[T] = []
+    len1, len2 = len(list1), len(list2)
+
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append remaining elements
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+
+That's it. Provide final answer.
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")  # Elements must be comparable (support <=)
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two already‑sorted lists
+
+(255 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.143 ± 0.011s  [min 3.135  max 3.150]
+  decode  t/s  : 6.178 ± 0.001  [min 6.178  max 6.179]  <- decode phase only
+  decode time  : 82.872 ± 0.008s  [min 82.866  max 82.877]
+  total  time  : 86.015 ± 0.003s  [min 86.013  max 86.017]
+  total   t/s  : 5.952 ± 0.000  [min 5.952  max 5.953]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.143s → 512 tok → decode 82.872s (6.18 t/s) → total 86.015s (5.95 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 3.751s  decode 6.06 t/s
+
+We need to answer: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" So we have two trains traveling towards each other? Probably yes. Distance between cities is 800 miles. One leaves Chicago heading east (toward NYC) at 60 mph, the other leaves NYC heading west (toward Chicago) at 80 mph. They start at same time? It says "when do they meet". Assume they start simultaneously. Then relative speed = 60+80 = 140 mph. Time to meet = distance / relative speed = 800 / 140 = 5.7142857 hours = 5 hours + 0.7142857*60 = 5 hours 42.857 minutes = 5 hours 42 minutes 51.4 seconds approx. So answer: about 5 hours 43 minutes after departure.
+
+If they start at different times? Not indicated. So answer step by step.
+
+We can show steps: define variables, compute relative speed, compute time, convert to hours/minutes.
+
+Thus final answer: They meet after approximately 5.71 hours, i.e., about 5 hours 43 minutes.
+
+Let's produce step-by-step explanation.
+**Step‑by‑step solution**
+
+1. **Identify what is known**  
+   * Distance between the two cities (Chicago ↔ NYC) = **800 mi**.  
+   * Speed of the train leaving Chicago = **60 mph** (heading toward NYC).  
+   * Speed of the train leaving NYC = **80 mph** (heading toward Chicago).  
+   * The trains start at the same time (the usual interpretation of “when do they meet”).
+
+2. **Determine the relative speed**  
+   Since the trains are moving toward each other, their speeds add together:  
+
+   \[
+   v_{\text{relative}} = 60\ \text{mph} + 80\ \text{mph} = 140\ \text{mph}
+   \]
+
+3. **Set up the time equation**  
+   The time \(t\) (in hours) it takes for them to cover the 80
+
+(284 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 3.741s  decode 6.06 t/s
+
+We need to answer: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" So we have two trains traveling towards each other? Probably yes. Distance between cities is 800 miles. One leaves Chicago heading east (toward NYC) at 60 mph, the other leaves NYC heading west (toward Chicago) at 80 mph. They start at same time? It says "when do they meet". Assume they start simultaneously. Then relative speed = 60+80 = 140 mph. Time to meet = distance / relative speed = 800 / 140 = 5.7142857 hours = 5 hours + 0.7142857*60 = 5 hours 42.857 minutes = 5 hours 42 minutes 51.4 seconds approx. So answer: about 5 hours 43 minutes after departure.
+
+If they start at different times? Not indicated. So answer step by step.
+
+We can show steps: define variables, compute relative speed, compute time, convert to hours/minutes.
+
+Thus final answer: They meet after approximately 5.71 hours, i.e., about 5 hours 43 minutes.
+
+Let's produce step-by-step explanation.
+**Step‑by‑step solution**
+
+1. **Identify what is known**  
+   * Distance between the two cities (Chicago ↔ NYC) = **800 mi**.  
+   * Speed of the train leaving Chicago = **60 mph** (heading toward NYC).  
+   * Speed of the train leaving NYC = **80 mph** (heading toward Chicago).  
+   * The trains start at the same time (the usual interpretation of “when do they meet”).
+
+2. **Determine the relative speed**  
+   Since the trains are moving toward each other, their speeds add together:  
+
+   \[
+   v_{\text{relative}} = 60\ \text{mph} + 80\ \text{mph} = 140\ \text{mph}
+   \]
+
+3. **Set up the time equation**  
+   The time \(t\) (in hours) it takes for them to cover the 80
+
+(284 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 3.746 ± 0.007s  [min 3.741  max 3.751]
+  decode  t/s  : 6.057 ± 0.001  [min 6.057  max 6.058]  <- decode phase only
+  decode time  : 84.524 ± 0.008s  [min 84.519  max 84.530]
+  total  time  : 88.270 ± 0.015s  [min 88.260  max 88.280]
+  total   t/s  : 5.800 ± 0.001  [min 5.800  max 5.801]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.746s → 512 tok → decode 84.524s (6.06 t/s) → total 88.270s (5.80 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 TTFT=3.080667s tokens=464.333333 decode_s=76.018000s decode_tps=6.106000 total_s=79.098667s total_tps=5.869333 runs_ok=6 status=ok

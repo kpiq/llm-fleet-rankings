@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "run": {
+    "date": "2026-12-23",
+    "started_at": "2026-12-23 17:35:21",
+    "finished_at": "2026-12-23 19:55:04",
+    "models": 13,
+    "runs_per_model": 6,
+    "status": "13/13 models OK; 6/6 runs per model"
+  },
+  "engine": {
+    "name": "Ocak",
+    "version": "v0.16.0",
+    "upstream": "https://github.com/Mechres/ocak",
+    "commit": "2ac1b986839a1e2d64e490cc505de7241c7a2b2d",
+    "backend": "native Vulkan (vk)",
+    "build": {
+      "command": "cargo build --locked --profile dist",
+      "profile": "dist",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "ocakd_sha256": "554e8110d1458f9a04fb22dc5d64565d106c7dd667a96dc958486aa82dfbae7f"
+    }
+  },
+  "benchmark": {
+    "prompt_count": 3,
+    "runs_per_prompt": 2,
+    "warmup_requests_per_prompt": 1,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "seed": 42,
+    "seed_mechanism": "OCAK_SEED=42 in the server environment; the HTTP request does not set seed",
+    "context_size": 16384,
+    "cooldown_seconds_between_models": 60,
+    "effective_server_arguments": {
+      "host": "127.0.0.1",
+      "port": 17600,
+      "backend": "vk",
+      "gpu": 0,
+      "models_dir": "./models",
+      "max_ctx": 16384
+    },
+    "request_shape": {
+      "endpoint": "/v1/chat/completions",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "<one prompt from prompts.json>"
+        }
+      ]
+    },
+    "relevant_unset_defaults": {
+      "OCAK_KV_PAGES": "unset (upstream default: 2 x requested context)",
+      "sleep_idle_seconds": "unset (upstream default: 120)",
+      "OCAK_NEMOTRON_PB": "unset (upstream default: 512)",
+      "OCAK_NEMOTRON_PREFILL_SPLIT": "unset (upstream default: 8)",
+      "OCAK_NEMOTRON_CACHE_SLOTS": "unset (upstream default: 24)"
+    },
+    "conditions": {
+      "maintenance_services": "paused for the sweep and restored afterwards",
+      "transparent_hugepages": "never during the sweep; restored afterwards",
+      "cpu_governor": "powersave",
+      "cpu_frequency_verification": "host preparation verified CPU frequency before the sweep across 12 logical CPUs",
+      "desktop_gpu_contention": "warning issued for desktop GPU-using processes; the sweep proceeded"
+    }
+  },
+  "fleet_environment": {
+    "shared": {
+      "OCAK_BACKEND": "vk",
+      "OCAK_GPU": "0",
+      "OCAK_MODELS": "Ornith-1.5-35B-A3B-Q4_K_M,Inkling-2-Mini-UD-Q4_K_XL,NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M,Ornith-1.5-35B-A3B-APEX-MTP-Compact,Qwen3.6-35B-A3B-UD-Q5_K_M,Qwen3.8-35B-A3B-Q5_K_M,Qwen4-35B-A3B-UD-IQ4_XS,gemma-3-4b-it-UD-Q4_K_XL,gemma-4-26B-A4B-it-qat-UD-Q4_K_XL,nemotron-3-nano,Muse-Glimmer-1.5-30B-INT4-Q4_K,Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M",
+      "OCAK_MODELS_DIR": "./models",
+      "OCAK_PORT": "17600",
+      "OCAK_QMMT_MIN": "4096"
+    },
+    "benchmark_overlay": {
+      "OCAK_SEED": "42"
+    }
+  },
+  "models": [
+    {
+      "id": "Inkling-2-Mini-UD-Q4_K_XL",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-Q4_K_XL",
+      "catalog_size_gb": 16.42,
+      "effective_overrides": {
+        "OCAK_MODEL": "Inkling-2-Mini-UD-Q4_K_XL",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Muse-Glimmer-1.5-30B-INT4-Q4_K",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": null,
+      "catalog_size_gb": null,
+      "effective_overrides": {
+        "OCAK_MODEL": "Muse-Glimmer-1.5-30B-INT4-Q4_K",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "Q8_0",
+      "catalog_size_gb": 31.28,
+      "effective_overrides": {
+        "OCAK_MODEL": "NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-Q5_K_M",
+      "catalog_size_gb": 28.14,
+      "effective_overrides": {
+        "OCAK_MODEL": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": null,
+      "catalog_size_gb": null,
+      "effective_overrides": {
+        "OCAK_MODEL": "Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Ornith-1.5-35B-A3B-APEX-MTP-Compact",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": null,
+      "catalog_size_gb": 16.24,
+      "effective_overrides": {
+        "OCAK_MODEL": "Ornith-1.5-35B-A3B-APEX-MTP-Compact",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Ornith-1.5-35B-A3B-Q4_K_M",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "Q4_K_M",
+      "catalog_size_gb": 20.36,
+      "effective_overrides": {
+        "OCAK_MODEL": "Ornith-1.5-35B-A3B-Q4_K_M",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Qwen3.6-35B-A3B-UD-Q5_K_M",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-Q5_K_M",
+      "catalog_size_gb": 24.64,
+      "effective_overrides": {
+        "OCAK_MODEL": "Qwen3.6-35B-A3B-UD-Q5_K_M",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Qwen3.8-35B-A3B-Q5_K_M",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "Q5_K_M",
+      "catalog_size_gb": 23.61,
+      "effective_overrides": {
+        "OCAK_MODEL": "Qwen3.8-35B-A3B-Q5_K_M",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "Qwen4-35B-A3B-UD-IQ4_XS",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-IQ4_XS",
+      "catalog_size_gb": 29.84,
+      "effective_overrides": {
+        "OCAK_MODEL": "Qwen4-35B-A3B-UD-IQ4_XS",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "gemma-3-4b-it-UD-Q4_K_XL",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-Q4_K_XL",
+      "catalog_size_gb": 2.37,
+      "effective_overrides": {
+        "OCAK_MODEL": "gemma-3-4b-it-UD-Q4_K_XL",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": "UD-Q4_K_XL",
+      "catalog_size_gb": 13.27,
+      "effective_overrides": {
+        "OCAK_MODEL": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    },
+    {
+      "id": "nemotron-3-nano",
+      "native_path": "native-vk",
+      "backend": "vk",
+      "gpu_index": 0,
+      "context_size": 16384,
+      "quantization": null,
+      "catalog_size_gb": 2.64,
+      "effective_overrides": {
+        "OCAK_MODEL": "nemotron-3-nano",
+        "OCAK_BACKEND": "vk",
+        "OCAK_GPU": 0,
+        "OCAK_MAX_CTX": 16384,
+        "OCAK_SEED": 42
+      }
+    }
+  ],
+  "measurement_caveats": [
+    "Ocak-only sweep: there is no llama.cpp arm in this dataset; cross-engine comparisons are indicative, not controlled A/B results.",
+    "The raw client label backend: llama [CPU] is a generic endpoint/proc-metadata label, not the actual engine or device; the measured engine is Ocak native Vulkan on GPU 0.",
+    "Throughput measures emitted tokens, including reasoning tokens where applicable, not answer quality or completed-answer throughput.",
+    "Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=89MHz, gt_act=300MHz; benchmark status remained OK."
+  ]
+}

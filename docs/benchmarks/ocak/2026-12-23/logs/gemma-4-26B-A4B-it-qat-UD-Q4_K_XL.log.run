@@ -1,0 +1,317 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 1.034s  decode 6.53 t/s  ⚠️  thinking tokens only — increase --tokens
+
+*   Topic: Quantum Computing.
+*   Constraint: Exactly 3 paragraphs.
+*   Goal: Explain it clearly.
+
+    *   *Paragraph 1: The fundamental difference (Bits vs. Qubits).*
+        *   Classical computing uses bits (0 or 1).
+        *   Quantum computing uses qubits.
+        *   Key concept: Superposition (being in multiple states at once).
+        *   Analogy: A coin spinning on a table (both heads and tails) vs. a coin lying flat.
+
+    *   *Paragraph 2: The mechanism of power (Entanglement and Interference).*
+        *   Entanglement: Qubits can be linked; changing one affects the other instantly, regardless of distance.
+        *   Interference: Using wave patterns to amplify correct answers and cancel out wrong ones.
+        *   Result: Massive parallelism/exponential processing power for specific tasks.
+
+    *   *Paragraph 3: Real-world applications and current status.*
+        *   What is it good for? Cryptography, drug discovery, material science, optimization.
+        *   Current state: Still in early stages (NISQ era), error-prone, requires extreme cold.
+        *   Future outlook: Revolutionizing how we solve complex problems.
+
+    *   *Drafting Para 1:* Traditional computers use bits, which are like light switches that are either on or off (1 or 0). Quantum computers, however, use quantum bits or "qubits." Thanks to a principle called superposition, a qubit doesn't have to be just a 0 or a 1; it can exist in a complex combination of both states simultaneously. Imagine a spinning coin: while it's spinning, it isn't strictly heads or tails, but a blur of both. This allows quantum computers to hold much more information and explore many possibilities at once.
+
+    *   *Drafting Para 2:* The true power of quantum computing comes from two other phenomena: entanglement and interference. Entanglement allows qubits to be deeply linked, so the state of one qubit instantly influences another, even across large distances. This creates a massive web of interconnected information. Interference is then used to manipulate these quantum states, much like noise-canceling headphones use wave patterns to cancel out unwanted sound. In a quantum algorithm, interference amplifies the probability of the correct answer while canceling out the incorrect ones, allowing the computer to find solutions to complex problems
+
+(339 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 1.034s  decode 6.53 t/s  ⚠️  thinking tokens only — increase --tokens
+
+*   Topic: Quantum Computing.
+*   Constraint: Exactly 3 paragraphs.
+*   Goal: Explain it clearly.
+
+    *   *Paragraph 1: The fundamental difference (Bits vs. Qubits).*
+        *   Classical computing uses bits (0 or 1).
+        *   Quantum computing uses qubits.
+        *   Key concept: Superposition (being in multiple states at once).
+        *   Analogy: A coin spinning on a table (both heads and tails) vs. a coin lying flat.
+
+    *   *Paragraph 2: The mechanism of power (Entanglement and Interference).*
+        *   Entanglement: Qubits can be linked; changing one affects the other instantly, regardless of distance.
+        *   Interference: Using wave patterns to amplify correct answers and cancel out wrong ones.
+        *   Result: Massive parallelism/exponential processing power for specific tasks.
+
+    *   *Paragraph 3: Real-world applications and current status.*
+        *   What is it good for? Cryptography, drug discovery, material science, optimization.
+        *   Current state: Still in early stages (NISQ era), error-prone, requires extreme cold.
+        *   Future outlook: Revolutionizing how we solve complex problems.
+
+    *   *Drafting Para 1:* Traditional computers use bits, which are like light switches that are either on or off (1 or 0). Quantum computers, however, use quantum bits or "qubits." Thanks to a principle called superposition, a qubit doesn't have to be just a 0 or a 1; it can exist in a complex combination of both states simultaneously. Imagine a spinning coin: while it's spinning, it isn't strictly heads or tails, but a blur of both. This allows quantum computers to hold much more information and explore many possibilities at once.
+
+    *   *Drafting Para 2:* The true power of quantum computing comes from two other phenomena: entanglement and interference. Entanglement allows qubits to be deeply linked, so the state of one qubit instantly influences another, even across large distances. This creates a massive web of interconnected information. Interference is then used to manipulate these quantum states, much like noise-canceling headphones use wave patterns to cancel out unwanted sound. In a quantum algorithm, interference amplifies the probability of the correct answer while canceling out the incorrect ones, allowing the computer to find solutions to complex problems
+
+(339 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 1.034 ± 0.000s  [min 1.034  max 1.034]
+  decode  t/s  : 6.532 ± 0.003  [min 6.530  max 6.534]  <- decode phase only
+  decode time  : 78.386 ± 0.035s  [min 78.361  max 78.411]
+  total  time  : 79.420 ± 0.036s  [min 79.395  max 79.445]
+  total   t/s  : 6.447 ± 0.003  [min 6.445  max 6.449]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.034s → 512 tok → decode 78.386s (6.53 t/s) → total 79.420s (6.45 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.866s  decode 6.51 t/s  ⚠️  thinking tokens only — increase --tokens
+
+*   Goal: Write a Python function to merge two sorted lists.
+*   Constraint 1: Time complexity must be $O(n)$, where $n$ is the total number of elements in both lists.
+*   Constraint 2: Include a docstring.
+*   Constraint 3: Include type hints.
+
+    *   Input: Two sorted lists, `list1` and `list2`.
+    *   Output: A single sorted list containing all elements from both.
+    *   Algorithm: Two-pointer approach.
+        *   Initialize two pointers, `i = 0` and `j = 0`.
+        *   Initialize an empty list `merged`.
+        *   While `i < len(list1)` and `j < len(list2)`:
+            *   Compare `list1[i]` and `list2[j]`.
+            *   Append the smaller one to `merged` and increment its pointer.
+        *   After the loop, append any remaining elements from `list1` or `list2`.
+
+    *   *Type Hints:* Use `typing.List` or the built-in `list` (Python 3.9+). Let's use `list[T]` for generic type support if possible, or just `list[int]` for simplicity, but `list[int]` is safer for a general example. Actually, using `TypeVar` makes it more professional.
+    *   *Docstring:* Follow Google or NumPy style. Describe parameters, return value, and complexity.
+
+    ```python
+    from typing import List, TypeVar
+
+    T = TypeVar('T', int, float, str) # Or just T for generic
+
+    def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+        """
+        Merges two sorted lists into a single sorted list.
+
+        Args:
+            list1: The first sorted list.
+            list2: The second sorted list.
+
+        Returns:
+            A new sorted list containing all elements from list1 and list2.
+
+        Complexity:
+            Time: O(n + m), where n and m are the lengths of the input lists.
+            Space: O(n + m) to store the new list.
+        """
+        merged = []
+        i, j =
+
+(262 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.869s  decode 6.51 t/s  ⚠️  thinking tokens only — increase --tokens
+
+*   Goal: Write a Python function to merge two sorted lists.
+*   Constraint 1: Time complexity must be $O(n)$, where $n$ is the total number of elements in both lists.
+*   Constraint 2: Include a docstring.
+*   Constraint 3: Include type hints.
+
+    *   Input: Two sorted lists, `list1` and `list2`.
+    *   Output: A single sorted list containing all elements from both.
+    *   Algorithm: Two-pointer approach.
+        *   Initialize two pointers, `i = 0` and `j = 0`.
+        *   Initialize an empty list `merged`.
+        *   While `i < len(list1)` and `j < len(list2)`:
+            *   Compare `list1[i]` and `list2[j]`.
+            *   Append the smaller one to `merged` and increment its pointer.
+        *   After the loop, append any remaining elements from `list1` or `list2`.
+
+    *   *Type Hints:* Use `typing.List` or the built-in `list` (Python 3.9+). Let's use `list[T]` for generic type support if possible, or just `list[int]` for simplicity, but `list[int]` is safer for a general example. Actually, using `TypeVar` makes it more professional.
+    *   *Docstring:* Follow Google or NumPy style. Describe parameters, return value, and complexity.
+
+    ```python
+    from typing import List, TypeVar
+
+    T = TypeVar('T', int, float, str) # Or just T for generic
+
+    def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+        """
+        Merges two sorted lists into a single sorted list.
+
+        Args:
+            list1: The first sorted list.
+            list2: The second sorted list.
+
+        Returns:
+            A new sorted list containing all elements from list1 and list2.
+
+        Complexity:
+            Time: O(n + m), where n and m are the lengths of the input lists.
+            Space: O(n + m) to store the new list.
+        """
+        merged = []
+        i, j =
+
+(262 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.868 ± 0.002s  [min 0.866  max 0.869]
+  decode  t/s  : 6.507 ± 0.001  [min 6.507  max 6.508]  <- decode phase only
+  decode time  : 78.680 ± 0.010s  [min 78.673  max 78.687]
+  total  time  : 79.548 ± 0.009s  [min 79.542  max 79.554]
+  total   t/s  : 6.436 ± 0.001  [min 6.436  max 6.437]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.868s → 512 tok → decode 78.680s (6.51 t/s) → total 79.548s (6.44 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 512   runs: 2
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/2   512 tok  ttft 0.615s  decode 6.49 t/s
+
+*   Train A leaves Chicago at 60 mph.
+    *   Train B leaves NYC at 80 mph.
+    *   Distance between Chicago and NYC = 800 miles.
+    *   Goal: Find out *when* they meet (time elapsed).
+
+    *   The trains are moving toward each other.
+    *   This is a "relative speed" problem.
+
+    *   *Step 1: Determine the relative speed.* Since they are moving toward each other, their speeds add up.
+    *   *Step 2: Use the formula.* $\text{Time} = \frac{\text{Distance}}{\text{Speed}}$.
+    *   *Step 3: Calculate the result.*
+
+    *   *Step 1: Relative Speed.*
+        *   Speed of Train A = 60 mph.
+        *   Speed of Train B = 80 mph.
+        *   Combined Speed = $60 + 80 = 140$ mph.
+
+    *   *Step 2: The Formula.*
+        *   $\text{Distance} = 800$ miles.
+        *   $\text{Combined Speed} = 140$ mph.
+        *   $\text{Time} = \frac{800}{140}$.
+
+    *   *Step 3: Calculation.*
+        *   $800 / 140 = 80 / 14 = 40 / 7$.
+        *   $40 \div 7 = 5$ with a remainder of $5$.
+        *   $5 \frac{5}{7}$ hours.
+        *   Convert to hours and minutes:
+            *   $5$ hours.
+            *   $\frac{5}{7} \times 60$ minutes $\approx 42.85$ minutes.
+
+    *   State the given information clearly.
+    *   Explain the concept of "Relative Speed."
+    *   Show the math step-by-step.
+    *   Provide the final answer in a readable format (hours and minutes).To solve this problem, we use the concept of **relative speed**. Since the trains are moving toward each other, their speeds combine to close the gap between them.
+
+Here is the step-by-step breakdown:
+
+### Step
+
+(245 words, 512 tokens)
+
+── run 2/2   512 tok  ttft 0.617s  decode 6.49 t/s
+
+*   Train A leaves Chicago at 60 mph.
+    *   Train B leaves NYC at 80 mph.
+    *   Distance between Chicago and NYC = 800 miles.
+    *   Goal: Find out *when* they meet (time elapsed).
+
+    *   The trains are moving toward each other.
+    *   This is a "relative speed" problem.
+
+    *   *Step 1: Determine the relative speed.* Since they are moving toward each other, their speeds add up.
+    *   *Step 2: Use the formula.* $\text{Time} = \frac{\text{Distance}}{\text{Speed}}$.
+    *   *Step 3: Calculate the result.*
+
+    *   *Step 1: Relative Speed.*
+        *   Speed of Train A = 60 mph.
+        *   Speed of Train B = 80 mph.
+        *   Combined Speed = $60 + 80 = 140$ mph.
+
+    *   *Step 2: The Formula.*
+        *   $\text{Distance} = 800$ miles.
+        *   $\text{Combined Speed} = 140$ mph.
+        *   $\text{Time} = \frac{800}{140}$.
+
+    *   *Step 3: Calculation.*
+        *   $800 / 140 = 80 / 14 = 40 / 7$.
+        *   $40 \div 7 = 5$ with a remainder of $5$.
+        *   $5 \frac{5}{7}$ hours.
+        *   Convert to hours and minutes:
+            *   $5$ hours.
+            *   $\frac{5}{7} \times 60$ minutes $\approx 42.85$ minutes.
+
+    *   State the given information clearly.
+    *   Explain the concept of "Relative Speed."
+    *   Show the math step-by-step.
+    *   Provide the final answer in a readable format (hours and minutes).To solve this problem, we use the concept of **relative speed**. Since the trains are moving toward each other, their speeds combine to close the gap between them.
+
+Here is the step-by-step breakdown:
+
+### Step
+
+(245 words, 512 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 2/2
+  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  TTFT         : 0.616 ± 0.002s  [min 0.615  max 0.617]
+  decode  t/s  : 6.487 ± 0.001  [min 6.486  max 6.487]  <- decode phase only
+  decode time  : 78.932 ± 0.011s  [min 78.924  max 78.940]
+  total  time  : 79.548 ± 0.009s  [min 79.542  max 79.555]
+  total   t/s  : 6.436 ± 0.001  [min 6.436  max 6.437]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.616s → 512 tok → decode 78.932s (6.49 t/s) → total 79.548s (6.44 t/s) → runs 2/2 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=gemma-4-26B-A4B-it-qat-UD-Q4_K_XL TTFT=0.839333s tokens=512.000000 decode_s=78.666000s decode_tps=6.508667 total_s=79.505333s total_tps=6.439667 runs_ok=6 status=ok
