@@ -7,11 +7,11 @@
 🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   286 tok  ttft 0.082s  decode 11.17 t/s
+── run 1/2   286 tok  ttft 0.083s  decode 11.18 t/s
 
 Quantum computing represents a fundamentally different approach to computation compared to traditional computers. Instead of relying on bits that represent 0 or 1, quantum computers utilize “qubits.” These qubits leverage the principles of quantum mechanics, specifically superposition and entanglement, to store and process information. Superposition allows a qubit to exist in a combination of both 0 and 1 simultaneously, dramatically increasing the potential computational space. Entanglement links two or more qubits together in a way that their fates are intertwined, regardless of the distance separating them – a connection that’s crucial for complex calculations.
 
@@ -21,7 +21,7 @@ However, quantum computing is still in its early stages of development. Building
 
 (244 words, 286 tokens)
 
-── run 2/2   286 tok  ttft 0.083s  decode 11.19 t/s
+── run 2/2   286 tok  ttft 0.086s  decode 11.19 t/s
 
 Quantum computing represents a fundamentally different approach to computation compared to traditional computers. Instead of relying on bits that represent 0 or 1, quantum computers utilize “qubits.” These qubits leverage the principles of quantum mechanics, specifically superposition and entanglement, to store and process information. Superposition allows a qubit to exist in a combination of both 0 and 1 simultaneously, dramatically increasing the potential computational space. Entanglement links two or more qubits together in a way that their fates are intertwined, regardless of the distance separating them – a connection that’s crucial for complex calculations.
 
@@ -38,12 +38,12 @@ However, quantum computing is still in its early stages of development. Building
   model        : gemma-3-4b-it-UD-Q4_K_XL
   runs         : 2/2
   tokens/run   : 286.000 ± 0.000  [min 286.000  max 286.000]
-  TTFT         : 0.082 ± 0.001s  [min 0.082  max 0.083]
-  decode  t/s  : 11.181 ± 0.015  [min 11.171  max 11.192]  <- decode phase only
-  decode time  : 25.578 ± 0.033s  [min 25.554  max 25.602]
-  total  time  : 25.660 ± 0.033s  [min 25.637  max 25.683]
-  total   t/s  : 11.146 ± 0.014  [min 11.136  max 11.156]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.082s → 286 tok → decode 25.578s (11.18 t/s) → total 25.660s (11.15 t/s) → runs 2/2 ok
+  TTFT         : 0.084 ± 0.003s  [min 0.083  max 0.086]
+  decode  t/s  : 11.185 ± 0.012  [min 11.176  max 11.193]  <- decode phase only
+  decode time  : 25.571 ± 0.027s  [min 25.551  max 25.590]
+  total  time  : 25.655 ± 0.025s  [min 25.638  max 25.673]
+  total   t/s  : 11.148 ± 0.011  [min 11.140  max 11.155]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.084s → 286 tok → decode 25.571s (11.18 t/s) → total 25.655s (11.15 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -55,11 +55,11 @@ However, quantum computing is still in its early stages of development. Building
 🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.319s  decode 11.00 t/s
+── run 1/2   842 tok  ttft 0.319s  decode 10.70 t/s
 
 ```python
 from typing import List
@@ -113,11 +113,28 @@ def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
 3. **Merging Loop:**
    - `while i < len(list1) and j < len(list2):`: This loop continues as long as both lists have elements to compare.
    - `if list1[i] <= list2[j]:`:  Compares the current elements of `list1` and `list2`.
-     -
+     - If `list1[i]` is smaller or equal, it's appended to `merged_list`, and `i` is incremented.
+   - `else:`:
+     - If `list2[j]` is smaller, it's appended to `merged_list`, and `j` is incremented.
 
-(227 words, 512 tokens)
+4. **Handling Remaining Elements:**
+   - `while i < len(list1):`: After one list is exhausted, this loop adds any remaining elements from `list1` to `merged_list`.
+   - `while j < len(list2):`: Similarly, this loop adds any remaining elements from `list2` to `merged_list`.
 
-── run 2/2   512 tok  ttft 0.325s  decode 11.01 t/s
+5. **Return Value:**
+   - `return merged_list`: Returns the newly created sorted list.
+
+**Time Complexity: O(n)**
+
+The algorithm iterates through both lists at most once, making it a linear time operation.  The `while` loops are nested, but the inner loop only increments `i` or `j` in each iteration, ensuring that the total number of comparisons and appends is proportional to the sum of the lengths of the input lists.
+
+**Space Complexity: O(n)**
+
+The algorithm creates a new list `merged_list` to store the merged result.  In the worst case (when the lists are completely distinct), the size of `merged_list` will be the sum of the sizes of `list1` and `list2`.  Therefore, the space complexity is linear with respect to the total number of elements in the input lists.
+
+(422 words, 842 tokens)
+
+── run 2/2   842 tok  ttft 0.325s  decode 10.70 t/s
 
 ```python
 from typing import List
@@ -171,9 +188,26 @@ def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
 3. **Merging Loop:**
    - `while i < len(list1) and j < len(list2):`: This loop continues as long as both lists have elements to compare.
    - `if list1[i] <= list2[j]:`:  Compares the current elements of `list1` and `list2`.
-     -
+     - If `list1[i]` is smaller or equal, it's appended to `merged_list`, and `i` is incremented.
+   - `else:`:
+     - If `list2[j]` is smaller, it's appended to `merged_list`, and `j` is incremented.
 
-(227 words, 512 tokens)
+4. **Handling Remaining Elements:**
+   - `while i < len(list1):`: After one list is exhausted, this loop adds any remaining elements from `list1` to `merged_list`.
+   - `while j < len(list2):`: Similarly, this loop adds any remaining elements from `list2` to `merged_list`.
+
+5. **Return Value:**
+   - `return merged_list`: Returns the newly created sorted list.
+
+**Time Complexity: O(n)**
+
+The algorithm iterates through both lists at most once, making it a linear time operation.  The `while` loops are nested, but the inner loop only increments `i` or `j` in each iteration, ensuring that the total number of comparisons and appends is proportional to the sum of the lengths of the input lists.
+
+**Space Complexity: O(n)**
+
+The algorithm creates a new list `merged_list` to store the merged result.  In the worst case (when the lists are completely distinct), the size of `merged_list` will be the sum of the sizes of `list1` and `list2`.  Therefore, the space complexity is linear with respect to the total number of elements in the input lists.
+
+(422 words, 842 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -181,13 +215,13 @@ def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
   backend      : llama  [CPU]
   model        : gemma-3-4b-it-UD-Q4_K_XL
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  tokens/run   : 842.000 ± 0.000  [min 842.000  max 842.000]
   TTFT         : 0.322 ± 0.004s  [min 0.319  max 0.325]
-  decode  t/s  : 11.005 ± 0.004  [min 11.002  max 11.008]  <- decode phase only
-  decode time  : 46.522 ± 0.018s  [min 46.510  max 46.535]
-  total  time  : 46.844 ± 0.014s  [min 46.835  max 46.854]
-  total   t/s  : 10.930 ± 0.003  [min 10.928  max 10.932]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.322s → 512 tok → decode 46.522s (11.01 t/s) → total 46.844s (10.93 t/s) → runs 2/2 ok
+  decode  t/s  : 10.698 ± 0.003  [min 10.696  max 10.700]  <- decode phase only
+  decode time  : 78.707 ± 0.023s  [min 78.690  max 78.723]
+  total  time  : 79.029 ± 0.019s  [min 79.016  max 79.043]
+  total   t/s  : 10.654 ± 0.003  [min 10.652  max 10.656]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.322s → 842 tok → decode 78.707s (10.70 t/s) → total 79.029s (10.65 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -199,11 +233,11 @@ def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
 🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.320s  decode 10.98 t/s
+── run 1/2   566 tok  ttft 0.320s  decode 10.93 t/s
 
 Okay, let's break this problem down step-by-step:
 
@@ -249,11 +283,17 @@ Okay, let's break this problem down step-by-step:
 *   Train 1 (Chicago) travels: 60 mph * 5.71 hours = 342.6 miles
 *   Train 2 (NYC) travels: 80 mph * 5.71 hours = 457.2 miles
 
-**
+**9. Verify the Solution**
 
-(283 words, 512 tokens)
+*   Total Distance = 342.6 miles + 457.2 miles = 800 miles.
 
-── run 2/2   512 tok  ttft 0.321s  decode 10.99 t/s
+**Answer:**
+
+The trains will meet approximately 5.71 hours after they depart.
+
+(309 words, 566 tokens)
+
+── run 2/2   566 tok  ttft 0.321s  decode 10.93 t/s
 
 Okay, let's break this problem down step-by-step:
 
@@ -299,9 +339,15 @@ Okay, let's break this problem down step-by-step:
 *   Train 1 (Chicago) travels: 60 mph * 5.71 hours = 342.6 miles
 *   Train 2 (NYC) travels: 80 mph * 5.71 hours = 457.2 miles
 
-**
+**9. Verify the Solution**
 
-(283 words, 512 tokens)
+*   Total Distance = 342.6 miles + 457.2 miles = 800 miles.
+
+**Answer:**
+
+The trains will meet approximately 5.71 hours after they depart.
+
+(309 words, 566 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -309,13 +355,13 @@ Okay, let's break this problem down step-by-step:
   backend      : llama  [CPU]
   model        : gemma-3-4b-it-UD-Q4_K_XL
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
+  tokens/run   : 566.000 ± 0.000  [min 566.000  max 566.000]
   TTFT         : 0.321 ± 0.001s  [min 0.320  max 0.321]
-  decode  t/s  : 10.985 ± 0.003  [min 10.984  max 10.987]  <- decode phase only
-  decode time  : 46.608 ± 0.011s  [min 46.600  max 46.615]
-  total  time  : 46.928 ± 0.010s  [min 46.921  max 46.935]
-  total   t/s  : 10.910 ± 0.002  [min 10.909  max 10.912]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.321s → 512 tok → decode 46.608s (10.99 t/s) → total 46.928s (10.91 t/s) → runs 2/2 ok
+  decode  t/s  : 10.930 ± 0.002  [min 10.928  max 10.931]  <- decode phase only
+  decode time  : 51.786 ± 0.008s  [min 51.781  max 51.792]
+  total  time  : 52.107 ± 0.007s  [min 52.102  max 52.112]
+  total   t/s  : 10.862 ± 0.001  [min 10.861  max 10.863]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.321s → 566 tok → decode 51.786s (10.93 t/s) → total 52.107s (10.86 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=gemma-3-4b-it-UD-Q4_K_XL TTFT=0.241667s tokens=436.666667 decode_s=39.569333s decode_tps=11.057000 total_s=39.810667s total_tps=10.995333 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=gemma-3-4b-it-UD-Q4_K_XL TTFT=0.242333s tokens=564.666667 decode_s=52.021333s decode_tps=10.937667 total_s=52.263667s total_tps=10.888000 runs_ok=6 status=ok

@@ -1,13 +1,13 @@
-### ocak-benchmark run 20261223-205653
+### ocak-benchmark run 20261224-004752
 ### instance:   Ornith-1.5-35B-A3B-Q4_K_M
 ### env file:   ./Ornith-1.5-35B-A3B-Q4_K_M.env
 ### model:      Ornith-1.5-35B-A3B-Q4_K_M
 ### port:       17600
 ### backend:    vk (gpu 0)
 ### models dir: ./models
-### build tag:  v0.17.0-preview
+### build tag:  v0.17.0
 ### oneapi:     n/a (vulkan)
-### started:    2026-12-23 22:20:22
+### started:    2026-12-24 03:37:38
 ### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
 ###   # Per-model Ocak sweep instance — native-vk model 'Ornith-1.5-35B-A3B-Q4_K_M'
 ###   # Per-model settings generated from the native-Vulkan catalog.
@@ -17,5 +17,5 @@
 ###   OCAK_GPU=0
 ###   OCAK_MODELS_DIR=./models
 ###
-# SWEEP-DRIFT instance=Ornith-1.5-35B-A3B-Q4_K_M samples=316 gt_cur_mean=1239MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1286MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=16.7W pkg_temp_max=81.0C
-# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-Q4_K_M TTFT=0.886667s tokens=512.000000 decode_s=52.700333s decode_tps=9.716000 total_s=53.587000s total_tps=9.555333 runs_ok=6 status=ok
+# SWEEP-DRIFT instance=Ornith-1.5-35B-A3B-Q4_K_M samples=614 gt_cur_mean=1267MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1290MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=16.9W pkg_temp_max=81.0C
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-Q4_K_M TTFT=0.893333s tokens=1028.666667 decode_s=106.645333s decode_tps=9.668000 total_s=107.538667s total_tps=9.579333 runs_ok=6 status=ok

@@ -7,11 +7,11 @@
 🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   475 tok  ttft 0.716s  decode 10.03 t/s
+── run 1/2   475 tok  ttft 0.711s  decode 10.03 t/s
 
 The user wants an explanation of quantum computing in exactly 3 paragraphs. I need to cover the basics: what it is, how it differs from classical computing, and why it matters. I'll keep it accessible but accurate, avoiding excessive jargon while still being technically sound. Let me structure it as: 1) Core concept (qubits, superposition, entanglement), 2) How it differs from classical computing and what makes it powerful, 3) Applications and current state.
 Quantum computing is a form of computation that harnesses the principles of quantum mechanics to process information in ways that classical computers cannot. At its core, it uses quantum bits, or qubits, which unlike classical bits that exist as either 0 or 1, can exist in a superposition of both states simultaneously. This is further amplified by entanglement, a phenomenon where qubits become correlated such that the state of one instantly influences the state of another, regardless of distance. Together, these properties allow a quantum computer to explore a vast number of computational paths at once, rather than evaluating them sequentially.
@@ -22,7 +22,7 @@ The practical reality is that quantum computers are still in their early stages.
 
 (368 words, 475 tokens)
 
-── run 2/2   475 tok  ttft 0.745s  decode 10.04 t/s
+── run 2/2   475 tok  ttft 0.735s  decode 10.04 t/s
 
 The user wants an explanation of quantum computing in exactly 3 paragraphs. I need to cover the basics: what it is, how it differs from classical computing, and why it matters. I'll keep it accessible but accurate, avoiding excessive jargon while still being technically sound. Let me structure it as: 1) Core concept (qubits, superposition, entanglement), 2) How it differs from classical computing and what makes it powerful, 3) Applications and current state.
 Quantum computing is a form of computation that harnesses the principles of quantum mechanics to process information in ways that classical computers cannot. At its core, it uses quantum bits, or qubits, which unlike classical bits that exist as either 0 or 1, can exist in a superposition of both states simultaneously. This is further amplified by entanglement, a phenomenon where qubits become correlated such that the state of one instantly influences the state of another, regardless of distance. Together, these properties allow a quantum computer to explore a vast number of computational paths at once, rather than evaluating them sequentially.
@@ -40,12 +40,12 @@ The practical reality is that quantum computers are still in their early stages.
   model        : Qwen3.8-35B-A3B-Q5_K_M
   runs         : 2/2
   tokens/run   : 475.000 ± 0.000  [min 475.000  max 475.000]
-  TTFT         : 0.731 ± 0.021s  [min 0.716  max 0.745]
-  decode  t/s  : 10.033 ± 0.003  [min 10.031  max 10.035]  <- decode phase only
-  decode time  : 47.343 ± 0.015s  [min 47.333  max 47.354]
-  total  time  : 48.074 ± 0.006s  [min 48.070  max 48.078]
-  total   t/s  : 9.881 ± 0.001  [min 9.880  max 9.881]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.731s → 475 tok → decode 47.343s (10.03 t/s) → total 48.074s (9.88 t/s) → runs 2/2 ok
+  TTFT         : 0.723 ± 0.017s  [min 0.711  max 0.735]
+  decode  t/s  : 10.033 ± 0.007  [min 10.028  max 10.038]  <- decode phase only
+  decode time  : 47.345 ± 0.033s  [min 47.321  max 47.368]
+  total  time  : 48.068 ± 0.016s  [min 48.056  max 48.079]
+  total   t/s  : 9.882 ± 0.003  [min 9.879  max 9.884]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.723s → 475 tok → decode 47.345s (10.03 t/s) → total 48.068s (9.88 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -57,11 +57,11 @@ The practical reality is that quantum computers are still in their early stages.
 🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.866s  decode 10.13 t/s
+── run 1/2   709 tok  ttft 0.867s  decode 9.94 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. I need to:
 
@@ -119,11 +119,31 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
         i += 1
 
     # Append any remaining elements from list2
-    while j < len(list2
+    while j < len(list2):
+        result.append(list2[j])
+        j += 1
 
-(250 words, 512 tokens)
+    return result
+```
 
-── run 2/2   512 tok  ttft 0.866s  decode 10.12 t/s
+**How it works:**
+
+| Step | Action |
+|------|--------|
+| 1 | Initialize two pointers (`i`, `j`) at the start of each list |
+| 2 | Compare `list1[i]` and `list2[j]`; append the smaller to `result` |
+| 3 | Advance the pointer of the list whose element was appended |
+| 4 | When one list is exhausted, append all remaining elements from the other |
+
+**Complexity:**
+- **Time:** O(n + m) — each element is visited exactly once
+- **Space:** O(n + m) — for the output list
+
+The `TypeVar` with `bound=object` allows the function to work with any comparable type (int, float, str, etc.) while still providing type-checking support.
+
+(369 words, 709 tokens)
+
+── run 2/2   709 tok  ttft 0.867s  decode 9.94 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. I need to:
 
@@ -181,9 +201,29 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
         i += 1
 
     # Append any remaining elements from list2
-    while j < len(list2
+    while j < len(list2):
+        result.append(list2[j])
+        j += 1
 
-(250 words, 512 tokens)
+    return result
+```
+
+**How it works:**
+
+| Step | Action |
+|------|--------|
+| 1 | Initialize two pointers (`i`, `j`) at the start of each list |
+| 2 | Compare `list1[i]` and `list2[j]`; append the smaller to `result` |
+| 3 | Advance the pointer of the list whose element was appended |
+| 4 | When one list is exhausted, append all remaining elements from the other |
+
+**Complexity:**
+- **Time:** O(n + m) — each element is visited exactly once
+- **Space:** O(n + m) — for the output list
+
+The `TypeVar` with `bound=object` allows the function to work with any comparable type (int, float, str, etc.) while still providing type-checking support.
+
+(369 words, 709 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -191,13 +231,13 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
   backend      : llama  [CPU]
   model        : Qwen3.8-35B-A3B-Q5_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.866 ± 0.000s  [min 0.866  max 0.866]
-  decode  t/s  : 10.125 ± 0.002  [min 10.123  max 10.127]  <- decode phase only
-  decode time  : 50.568 ± 0.012s  [min 50.560  max 50.576]
-  total  time  : 51.434 ± 0.012s  [min 51.426  max 51.443]
-  total   t/s  : 9.954 ± 0.002  [min 9.953  max 9.956]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.866s → 512 tok → decode 50.568s (10.12 t/s) → total 51.434s (9.95 t/s) → runs 2/2 ok
+  tokens/run   : 709.000 ± 0.000  [min 709.000  max 709.000]
+  TTFT         : 0.867 ± 0.001s  [min 0.867  max 0.867]
+  decode  t/s  : 9.938 ± 0.003  [min 9.937  max 9.940]  <- decode phase only
+  decode time  : 71.339 ± 0.018s  [min 71.326  max 71.352]
+  total  time  : 72.206 ± 0.018s  [min 72.194  max 72.219]
+  total   t/s  : 9.819 ± 0.002  [min 9.817  max 9.821]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.867s → 709 tok → decode 71.339s (9.94 t/s) → total 72.206s (9.82 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -209,11 +249,11 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
 🤖 model    : Qwen3.8-35B-A3B-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.992s  decode 9.74 t/s
+── run 1/2   567 tok  ttft 0.985s  decode 9.73 t/s
 
 The user is asking a classic relative motion problem. Let me work through this step by step.
 
@@ -268,11 +308,13 @@ $$0.714 \times 60 \approx 43 \text{ minutes}$$
 
 ## Answer
 
-They meet after **5 hours
+They meet after **5 hours and 43 minutes** (exactly $\frac{40}{7}$ hours).
 
-(244 words, 512 tokens)
+> **Note:** This assumes they leave at the same time and travel toward each other. If they leave at different times, you'd need to account for the head start.
 
-── run 2/2   512 tok  ttft 0.994s  decode 9.74 t/s
+(279 words, 567 tokens)
+
+── run 2/2   567 tok  ttft 0.992s  decode 9.73 t/s
 
 The user is asking a classic relative motion problem. Let me work through this step by step.
 
@@ -327,9 +369,11 @@ $$0.714 \times 60 \approx 43 \text{ minutes}$$
 
 ## Answer
 
-They meet after **5 hours
+They meet after **5 hours and 43 minutes** (exactly $\frac{40}{7}$ hours).
 
-(244 words, 512 tokens)
+> **Note:** This assumes they leave at the same time and travel toward each other. If they leave at different times, you'd need to account for the head start.
+
+(279 words, 567 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -337,13 +381,13 @@ They meet after **5 hours
   backend      : llama  [CPU]
   model        : Qwen3.8-35B-A3B-Q5_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.993 ± 0.001s  [min 0.992  max 0.994]
-  decode  t/s  : 9.744 ± 0.000  [min 9.744  max 9.745]  <- decode phase only
-  decode time  : 52.543 ± 0.001s  [min 52.542  max 52.544]
-  total  time  : 53.536 ± 0.000s  [min 53.536  max 53.536]
-  total   t/s  : 9.564 ± 0.000  [min 9.564  max 9.564]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.993s → 512 tok → decode 52.543s (9.74 t/s) → total 53.536s (9.56 t/s) → runs 2/2 ok
+  tokens/run   : 567.000 ± 0.000  [min 567.000  max 567.000]
+  TTFT         : 0.989 ± 0.005s  [min 0.985  max 0.992]
+  decode  t/s  : 9.727 ± 0.000  [min 9.727  max 9.727]  <- decode phase only
+  decode time  : 58.291 ± 0.002s  [min 58.290  max 58.292]
+  total  time  : 59.280 ± 0.003s  [min 59.278  max 59.282]
+  total   t/s  : 9.565 ± 0.000  [min 9.564  max 9.565]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.989s → 567 tok → decode 58.291s (9.73 t/s) → total 59.280s (9.56 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Qwen3.8-35B-A3B-Q5_K_M TTFT=0.863333s tokens=499.666667 decode_s=50.151333s decode_tps=9.967333 total_s=51.014667s total_tps=9.799667 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Qwen3.8-35B-A3B-Q5_K_M TTFT=0.859667s tokens=583.666667 decode_s=58.991667s decode_tps=9.899333 total_s=59.851333s total_tps=9.755333 runs_ok=6 status=ok

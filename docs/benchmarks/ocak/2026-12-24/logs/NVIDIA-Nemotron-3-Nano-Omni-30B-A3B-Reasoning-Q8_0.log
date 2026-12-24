@@ -1,13 +1,13 @@
-### ocak-benchmark run 20261223-205653
+### ocak-benchmark run 20261224-004752
 ### instance:   NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
 ### env file:   ./NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0.env
 ### model:      NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
 ### port:       17600
 ### backend:    vk (gpu 0)
 ### models dir: ./models
-### build tag:  v0.17.0-preview
+### build tag:  v0.17.0
 ### oneapi:     n/a (vulkan)
-### started:    2026-12-23 21:44:07
+### started:    2026-12-24 02:21:05
 ### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
 ###   # Per-model Ocak sweep instance — native-vk model 'NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0'
 ###   # Per-model settings generated from the native-Vulkan catalog.
@@ -17,5 +17,5 @@
 ###   OCAK_GPU=0
 ###   OCAK_MODELS_DIR=./models
 ###
-# SWEEP-DRIFT instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 samples=444 gt_cur_mean=1227MHz gt_cur_min=300MHz gt_cur_max=1300MHz gt_act_mean=1283MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=18.0W pkg_temp_max=83.0C
-# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 TTFT=1.016000s tokens=444.666667 decode_s=73.308667s decode_tps=6.062000 total_s=74.324667s total_tps=5.977000 runs_ok=6 status=ok
+# SWEEP-DRIFT instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 samples=670 gt_cur_mean=1252MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1288MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=18.0W pkg_temp_max=82.0C
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 TTFT=1.016667s tokens=704.333333 decode_s=114.393000s decode_tps=6.137667 total_s=115.409667s total_tps=6.074000 runs_ok=6 status=ok

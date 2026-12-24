@@ -7,11 +7,11 @@
 🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.690s  decode 10.31 t/s
+── run 1/2   598 tok  ttft 0.693s  decode 10.30 t/s
 
 The user wants me to explain quantum computing in 3 paragraphs. This is a straightforward educational request. Let me think about what to cover:
 
@@ -34,11 +34,11 @@ Quantum computing is a type of computation that harnesses the principles of quan
 
 Several quantum phenomena make this possible. Superposition lets qubits hold multiple states concurrently, while entanglement links qubits so that the state of one instantly relates to the state of another, no matter the distance between them. Interference is used more deliberately: because qubit states behave like waves, quantum algorithms are designed to amplify the probability of correct answers while canceling out incorrect ones. Together, these properties enable quantum computers to perform complex calculations that would take classical machines an impractically long time.
 
-Quantum computers are not meant to replace classical ones; rather, they excel at specific tasks where their advantages shine
+Quantum computers are not meant to replace classical ones; rather, they excel at specific tasks where their advantages shine. Promising applications include factoring large numbers (which has implications for cryptography), simulating molecules and materials for drug discovery and chemistry, solving certain optimization problems, and speeding up searches through large datasets. However, quantum systems are currently fragile and error-prone, requiring extreme conditions like near-absolute-zero temperatures to operate. As a result, quantum computing remains an emerging field, with researchers working to build more stable and scalable machines.
 
-(374 words, 512 tokens)
+(440 words, 598 tokens)
 
-── run 2/2   512 tok  ttft 0.692s  decode 10.31 t/s
+── run 2/2   598 tok  ttft 0.699s  decode 10.31 t/s
 
 The user wants me to explain quantum computing in 3 paragraphs. This is a straightforward educational request. Let me think about what to cover:
 
@@ -61,9 +61,9 @@ Quantum computing is a type of computation that harnesses the principles of quan
 
 Several quantum phenomena make this possible. Superposition lets qubits hold multiple states concurrently, while entanglement links qubits so that the state of one instantly relates to the state of another, no matter the distance between them. Interference is used more deliberately: because qubit states behave like waves, quantum algorithms are designed to amplify the probability of correct answers while canceling out incorrect ones. Together, these properties enable quantum computers to perform complex calculations that would take classical machines an impractically long time.
 
-Quantum computers are not meant to replace classical ones; rather, they excel at specific tasks where their advantages shine
+Quantum computers are not meant to replace classical ones; rather, they excel at specific tasks where their advantages shine. Promising applications include factoring large numbers (which has implications for cryptography), simulating molecules and materials for drug discovery and chemistry, solving certain optimization problems, and speeding up searches through large datasets. However, quantum systems are currently fragile and error-prone, requiring extreme conditions like near-absolute-zero temperatures to operate. As a result, quantum computing remains an emerging field, with researchers working to build more stable and scalable machines.
 
-(374 words, 512 tokens)
+(440 words, 598 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -71,13 +71,13 @@ Quantum computers are not meant to replace classical ones; rather, they excel at
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.691 ± 0.002s  [min 0.690  max 0.692]
-  decode  t/s  : 10.315 ± 0.000  [min 10.315  max 10.315]  <- decode phase only
-  decode time  : 49.638 ± 0.000s  [min 49.638  max 49.638]
-  total  time  : 50.329 ± 0.002s  [min 50.328  max 50.330]
-  total   t/s  : 10.173 ± 0.000  [min 10.173  max 10.173]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.691s → 512 tok → decode 49.638s (10.31 t/s) → total 50.329s (10.17 t/s) → runs 2/2 ok
+  tokens/run   : 598.000 ± 0.000  [min 598.000  max 598.000]
+  TTFT         : 0.696 ± 0.004s  [min 0.693  max 0.699]
+  decode  t/s  : 10.305 ± 0.006  [min 10.301  max 10.309]  <- decode phase only
+  decode time  : 58.028 ± 0.033s  [min 58.005  max 58.051]
+  total  time  : 58.724 ± 0.029s  [min 58.704  max 58.744]
+  total   t/s  : 10.183 ± 0.005  [min 10.180  max 10.187]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.696s → 598 tok → decode 58.028s (10.31 t/s) → total 58.724s (10.18 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -89,11 +89,11 @@ Quantum computers are not meant to replace classical ones; rather, they excel at
 🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.862s  decode 10.15 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1425 tok  ttft 0.865s  decode 10.09 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean implementation with:
 
@@ -146,11 +146,89 @@ This is correct and runs in O(n+m) time. Let me verify with an example:
 - a = [1, 3, 5], b = [2, 4, 6]
 - i=0, j=0: a[0]=1 <= b[0]=2, append 1, i=1
 - i=1, j=0: a[1]=3 > b[0]=2, append 2, j=1
-- i=1, j=1: a[1]=3 <= b[1]=4, append 3,
+- i=1, j=1: a[1]=3 <= b[1]=4, append 3, i=2
+- i=2, j=1: a[2]=5 > b[1]=4, append 4, j=2
+- i=2, j=2: a[2]=5 <= b[2]=6, append 5, i=3
+- i=3: loop ends (i == n)
+- extend a[3:] = [] 
+- extend b[2:] = [6]
+- result = [1, 2, 3, 4, 5, 6] ✓
 
-(282 words, 512 tokens)
+The `<=` ensures stability (elements from `a` come before equal elements from `b`), which is a nice property.
 
-── run 2/2   512 tok  ttft 0.864s  decode 10.15 t/s  ⚠️  thinking tokens only — increase --tokens
+I should also mention the type hint consideration. Using `list[int]` requires Python 3.9+. For broader compatibility, one might use `List` from typing. I'll use the modern syntax but could mention it.
+
+Let me also consider whether to use `Iterable` or `Sequence` for the type hints to be more general. Using `list[int]` is fine and clear. I could use `Sequence[int]` for inputs to be more flexible, but `list[int]` is clearer for most readers.
+
+Let me provide a clean, well-documented answer with a brief explanation and maybe a usage example.
+
+I'll keep the response focused and not overly verbose. I'll include the function, a brief explanation of how it achieves O(n), and a small usage example.
+Here's a clean implementation using the two-pointer technique:
+
+```python
+def merge_sorted_lists(a: list[int], b: list[int]) -> list[int]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the lists in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        a: A sorted list of comparable elements (ascending order).
+        b: A sorted list of comparable elements (ascending order).
+
+    Returns:
+        A new sorted list containing all elements from both inputs.
+
+    Complexity:
+        Time:  O(n + m) — each element is visited exactly once.
+        Space: O(n + m) for the output list.
+    """
+    result: list[int] = []
+    i = j = 0
+    n, m = len(a), len(b)
+
+    while i < n and j < m:
+        # Use <= so elements from `a` come first on ties (stable merge)
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+
+    # Append whatever remains in either list (one of these is empty)
+    result.extend(a[i:])
+    result.extend(b[j:])
+
+    return result
+```
+
+**How it achieves O(n):**
+- Two pointers (`i`, `j`) walk through each list independently.
+- Each iteration appends exactly one element and advances one pointer, so the loop runs `n + m` times total.
+- The final `extend` calls copy the leftover elements, which together are at most `n + m` items.
+
+**Usage example:**
+
+```python
+print(merge_sorted_lists([1, 3, 5, 7], [2, 4, 6, 8]))
+# [1, 2, 3, 4, 5, 6, 7, 8]
+
+print(merge_sorted_lists([], [1, 2]))
+# [1, 2]
+
+print(merge_sorted_lists([1, 1, 2], [1, 3]))
+# [1, 1, 1, 2, 3]
+```
+
+**Notes:**
+- The `<=` comparison makes the merge *stable* — equal elements from `a` are placed before equal elements from `b`.
+- `list[int]` syntax requires Python 3.9+. For older versions, use `from typing import List` and `List[int]`.
+- If you want to accept any iterable (not just lists), change the input hints to `Sequence[int]` and convert with `list(a)` / `list(b)` inside the function.
+
+(774 words, 1425 tokens)
+
+── run 2/2   1425 tok  ttft 0.860s  decode 10.09 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean implementation with:
 
@@ -203,9 +281,87 @@ This is correct and runs in O(n+m) time. Let me verify with an example:
 - a = [1, 3, 5], b = [2, 4, 6]
 - i=0, j=0: a[0]=1 <= b[0]=2, append 1, i=1
 - i=1, j=0: a[1]=3 > b[0]=2, append 2, j=1
-- i=1, j=1: a[1]=3 <= b[1]=4, append 3,
+- i=1, j=1: a[1]=3 <= b[1]=4, append 3, i=2
+- i=2, j=1: a[2]=5 > b[1]=4, append 4, j=2
+- i=2, j=2: a[2]=5 <= b[2]=6, append 5, i=3
+- i=3: loop ends (i == n)
+- extend a[3:] = [] 
+- extend b[2:] = [6]
+- result = [1, 2, 3, 4, 5, 6] ✓
 
-(282 words, 512 tokens)
+The `<=` ensures stability (elements from `a` come before equal elements from `b`), which is a nice property.
+
+I should also mention the type hint consideration. Using `list[int]` requires Python 3.9+. For broader compatibility, one might use `List` from typing. I'll use the modern syntax but could mention it.
+
+Let me also consider whether to use `Iterable` or `Sequence` for the type hints to be more general. Using `list[int]` is fine and clear. I could use `Sequence[int]` for inputs to be more flexible, but `list[int]` is clearer for most readers.
+
+Let me provide a clean, well-documented answer with a brief explanation and maybe a usage example.
+
+I'll keep the response focused and not overly verbose. I'll include the function, a brief explanation of how it achieves O(n), and a small usage example.
+Here's a clean implementation using the two-pointer technique:
+
+```python
+def merge_sorted_lists(a: list[int], b: list[int]) -> list[int]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the lists in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        a: A sorted list of comparable elements (ascending order).
+        b: A sorted list of comparable elements (ascending order).
+
+    Returns:
+        A new sorted list containing all elements from both inputs.
+
+    Complexity:
+        Time:  O(n + m) — each element is visited exactly once.
+        Space: O(n + m) for the output list.
+    """
+    result: list[int] = []
+    i = j = 0
+    n, m = len(a), len(b)
+
+    while i < n and j < m:
+        # Use <= so elements from `a` come first on ties (stable merge)
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+
+    # Append whatever remains in either list (one of these is empty)
+    result.extend(a[i:])
+    result.extend(b[j:])
+
+    return result
+```
+
+**How it achieves O(n):**
+- Two pointers (`i`, `j`) walk through each list independently.
+- Each iteration appends exactly one element and advances one pointer, so the loop runs `n + m` times total.
+- The final `extend` calls copy the leftover elements, which together are at most `n + m` items.
+
+**Usage example:**
+
+```python
+print(merge_sorted_lists([1, 3, 5, 7], [2, 4, 6, 8]))
+# [1, 2, 3, 4, 5, 6, 7, 8]
+
+print(merge_sorted_lists([], [1, 2]))
+# [1, 2]
+
+print(merge_sorted_lists([1, 1, 2], [1, 3]))
+# [1, 1, 1, 2, 3]
+```
+
+**Notes:**
+- The `<=` comparison makes the merge *stable* — equal elements from `a` are placed before equal elements from `b`.
+- `list[int]` syntax requires Python 3.9+. For older versions, use `from typing import List` and `List[int]`.
+- If you want to accept any iterable (not just lists), change the input hints to `Sequence[int]` and convert with `list(a)` / `list(b)` inside the function.
+
+(774 words, 1425 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -213,13 +369,13 @@ This is correct and runs in O(n+m) time. Let me verify with an example:
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.863 ± 0.001s  [min 0.862  max 0.864]
-  decode  t/s  : 10.148 ± 0.004  [min 10.146  max 10.151]  <- decode phase only
-  decode time  : 50.452 ± 0.018s  [min 50.439  max 50.465]
-  total  time  : 51.315 ± 0.017s  [min 51.303  max 51.327]
-  total   t/s  : 9.978 ± 0.003  [min 9.975  max 9.980]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.863s → 512 tok → decode 50.452s (10.15 t/s) → total 51.315s (9.98 t/s) → runs 2/2 ok
+  tokens/run   : 1425.000 ± 0.000  [min 1425.000  max 1425.000]
+  TTFT         : 0.863 ± 0.004s  [min 0.860  max 0.865]
+  decode  t/s  : 10.091 ± 0.001  [min 10.090  max 10.092]  <- decode phase only
+  decode time  : 141.217 ± 0.021s  [min 141.202  max 141.231]
+  total  time  : 142.079 ± 0.017s  [min 142.068  max 142.091]
+  total   t/s  : 10.030 ± 0.001  [min 10.029  max 10.030]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.863s → 1425 tok → decode 141.217s (10.09 t/s) → total 142.079s (10.03 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -231,11 +387,11 @@ This is correct and runs in O(n+m) time. Let me verify with an example:
 🤖 model    : Ornith-1.5-35B-A3B-APEX-MTP-Compact
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.966s  decode 10.41 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1621 tok  ttft 0.961s  decode 9.64 t/s
 
 Let me parse this question carefully.
 
@@ -263,11 +419,69 @@ But the question says "when do they meet 800mi apart?"
 
 Hmm, this phrasing is confusing. Let me think about what's being asked.
 
-Actually, I think the question might be a trick or a test of whether I notice the logical issue. The phrase "when do they meet 800mi apart" is contradictory: if they "meet," they're at the same point (0 miles apart), not
+Actually, I think the question might be a trick or a test of whether I notice the logical issue. The phrase "when do they meet 800mi apart" is contradictory: if they "meet," they're at the same point (0 miles apart), not 800 miles apart.
 
-(326 words, 512 tokens)
+So the answer might be: They never meet while 800 miles apart, because meeting means being at the same location. If they start 800 miles apart and move toward each other, they start 800 miles apart and immediately get closer.
 
-── run 2/2   512 tok  ttft 0.970s  decode 10.40 t/s  ⚠️  thinking tokens only — increase --tokens
+Let me address this carefully. I should point out the ambiguity and provide the most sensible interpretation.
+
+Actually, let me reconsider the whole thing. The question seems designed to be a bit of a trick or to test reasoning. Let me break it down:
+
+1. "when do they meet" - implies they come together
+2. "800mi apart" - implies separation
+
+These are contradictory. If they meet, they're 0 miles apart.
+
+Possible resolutions:
+- The trains start 800 miles apart (Chicago-NYC distance) and the question is when they meet. Answer: 800/140 ≈ 5.71 hours.
+- The question is asking when they are 800 miles apart, but they start 800 miles apart, so that's t=0.
+
+I think the best response is to:
+1. Note the contradiction/ambiguity in the question.
+2. Provide the calculation for the most likely intended question (when they meet, given they start 800 miles apart).
+3. Maybe also address the "when are they 800 miles apart" interpretation.
+
+Let me also consider: maybe the trains are moving in the same direction or away from each other? But Chicago and NYC are different cities, so they're moving toward each other (Chicago is west, NYC is east).
+
+Actually, wait. Let me reconsider the geography. Chicago is in the Midwest, NYC is on the East Coast. A train from Chicago going east and a train from NYC going west would be moving toward each other. The distance between them is roughly 800 miles (rail distance is about 790 miles, air distance about 719 miles).
+
+So the setup: trains start ~800 miles apart, moving toward each other at 60 and 80 mph.
+
+If the question is "when do they meet," answer = 800/140 ≈ 5.71 hours ≈ 5 hours 43 minutes after departure.
+
+If the question is "when are they 800 miles apart," and they start 800 miles apart, then t=0 (the moment they leave). Unless they pass through each other and continue, in which case they'd be 800 miles apart again after traveling a combined 1600 miles: 1600/140 ≈ 11.43 hours. But that's a weird interpretation.
+
+I think the cleanest response is to point out the contradiction and give the "when they meet" answer, since that's the most sensible interpretation.
+
+Let me compute more precisely:
+800 / 140 = 5.7142857 hours
+0.7142857 × 60 = 42.857 minutes
+So ≈ 5 hours 43 minutes.
+
+Actually 5.714 hours = 5 hours + 0.714 hours = 5 hours + 42.86 minutes ≈ 5 hours 43 minutes.
+
+Let me present this clearly.
+
+I should be helpful and not just point out the flaw—I should give the useful answer while noting the ambiguity. Let me be concise but clear.
+
+Format: This is a short math/logic question. I'll give a brief explanation of the ambiguity, then the calculation. Not too long. Maybe a few sentences plus the computation. I could use a short structure but it doesn't need heavy formatting. Let me keep it conversational with the key numbers.
+There's a small contradiction in the question worth flagging: if the trains **"meet,"** they're at the same point (0 miles apart), so they can't meet *while* being 800 miles apart. So I'll assume you mean one of two things:
+
+**Interpretation 1: They start 800 mi apart (Chicago–NYC) and move toward each other. When do they meet?**
+
+- Closing speed = 60 + 80 = **140 mph**
+- Time to meet = 800 ÷ 140 ≈ **5.71 hours** (about 5 hours 43 minutes after departure)
+
+**Interpretation 2: When are they 800 mi apart?**
+
+- If they *start* 800 mi apart, that's **t = 0** (the moment they leave).
+- If they pass through each other and keep going, they'd be 800 mi apart again after covering a combined 1,600 mi: 1,600 ÷ 140 ≈ **11.4 hours**.
+
+Which version did you have in mind? (Also worth noting: the real Chicago–NYC rail distance is closer to ~790 mi, so the exact number shifts slightly.)
+
+(1020 words, 1621 tokens)
+
+── run 2/2   1621 tok  ttft 0.959s  decode 9.64 t/s
 
 Let me parse this question carefully.
 
@@ -295,9 +509,67 @@ But the question says "when do they meet 800mi apart?"
 
 Hmm, this phrasing is confusing. Let me think about what's being asked.
 
-Actually, I think the question might be a trick or a test of whether I notice the logical issue. The phrase "when do they meet 800mi apart" is contradictory: if they "meet," they're at the same point (0 miles apart), not
+Actually, I think the question might be a trick or a test of whether I notice the logical issue. The phrase "when do they meet 800mi apart" is contradictory: if they "meet," they're at the same point (0 miles apart), not 800 miles apart.
 
-(326 words, 512 tokens)
+So the answer might be: They never meet while 800 miles apart, because meeting means being at the same location. If they start 800 miles apart and move toward each other, they start 800 miles apart and immediately get closer.
+
+Let me address this carefully. I should point out the ambiguity and provide the most sensible interpretation.
+
+Actually, let me reconsider the whole thing. The question seems designed to be a bit of a trick or to test reasoning. Let me break it down:
+
+1. "when do they meet" - implies they come together
+2. "800mi apart" - implies separation
+
+These are contradictory. If they meet, they're 0 miles apart.
+
+Possible resolutions:
+- The trains start 800 miles apart (Chicago-NYC distance) and the question is when they meet. Answer: 800/140 ≈ 5.71 hours.
+- The question is asking when they are 800 miles apart, but they start 800 miles apart, so that's t=0.
+
+I think the best response is to:
+1. Note the contradiction/ambiguity in the question.
+2. Provide the calculation for the most likely intended question (when they meet, given they start 800 miles apart).
+3. Maybe also address the "when are they 800 miles apart" interpretation.
+
+Let me also consider: maybe the trains are moving in the same direction or away from each other? But Chicago and NYC are different cities, so they're moving toward each other (Chicago is west, NYC is east).
+
+Actually, wait. Let me reconsider the geography. Chicago is in the Midwest, NYC is on the East Coast. A train from Chicago going east and a train from NYC going west would be moving toward each other. The distance between them is roughly 800 miles (rail distance is about 790 miles, air distance about 719 miles).
+
+So the setup: trains start ~800 miles apart, moving toward each other at 60 and 80 mph.
+
+If the question is "when do they meet," answer = 800/140 ≈ 5.71 hours ≈ 5 hours 43 minutes after departure.
+
+If the question is "when are they 800 miles apart," and they start 800 miles apart, then t=0 (the moment they leave). Unless they pass through each other and continue, in which case they'd be 800 miles apart again after traveling a combined 1600 miles: 1600/140 ≈ 11.43 hours. But that's a weird interpretation.
+
+I think the cleanest response is to point out the contradiction and give the "when they meet" answer, since that's the most sensible interpretation.
+
+Let me compute more precisely:
+800 / 140 = 5.7142857 hours
+0.7142857 × 60 = 42.857 minutes
+So ≈ 5 hours 43 minutes.
+
+Actually 5.714 hours = 5 hours + 0.714 hours = 5 hours + 42.86 minutes ≈ 5 hours 43 minutes.
+
+Let me present this clearly.
+
+I should be helpful and not just point out the flaw—I should give the useful answer while noting the ambiguity. Let me be concise but clear.
+
+Format: This is a short math/logic question. I'll give a brief explanation of the ambiguity, then the calculation. Not too long. Maybe a few sentences plus the computation. I could use a short structure but it doesn't need heavy formatting. Let me keep it conversational with the key numbers.
+There's a small contradiction in the question worth flagging: if the trains **"meet,"** they're at the same point (0 miles apart), so they can't meet *while* being 800 miles apart. So I'll assume you mean one of two things:
+
+**Interpretation 1: They start 800 mi apart (Chicago–NYC) and move toward each other. When do they meet?**
+
+- Closing speed = 60 + 80 = **140 mph**
+- Time to meet = 800 ÷ 140 ≈ **5.71 hours** (about 5 hours 43 minutes after departure)
+
+**Interpretation 2: When are they 800 mi apart?**
+
+- If they *start* 800 mi apart, that's **t = 0** (the moment they leave).
+- If they pass through each other and keep going, they'd be 800 mi apart again after covering a combined 1,600 mi: 1,600 ÷ 140 ≈ **11.4 hours**.
+
+Which version did you have in mind? (Also worth noting: the real Chicago–NYC rail distance is closer to ~790 mi, so the exact number shifts slightly.)
+
+(1020 words, 1621 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -305,13 +577,13 @@ Actually, I think the question might be a trick or a test of whether I notice th
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-APEX-MTP-Compact
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.968 ± 0.003s  [min 0.966  max 0.970]
-  decode  t/s  : 10.405 ± 0.003  [min 10.403  max 10.407]  <- decode phase only
-  decode time  : 49.207 ± 0.015s  [min 49.196  max 49.217]
-  total  time  : 50.175 ± 0.018s  [min 50.162  max 50.187]
-  total   t/s  : 10.204 ± 0.004  [min 10.202  max 10.207]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.968s → 512 tok → decode 49.207s (10.41 t/s) → total 50.175s (10.20 t/s) → runs 2/2 ok
+  tokens/run   : 1621.000 ± 0.000  [min 1621.000  max 1621.000]
+  TTFT         : 0.960 ± 0.002s  [min 0.959  max 0.961]
+  decode  t/s  : 9.639 ± 0.000  [min 9.639  max 9.639]  <- decode phase only
+  decode time  : 168.172 ± 0.003s  [min 168.170  max 168.174]
+  total  time  : 169.133 ± 0.005s  [min 169.129  max 169.136]
+  total   t/s  : 9.584 ± 0.000  [min 9.584  max 9.584]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.960s → 1621 tok → decode 168.172s (9.64 t/s) → total 169.133s (9.58 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-APEX-MTP-Compact TTFT=0.840667s tokens=512.000000 decode_s=49.765667s decode_tps=10.289333 total_s=50.606333s total_tps=10.118333 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-APEX-MTP-Compact TTFT=0.839667s tokens=1214.666667 decode_s=122.472333s decode_tps=10.011667 total_s=123.312000s total_tps=9.932333 runs_ok=6 status=ok

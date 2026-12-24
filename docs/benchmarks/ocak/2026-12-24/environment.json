@@ -20,13 +20,13 @@
     "os": "Ubuntu 26.04.1 LTS",
     "kernel": "7.3.0-23-generic",
     "vulkan_instance_version": "1.4.341",
-    "ocak_version": "v0.17.0-preview",
-    "ocak_commit": "7103af788594322ff81ead2168f84c536d456200",
+    "ocak_version": "v0.17.0",
+    "ocak_commit": "d1daf0dbd083428194121210d2bacb54da1f8ef8",
     "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
   },
   "observed_envelope": {
     "package_power_w_range_across_models": [
-      15.6,
+      15.3,
       19.4
     ],
     "maximum_package_temperature_c_range_across_models": [
@@ -40,7 +40,7 @@
   "anomalies": [
     {
       "model": "nemotron-3-nano",
-      "description": "Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=25MHz, gt_act=n/aMHz; benchmark status remained OK."
+      "description": "Drift monitor GPU-frequency sensor anomaly: gt_cur_mean=26MHz, gt_act=n/aMHz; benchmark status remained OK."
     }
   ],
   "privacy": {

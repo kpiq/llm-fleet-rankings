@@ -7,11 +7,11 @@
 🤖 model    : nemotron-3-nano
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   355 tok  ttft 2.934s  decode 6.73 t/s
+── run 1/2   355 tok  ttft 2.843s  decode 6.73 t/s
 
 We need to produce three paragraphs explaining quantum computing. Should be concise, clear. No disallowed content. Just explanation. Provide three paragraphs.
 Quantum computing is a field of study that explores how to perform calculations using the principles of quantum mechanics. Unlike classical bits, which are either 0 or 1, quantum bits—called qubits—can exist in a superposition of both states simultaneously. This means a qubit can represent a 0, a 1, or any probabilistic combination of the two, allowing a quantum computer to process a vast number of possibilities at once. The power of this superposition is a key resource that enables quantum algorithms to solve certain problems far more efficiently than classical computers.
@@ -22,7 +22,7 @@ Quantum computers also rely on interference, a principle where the amplitudes of
 
 (284 words, 355 tokens)
 
-── run 2/2   355 tok  ttft 3.244s  decode 7.43 t/s
+── run 2/2   355 tok  ttft 2.931s  decode 7.51 t/s
 
 We need to produce three paragraphs explaining quantum computing. Should be concise, clear. No disallowed content. Just explanation. Provide three paragraphs.
 Quantum computing is a field of study that explores how to perform calculations using the principles of quantum mechanics. Unlike classical bits, which are either 0 or 1, quantum bits—called qubits—can exist in a superposition of both states simultaneously. This means a qubit can represent a 0, a 1, or any probabilistic combination of the two, allowing a quantum computer to process a vast number of possibilities at once. The power of this superposition is a key resource that enables quantum algorithms to solve certain problems far more efficiently than classical computers.
@@ -40,12 +40,12 @@ Quantum computers also rely on interference, a principle where the amplitudes of
   model        : nemotron-3-nano
   runs         : 2/2
   tokens/run   : 355.000 ± 0.000  [min 355.000  max 355.000]
-  TTFT         : 3.089 ± 0.219s  [min 2.934  max 3.244]
-  decode  t/s  : 7.080 ± 0.496  [min 6.729  max 7.430]  <- decode phase only
-  decode time  : 50.266 ± 3.522s  [min 47.776  max 52.757]
-  total  time  : 53.355 ± 3.303s  [min 51.020  max 55.691]
-  total   t/s  : 6.666 ± 0.413  [min 6.374  max 6.958]  <- incl. prefill latency
-  PIPELINE     : TTFT=3.089s → 355 tok → decode 50.266s (7.08 t/s) → total 53.355s (6.67 t/s) → runs 2/2 ok
+  TTFT         : 2.887 ± 0.063s  [min 2.843  max 2.931]
+  decode  t/s  : 7.120 ± 0.548  [min 6.733  max 7.507]  <- decode phase only
+  decode time  : 50.008 ± 3.848s  [min 47.287  max 52.729]
+  total  time  : 52.895 ± 3.786s  [min 50.218  max 55.572]
+  total   t/s  : 6.729 ± 0.482  [min 6.388  max 7.069]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.887s → 355 tok → decode 50.008s (7.12 t/s) → total 52.895s (6.73 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -57,11 +57,11 @@ Quantum computers also rely on interference, a principle where the amplitudes of
 🤖 model    : nemotron-3-nano
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 4.719s  decode 6.97 t/s
+── run 1/2   731 tok  ttft 4.618s  decode 6.92 t/s
 
 We need to write a Python function merging two sorted lists in O(n) time, with docstring and type hints. Provide code. Should be straightforward. Use typing List, typing.Union. Provide docstring explaining. Also maybe handle any iterable? But typical list. Provide function merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]. Use while loops. Provide O(n) time. Provide docstring. Provide type hints. Also maybe include example usage. Provide final answer.
 Here is a compact, well‑documented implementation that merges two **sorted** Python lists in linear time \(O(n)\) where \(n = len(list1) + len(list2)\).  
@@ -107,11 +107,33 @@ def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
     while i < len(list1) and j < len(list2):
         if list1[i] <= list2[j]:
             merged.append(list1[i])
-            i +=
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
 
-(265 words, 512 tokens)
+    # One of the lists may still have elements left – extend them directly
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
 
-── run 2/2   512 tok  ttft 4.459s  decode 7.22 t/s
+    return merged
+```
+
+### Why it’s \(O(n)\)
+
+* Each element of `list1` and `list2` is examined **exactly once** (either by the `while` loop or by the final `extend`).
+* No nested loops or sorting step is performed, so the total work is proportional to the total number of elements, i.e. \(n\).
+
+### Usage notes
+
+* The function returns a **new** list; the input lists are left untouched.
+* If you need an in‑place merge (e.g., for memory‑constrained environments), you would have to use a mutable container or a different algorithm, but the above version is the most straightforward and idiomatic for typical Python code.
+
+(399 words, 731 tokens)
+
+── run 2/2   731 tok  ttft 4.376s  decode 7.12 t/s
 
 We need to write a Python function merging two sorted lists in O(n) time, with docstring and type hints. Provide code. Should be straightforward. Use typing List, typing.Union. Provide docstring explaining. Also maybe handle any iterable? But typical list. Provide function merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]. Use while loops. Provide O(n) time. Provide docstring. Provide type hints. Also maybe include example usage. Provide final answer.
 Here is a compact, well‑documented implementation that merges two **sorted** Python lists in linear time \(O(n)\) where \(n = len(list1) + len(list2)\).  
@@ -157,9 +179,31 @@ def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
     while i < len(list1) and j < len(list2):
         if list1[i] <= list2[j]:
             merged.append(list1[i])
-            i +=
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
 
-(265 words, 512 tokens)
+    # One of the lists may still have elements left – extend them directly
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+
+    return merged
+```
+
+### Why it’s \(O(n)\)
+
+* Each element of `list1` and `list2` is examined **exactly once** (either by the `while` loop or by the final `extend`).
+* No nested loops or sorting step is performed, so the total work is proportional to the total number of elements, i.e. \(n\).
+
+### Usage notes
+
+* The function returns a **new** list; the input lists are left untouched.
+* If you need an in‑place merge (e.g., for memory‑constrained environments), you would have to use a mutable container or a different algorithm, but the above version is the most straightforward and idiomatic for typical Python code.
+
+(399 words, 731 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -167,13 +211,13 @@ def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
   backend      : llama  [CPU]
   model        : nemotron-3-nano
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 4.589 ± 0.184s  [min 4.459  max 4.719]
-  decode  t/s  : 7.093 ± 0.178  [min 6.967  max 7.219]  <- decode phase only
-  decode time  : 72.209 ± 1.814s  [min 70.927  max 73.492]
-  total  time  : 76.798 ± 1.998s  [min 75.385  max 78.211]
-  total   t/s  : 6.669 ± 0.174  [min 6.546  max 6.792]  <- incl. prefill latency
-  PIPELINE     : TTFT=4.589s → 512 tok → decode 72.209s (7.09 t/s) → total 76.798s (6.67 t/s) → runs 2/2 ok
+  tokens/run   : 731.000 ± 0.000  [min 731.000  max 731.000]
+  TTFT         : 4.497 ± 0.171s  [min 4.376  max 4.618]
+  decode  t/s  : 7.019 ± 0.139  [min 6.921  max 7.118]  <- decode phase only
+  decode time  : 104.160 ± 2.064s  [min 102.701  max 105.620]
+  total  time  : 108.657 ± 2.235s  [min 107.076  max 110.238]
+  total   t/s  : 6.729 ± 0.138  [min 6.631  max 6.827]  <- incl. prefill latency
+  PIPELINE     : TTFT=4.497s → 731 tok → decode 104.160s (7.02 t/s) → total 108.657s (6.73 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -185,11 +229,11 @@ def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
 🤖 model    : nemotron-3-nano
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 5.797s  decode 7.02 t/s
+── run 1/2   690 tok  ttft 5.925s  decode 6.94 t/s
 
 We need to interpret the problem: Two trains, one leaves Chicago at 60 mph, another leaves NYC at 80 mph. They are 800 miles apart initially? Probably they start 800 miles apart. When do they meet? Need to find time until they meet, assuming they travel towards each other. Distance between cities is 800 miles. Speeds: 60 mph from Chicago, 80 mph from NYC. Relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800/140 = 5.714285... hours = 5 hours 42.857 minutes = 5 hours 42 minutes 51 seconds approx. So they meet after about 5.71 hours.
 
@@ -226,11 +270,26 @@ Let's produce final answer.
    t = \frac{800}{140} = 5.7142857\ \text{hours}
    \]
 
-5
+5. **Convert the decimal hours to hours minutes seconds**  
 
-(247 words, 512 tokens)
+   - Whole hours: **5 h**  
+   - Remaining fraction: \(0.7142857 \times 60 = 42.857\) minutes  
+   - Remaining fraction of a minute: \(0.857 \times 60 \approx 51.4\) seconds  
 
-── run 2/2   512 tok  ttft 6.161s  decode 7.25 t/s
+   So  
+
+   \[
+   t \approx 5\ \text{hours}\ 42\ \text{minutes}\ 51\ \text{seconds}
+   \]
+
+---
+
+### Answer
+The two trains will meet **about 5.71 hours after they depart**, i.e., roughly **5 hours 42 minutes 51 seconds** after they start traveling.
+
+(318 words, 690 tokens)
+
+── run 2/2   690 tok  ttft 6.067s  decode 7.11 t/s
 
 We need to interpret the problem: Two trains, one leaves Chicago at 60 mph, another leaves NYC at 80 mph. They are 800 miles apart initially? Probably they start 800 miles apart. When do they meet? Need to find time until they meet, assuming they travel towards each other. Distance between cities is 800 miles. Speeds: 60 mph from Chicago, 80 mph from NYC. Relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800/140 = 5.714285... hours = 5 hours 42.857 minutes = 5 hours 42 minutes 51 seconds approx. So they meet after about 5.71 hours.
 
@@ -267,9 +326,24 @@ Let's produce final answer.
    t = \frac{800}{140} = 5.7142857\ \text{hours}
    \]
 
-5
+5. **Convert the decimal hours to hours minutes seconds**  
 
-(247 words, 512 tokens)
+   - Whole hours: **5 h**  
+   - Remaining fraction: \(0.7142857 \times 60 = 42.857\) minutes  
+   - Remaining fraction of a minute: \(0.857 \times 60 \approx 51.4\) seconds  
+
+   So  
+
+   \[
+   t \approx 5\ \text{hours}\ 42\ \text{minutes}\ 51\ \text{seconds}
+   \]
+
+---
+
+### Answer
+The two trains will meet **about 5.71 hours after they depart**, i.e., roughly **5 hours 42 minutes 51 seconds** after they start traveling.
+
+(318 words, 690 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -277,13 +351,13 @@ Let's produce final answer.
   backend      : llama  [CPU]
   model        : nemotron-3-nano
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 5.979 ± 0.258s  [min 5.797  max 6.161]
-  decode  t/s  : 7.132 ± 0.162  [min 7.017  max 7.246]  <- decode phase only
-  decode time  : 71.813 ± 1.628s  [min 70.661  max 72.964]
-  total  time  : 77.792 ± 1.370s  [min 76.823  max 78.761]
-  total   t/s  : 6.583 ± 0.116  [min 6.501  max 6.665]  <- incl. prefill latency
-  PIPELINE     : TTFT=5.979s → 512 tok → decode 71.813s (7.13 t/s) → total 77.792s (6.58 t/s) → runs 2/2 ok
+  tokens/run   : 690.000 ± 0.000  [min 690.000  max 690.000]
+  TTFT         : 5.996 ± 0.100s  [min 5.925  max 6.067]
+  decode  t/s  : 7.026 ± 0.117  [min 6.944  max 7.109]  <- decode phase only
+  decode time  : 98.215 ± 1.631s  [min 97.061  max 99.368]
+  total  time  : 104.210 ± 1.531s  [min 103.128  max 105.293]
+  total   t/s  : 6.622 ± 0.097  [min 6.553  max 6.691]  <- incl. prefill latency
+  PIPELINE     : TTFT=5.996s → 690 tok → decode 98.215s (7.03 t/s) → total 104.210s (6.62 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=nemotron-3-nano TTFT=4.552333s tokens=459.666667 decode_s=64.762667s decode_tps=7.101667 total_s=69.315000s total_tps=6.639333 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=nemotron-3-nano TTFT=4.460000s tokens=592.000000 decode_s=84.127667s decode_tps=7.055000 total_s=88.587333s total_tps=6.693333 runs_ok=6 status=ok

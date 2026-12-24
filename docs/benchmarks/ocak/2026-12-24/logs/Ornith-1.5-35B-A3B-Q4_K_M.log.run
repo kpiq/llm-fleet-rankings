@@ -7,11 +7,11 @@
 🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.733s  decode 9.73 t/s
+── run 1/2   561 tok  ttft 0.756s  decode 9.73 t/s
 
 The user wants me to explain quantum computing in exactly 3 paragraphs. This is a straightforward educational request. Let me think about what the key concepts are that I should cover:
 
@@ -30,11 +30,11 @@ Quantum computing is a fundamentally different approach to processing informatio
 
 Several quantum phenomena make this possible. Beyond superposition, qubits can become "entangled," meaning the state of one qubit is directly correlated with another, no matter the distance between them. This entanglement lets quantum systems encode complex relationships between pieces of information. Additionally, quantum algorithms exploit "interference," a process where the probabilities of incorrect answers cancel out while correct answers are amplified, guiding the computation toward the right solution. Together, these properties allow quantum computers to explore enormous solution spaces in ways classical machines simply cannot.
 
-Quantum computing holds particular promise for problems that are intractable for classical computers. Potential applications include simulating molecules and chemical reactions for drug discovery and materials science, optimizing complex logistics and financial models, breaking certain encryption schemes (which has spurred the development of "quantum-safe" cryptography), and accelerating aspects of artificial intelligence. However, quantum computers remain largely experimental: qubits are fragile and prone to errors from
+Quantum computing holds particular promise for problems that are intractable for classical computers. Potential applications include simulating molecules and chemical reactions for drug discovery and materials science, optimizing complex logistics and financial models, breaking certain encryption schemes (which has spurred the development of "quantum-safe" cryptography), and accelerating aspects of artificial intelligence. However, quantum computers remain largely experimental: qubits are fragile and prone to errors from environmental interference, requiring extreme conditions like near-absolute-zero temperatures. Overcoming these challenges through error correction and scaling is one of the biggest hurdles in the field today, but steady progress suggests quantum computing could become a practical tool in the coming decades.
 
-(394 words, 512 tokens)
+(435 words, 561 tokens)
 
-── run 2/2   512 tok  ttft 0.754s  decode 9.74 t/s
+── run 2/2   561 tok  ttft 0.751s  decode 9.73 t/s
 
 The user wants me to explain quantum computing in exactly 3 paragraphs. This is a straightforward educational request. Let me think about what the key concepts are that I should cover:
 
@@ -53,9 +53,9 @@ Quantum computing is a fundamentally different approach to processing informatio
 
 Several quantum phenomena make this possible. Beyond superposition, qubits can become "entangled," meaning the state of one qubit is directly correlated with another, no matter the distance between them. This entanglement lets quantum systems encode complex relationships between pieces of information. Additionally, quantum algorithms exploit "interference," a process where the probabilities of incorrect answers cancel out while correct answers are amplified, guiding the computation toward the right solution. Together, these properties allow quantum computers to explore enormous solution spaces in ways classical machines simply cannot.
 
-Quantum computing holds particular promise for problems that are intractable for classical computers. Potential applications include simulating molecules and chemical reactions for drug discovery and materials science, optimizing complex logistics and financial models, breaking certain encryption schemes (which has spurred the development of "quantum-safe" cryptography), and accelerating aspects of artificial intelligence. However, quantum computers remain largely experimental: qubits are fragile and prone to errors from
+Quantum computing holds particular promise for problems that are intractable for classical computers. Potential applications include simulating molecules and chemical reactions for drug discovery and materials science, optimizing complex logistics and financial models, breaking certain encryption schemes (which has spurred the development of "quantum-safe" cryptography), and accelerating aspects of artificial intelligence. However, quantum computers remain largely experimental: qubits are fragile and prone to errors from environmental interference, requiring extreme conditions like near-absolute-zero temperatures. Overcoming these challenges through error correction and scaling is one of the biggest hurdles in the field today, but steady progress suggests quantum computing could become a practical tool in the coming decades.
 
-(394 words, 512 tokens)
+(435 words, 561 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -63,13 +63,13 @@ Quantum computing holds particular promise for problems that are intractable for
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.744 ± 0.014s  [min 0.733  max 0.754]
-  decode  t/s  : 9.735 ± 0.003  [min 9.733  max 9.738]  <- decode phase only
-  decode time  : 52.591 ± 0.019s  [min 52.578  max 52.605]
-  total  time  : 53.335 ± 0.005s  [min 53.332  max 53.338]
-  total   t/s  : 9.600 ± 0.001  [min 9.599  max 9.600]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.744s → 512 tok → decode 52.591s (9.74 t/s) → total 53.335s (9.60 t/s) → runs 2/2 ok
+  tokens/run   : 561.000 ± 0.000  [min 561.000  max 561.000]
+  TTFT         : 0.753 ± 0.004s  [min 0.751  max 0.756]
+  decode  t/s  : 9.730 ± 0.006  [min 9.725  max 9.734]  <- decode phase only
+  decode time  : 57.658 ± 0.037s  [min 57.632  max 57.684]
+  total  time  : 58.412 ± 0.040s  [min 58.383  max 58.440]
+  total   t/s  : 9.604 ± 0.007  [min 9.600  max 9.609]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.753s → 561 tok → decode 57.658s (9.73 t/s) → total 58.412s (9.60 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -81,11 +81,11 @@ Quantum computing holds particular promise for problems that are intractable for
 🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.905s  decode 9.60 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1278 tok  ttft 0.917s  decode 10.01 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean, well-documented function with type hints.
 
@@ -142,11 +142,86 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
 
 This is a solid implementation. Let me consider whether I should add examples in the docstring. Adding doctest-style examples can be helpful. Let me add a couple.
 
-Actually, let me think about whether to use `List` from typing or the built-in `list`. For Python 3.9+, you can use `list[T]` directly. But `typing.List` is more broadly compatible. I'll use `typing.List` for compatibility but mention the alternative. Actually
+Actually, let me think about whether to use `List` from typing or the built-in `list`. For Python 3.9+, you can use `list[T]` directly. But `typing.List` is more broadly compatible. I'll use `typing.List` for compatibility but mention the alternative. Actually, let me just use the modern approach but keep it clean. I'll go with `typing.List` since it's widely understood and works across versions.
 
-(301 words, 512 tokens)
+Let me add examples to make it more useful. I'll include a doctest example.
 
-── run 2/2   512 tok  ttft 0.913s  decode 9.60 t/s  ⚠️  thinking tokens only — increase --tokens
+Let me finalize. I think the implementation is good. Let me add a brief explanation of the approach and complexity after the code, since that's helpful context.
+
+I should keep the response focused and not overly verbose. The code with a good docstring is the main deliverable. I'll add a short note about how it works and maybe a usage example.
+Here's a clean implementation using the two-pointer technique:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the inputs in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order. The original lists are not modified.
+
+    Time Complexity:
+        O(n), where n = len(list1) + len(list2).
+    Space Complexity:
+        O(n) for the output list.
+
+    Examples:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([1, 2, 3], [])
+        [1, 2, 3]
+        >>> merge_sorted_lists([], [0])
+        [0]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Copy any remaining elements (only one of these runs per call).
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+**How it works:**
+- Two pointers (`i` and `j`) start at the beginning of each list.
+- At each step, the smaller of the two current elements is appended to `merged`, and that pointer advances.
+- Once one list is exhausted, the rest of the other list is appended directly (it's already sorted).
+
+**Notes:**
+- The `<=` comparison keeps the merge **stable** (equal elements preserve their original order).
+- `T = TypeVar("T")` makes the function generic, so it works with any comparable type (ints, strings, custom objects with `__lt__`, etc.).
+- If you're on Python 3.9+, you can drop the `typing` import and use `list[T]` directly.
+
+**Usage:**
+
+```python
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  # [1, 2, 3, 4, 5, 6]
+print(merge_sorted_lists(["a", "c"], ["b", "d"]))  # ['a', 'b', 'c', 'd']
+```
+
+(704 words, 1278 tokens)
+
+── run 2/2   1278 tok  ttft 0.903s  decode 10.01 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean, well-documented function with type hints.
 
@@ -203,9 +278,84 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
 
 This is a solid implementation. Let me consider whether I should add examples in the docstring. Adding doctest-style examples can be helpful. Let me add a couple.
 
-Actually, let me think about whether to use `List` from typing or the built-in `list`. For Python 3.9+, you can use `list[T]` directly. But `typing.List` is more broadly compatible. I'll use `typing.List` for compatibility but mention the alternative. Actually
+Actually, let me think about whether to use `List` from typing or the built-in `list`. For Python 3.9+, you can use `list[T]` directly. But `typing.List` is more broadly compatible. I'll use `typing.List` for compatibility but mention the alternative. Actually, let me just use the modern approach but keep it clean. I'll go with `typing.List` since it's widely understood and works across versions.
 
-(301 words, 512 tokens)
+Let me add examples to make it more useful. I'll include a doctest example.
+
+Let me finalize. I think the implementation is good. Let me add a brief explanation of the approach and complexity after the code, since that's helpful context.
+
+I should keep the response focused and not overly verbose. The code with a good docstring is the main deliverable. I'll add a short note about how it works and maybe a usage example.
+Here's a clean implementation using the two-pointer technique:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the inputs in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order. The original lists are not modified.
+
+    Time Complexity:
+        O(n), where n = len(list1) + len(list2).
+    Space Complexity:
+        O(n) for the output list.
+
+    Examples:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([1, 2, 3], [])
+        [1, 2, 3]
+        >>> merge_sorted_lists([], [0])
+        [0]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Copy any remaining elements (only one of these runs per call).
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+**How it works:**
+- Two pointers (`i` and `j`) start at the beginning of each list.
+- At each step, the smaller of the two current elements is appended to `merged`, and that pointer advances.
+- Once one list is exhausted, the rest of the other list is appended directly (it's already sorted).
+
+**Notes:**
+- The `<=` comparison keeps the merge **stable** (equal elements preserve their original order).
+- `T = TypeVar("T")` makes the function generic, so it works with any comparable type (ints, strings, custom objects with `__lt__`, etc.).
+- If you're on Python 3.9+, you can drop the `typing` import and use `list[T]` directly.
+
+**Usage:**
+
+```python
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  # [1, 2, 3, 4, 5, 6]
+print(merge_sorted_lists(["a", "c"], ["b", "d"]))  # ['a', 'b', 'c', 'd']
+```
+
+(704 words, 1278 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -213,13 +363,13 @@ Actually, let me think about whether to use `List` from typing or the built-in `
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.909 ± 0.006s  [min 0.905  max 0.913]
-  decode  t/s  : 9.599 ± 0.001  [min 9.598  max 9.600]  <- decode phase only
-  decode time  : 53.337 ± 0.008s  [min 53.332  max 53.343]
-  total  time  : 54.246 ± 0.014s  [min 54.236  max 54.256]
-  total   t/s  : 9.438 ± 0.002  [min 9.437  max 9.440]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.909s → 512 tok → decode 53.337s (9.60 t/s) → total 54.246s (9.44 t/s) → runs 2/2 ok
+  tokens/run   : 1278.000 ± 0.000  [min 1278.000  max 1278.000]
+  TTFT         : 0.910 ± 0.010s  [min 0.903  max 0.917]
+  decode  t/s  : 10.009 ± 0.003  [min 10.007  max 10.011]  <- decode phase only
+  decode time  : 127.686 ± 0.034s  [min 127.662  max 127.710]
+  total  time  : 128.595 ± 0.044s  [min 128.564  max 128.627]
+  total   t/s  : 9.938 ± 0.003  [min 9.936  max 9.941]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.910s → 1278 tok → decode 127.686s (10.01 t/s) → total 128.595s (9.94 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -231,11 +381,11 @@ Actually, let me think about whether to use `List` from typing or the built-in `
 🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 1.004s  decode 9.81 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1247 tok  ttft 1.023s  decode 9.27 t/s
 
 Let me think about this problem carefully.
 
@@ -269,11 +419,71 @@ Time = Distance / Combined speed = 800 / (60+80) = 800/140 = 5.714 hours ≈ 5 h
 
 But wait, the question says "when do they meet 800mi apart?" This is genuinely confusing. Let me address the confusion directly.
 
-Actually, I think the question might be a trick. If they start 800 miles apart and move toward each other, they will meet after 800/140 hours. The "800mi apart" describes their initial separation, not
+Actually, I think the question might be a trick. If they start 800 miles apart and move toward each other, they will meet after 800/140 hours. The "800mi apart" describes their initial separation, not their meeting point.
 
-(312 words, 512 tokens)
+Let me just answer clearly, noting the interpretation.
 
-── run 2/2   512 tok  ttft 1.010s  decode 9.82 t/s  ⚠️  thinking tokens only — increase --tokens
+Actually, let me reconsider the wording once more. "when do they meet 800mi apart?" 
+
+Hmm, maybe it's asking: they start 800 miles apart, when do they meet? The "800mi apart" is the initial condition.
+
+So the answer is 800/140 = 5.71 hours ≈ 5 hours 43 minutes after they leave.
+
+Let me compute: 800/140 = 5.7142857 hours
+0.7142857 × 60 = 42.857 minutes ≈ 43 minutes
+So about 5 hours 43 minutes.
+
+Let me present this step by step as requested.
+
+I should note the ambiguity in the question but give the most sensible interpretation.
+
+Actually, I want to be careful. The question as literally phrased is contradictory ("meet" and "800mi apart" can't both be true at the same time). I'll point this out gently and provide the standard interpretation.
+
+Let me write this out step by step.
+
+Step 1: Understand the setup. Chicago and NYC are about 800 miles apart. The trains move toward each other.
+
+Step 2: Combined closing speed = 60 + 80 = 140 mph.
+
+Step 3: Time = Distance / Speed = 800 / 140 = 5.71 hours.
+
+Step 4: Convert: 5 hours 43 minutes.
+
+I'll also mention the meeting point if useful: Train from Chicago travels 60 × 5.71 = 342.9 miles from Chicago.
+
+Let me be concise but clear.
+## Clarifying the question first
+
+The phrasing is a bit contradictory — if the trains **meet**, they're at the same spot (0 miles apart), not "800 mi apart." So I'll interpret this as the standard version:
+
+> Chicago and NYC are ~800 miles apart. The trains leave at the same time and travel **toward each other**. When do they meet?
+
+## Step by step
+
+**Step 1 — Combined closing speed**
+Since they move toward each other, their distances add up:
+$$60 + 80 = 140 \text{ mph}$$
+
+**Step 2 — Time to close the 800-mile gap**
+$$\text{Time} = \frac{\text{Distance}}{\text{Speed}} = \frac{800}{140} \approx 5.71 \text{ hours}$$
+
+**Step 3 — Convert to hours and minutes**
+$$0.71 \text{ hr} \times 60 \approx 43 \text{ min}$$
+
+## Answer
+
+They meet about **5 hours 43 minutes** after leaving.
+
+At that point, the Chicago train has traveled roughly:
+$$60 \times 5.71 \approx 343 \text{ miles from Chicago}$$
+
+---
+
+💡 **If you actually meant something else** (e.g., they travel in the *same* direction, or you want to know when they're 800 miles apart *again*), let me know and I'll redo it!
+
+(723 words, 1247 tokens)
+
+── run 2/2   1247 tok  ttft 1.012s  decode 9.26 t/s
 
 Let me think about this problem carefully.
 
@@ -307,9 +517,69 @@ Time = Distance / Combined speed = 800 / (60+80) = 800/140 = 5.714 hours ≈ 5 h
 
 But wait, the question says "when do they meet 800mi apart?" This is genuinely confusing. Let me address the confusion directly.
 
-Actually, I think the question might be a trick. If they start 800 miles apart and move toward each other, they will meet after 800/140 hours. The "800mi apart" describes their initial separation, not
+Actually, I think the question might be a trick. If they start 800 miles apart and move toward each other, they will meet after 800/140 hours. The "800mi apart" describes their initial separation, not their meeting point.
 
-(312 words, 512 tokens)
+Let me just answer clearly, noting the interpretation.
+
+Actually, let me reconsider the wording once more. "when do they meet 800mi apart?" 
+
+Hmm, maybe it's asking: they start 800 miles apart, when do they meet? The "800mi apart" is the initial condition.
+
+So the answer is 800/140 = 5.71 hours ≈ 5 hours 43 minutes after they leave.
+
+Let me compute: 800/140 = 5.7142857 hours
+0.7142857 × 60 = 42.857 minutes ≈ 43 minutes
+So about 5 hours 43 minutes.
+
+Let me present this step by step as requested.
+
+I should note the ambiguity in the question but give the most sensible interpretation.
+
+Actually, I want to be careful. The question as literally phrased is contradictory ("meet" and "800mi apart" can't both be true at the same time). I'll point this out gently and provide the standard interpretation.
+
+Let me write this out step by step.
+
+Step 1: Understand the setup. Chicago and NYC are about 800 miles apart. The trains move toward each other.
+
+Step 2: Combined closing speed = 60 + 80 = 140 mph.
+
+Step 3: Time = Distance / Speed = 800 / 140 = 5.71 hours.
+
+Step 4: Convert: 5 hours 43 minutes.
+
+I'll also mention the meeting point if useful: Train from Chicago travels 60 × 5.71 = 342.9 miles from Chicago.
+
+Let me be concise but clear.
+## Clarifying the question first
+
+The phrasing is a bit contradictory — if the trains **meet**, they're at the same spot (0 miles apart), not "800 mi apart." So I'll interpret this as the standard version:
+
+> Chicago and NYC are ~800 miles apart. The trains leave at the same time and travel **toward each other**. When do they meet?
+
+## Step by step
+
+**Step 1 — Combined closing speed**
+Since they move toward each other, their distances add up:
+$$60 + 80 = 140 \text{ mph}$$
+
+**Step 2 — Time to close the 800-mile gap**
+$$\text{Time} = \frac{\text{Distance}}{\text{Speed}} = \frac{800}{140} \approx 5.71 \text{ hours}$$
+
+**Step 3 — Convert to hours and minutes**
+$$0.71 \text{ hr} \times 60 \approx 43 \text{ min}$$
+
+## Answer
+
+They meet about **5 hours 43 minutes** after leaving.
+
+At that point, the Chicago train has traveled roughly:
+$$60 \times 5.71 \approx 343 \text{ miles from Chicago}$$
+
+---
+
+💡 **If you actually meant something else** (e.g., they travel in the *same* direction, or you want to know when they're 800 miles apart *again*), let me know and I'll redo it!
+
+(723 words, 1247 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -317,13 +587,13 @@ Actually, I think the question might be a trick. If they start 800 miles apart a
   backend      : llama  [CPU]
   model        : Ornith-1.5-35B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 1.007 ± 0.004s  [min 1.004  max 1.010]
-  decode  t/s  : 9.814 ± 0.004  [min 9.811  max 9.816]  <- decode phase only
-  decode time  : 52.173 ± 0.020s  [min 52.158  max 52.187]
-  total  time  : 53.180 ± 0.016s  [min 53.169  max 53.191]
-  total   t/s  : 9.628 ± 0.003  [min 9.626  max 9.630]  <- incl. prefill latency
-  PIPELINE     : TTFT=1.007s → 512 tok → decode 52.173s (9.81 t/s) → total 53.180s (9.63 t/s) → runs 2/2 ok
+  tokens/run   : 1247.000 ± 0.000  [min 1247.000  max 1247.000]
+  TTFT         : 1.017 ± 0.008s  [min 1.012  max 1.023]
+  decode  t/s  : 9.265 ± 0.001  [min 9.264  max 9.266]  <- decode phase only
+  decode time  : 134.592 ± 0.011s  [min 134.584  max 134.600]
+  total  time  : 135.609 ± 0.004s  [min 135.607  max 135.612]
+  total   t/s  : 9.196 ± 0.000  [min 9.195  max 9.196]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.017s → 1247 tok → decode 134.592s (9.27 t/s) → total 135.609s (9.20 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-Q4_K_M TTFT=0.886667s tokens=512.000000 decode_s=52.700333s decode_tps=9.716000 total_s=53.587000s total_tps=9.555333 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-Q4_K_M TTFT=0.893333s tokens=1028.666667 decode_s=106.645333s decode_tps=9.668000 total_s=107.538667s total_tps=9.579333 runs_ok=6 status=ok

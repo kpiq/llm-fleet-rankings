@@ -7,11 +7,11 @@
 🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 2.673s  decode 2.29 t/s
+── run 1/2   561 tok  ttft 2.681s  decode 2.29 t/s
 
 The user asks for an explanation of quantum computing in 3 paragraphs. Need answer concise, accurate, 3 paragraphs. Need ensure exactly 3 paragraphs. Explain basics: qubits vs bits, superposition/entanglement, algorithms/applications and challenges. No need for citations. Need final only. Ensure no extra paragraphs. Let's craft 3 paragraphs.
 
@@ -23,11 +23,11 @@ Need be careful: "3 paragraphs" exactly. Final with 3 paragraphs separated by bl
 
 The key resources are superposition, entanglement, and interference. Entanglement means qubits can be correlated in ways impossible for ordinary bits, allowing a small number of qubits to represent a very large state space. Quantum gates transform this state, and algorithms such as Shor’s algorithm for factoring or quantum simulation methods for molecules and materials exploit these effects to solve certain problems more efficiently than known classical approaches.
 
-Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on
+Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on error correction, better hardware, and algorithms that remain useful despite imperfections. The most promising near-term impact is in areas like chemistry, materials science, optimization, and cryptography, while broad practical advantage remains an active research goal.
 
-(346 words, 512 tokens)
+(381 words, 561 tokens)
 
-── run 2/2   512 tok  ttft 2.661s  decode 2.31 t/s
+── run 2/2   561 tok  ttft 2.662s  decode 2.30 t/s
 
 The user asks for an explanation of quantum computing in 3 paragraphs. Need answer concise, accurate, 3 paragraphs. Need ensure exactly 3 paragraphs. Explain basics: qubits vs bits, superposition/entanglement, algorithms/applications and challenges. No need for citations. Need final only. Ensure no extra paragraphs. Let's craft 3 paragraphs.
 
@@ -39,9 +39,9 @@ Need be careful: "3 paragraphs" exactly. Final with 3 paragraphs separated by bl
 
 The key resources are superposition, entanglement, and interference. Entanglement means qubits can be correlated in ways impossible for ordinary bits, allowing a small number of qubits to represent a very large state space. Quantum gates transform this state, and algorithms such as Shor’s algorithm for factoring or quantum simulation methods for molecules and materials exploit these effects to solve certain problems more efficiently than known classical approaches.
 
-Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on
+Quantum computing is not yet a general replacement for classical computers. Today’s devices are noisy and limited in qubit count and coherence time, so they are often called noisy intermediate-scale quantum systems. Progress depends on error correction, better hardware, and algorithms that remain useful despite imperfections. The most promising near-term impact is in areas like chemistry, materials science, optimization, and cryptography, while broad practical advantage remains an active research goal.
 
-(346 words, 512 tokens)
+(381 words, 561 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -49,13 +49,13 @@ Quantum computing is not yet a general replacement for classical computers. Toda
   backend      : llama  [CPU]
   model        : Inkling-2-Mini-UD-Q4_K_XL
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 2.667 ± 0.008s  [min 2.661  max 2.673]
-  decode  t/s  : 2.301 ± 0.011  [min 2.293  max 2.309]  <- decode phase only
-  decode time  : 222.524 ± 1.074s  [min 221.765  max 223.284]
-  total  time  : 225.191 ± 1.082s  [min 224.426  max 225.956]
-  total   t/s  : 2.274 ± 0.011  [min 2.266  max 2.281]  <- incl. prefill latency
-  PIPELINE     : TTFT=2.667s → 512 tok → decode 222.524s (2.30 t/s) → total 225.191s (2.27 t/s) → runs 2/2 ok
+  tokens/run   : 561.000 ± 0.000  [min 561.000  max 561.000]
+  TTFT         : 2.671 ± 0.013s  [min 2.662  max 2.681]
+  decode  t/s  : 2.295 ± 0.008  [min 2.289  max 2.301]  <- decode phase only
+  decode time  : 244.421 ± 0.872s  [min 243.804  max 245.037]
+  total  time  : 247.092 ± 0.885s  [min 246.466  max 247.718]
+  total   t/s  : 2.270 ± 0.008  [min 2.265  max 2.276]  <- incl. prefill latency
+  PIPELINE     : TTFT=2.671s → 561 tok → decode 244.421s (2.30 t/s) → total 247.092s (2.27 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -67,11 +67,11 @@ Quantum computing is not yet a general replacement for classical computers. Toda
 🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 3.149s  decode 2.30 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1675 tok  ttft 3.149s  decode 2.18 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time with docstring and type hints. This is a classic algorithmic problem. Let me think about the implementation.
 
@@ -121,11 +121,92 @@ def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
     return result
 ```
 
-Note: `result.extend(list1[i:])` creates a slice copy, which is O(
+Note: `result.extend(list1[i:])` creates a slice copy, which is O(n). Alternatively, we could use `result.extend(list1[i:])` — that's fine, still O(n). Or we could iterate. Slicing is fine and idiomatic.
 
-(238 words, 512 tokens)
+Actually, to be careful about time complexity: slicing is O(k) where k is the remaining length, and total across both is O(n+m). Fine.
 
-── run 2/2   512 tok  ttft 3.150s  decode 2.31 t/s  ⚠️  thinking tokens only — increase --tokens
+Should I use `<=` or `<`? With `<=`, elements from list1 come before equal elements from list2 (stable merge). That's a reasonable choice; I can mention it.
+
+Type hints: For Python 3.9+, could use `list[T]`, but to be safe with older versions, use `List` from typing. Or use `from __future__ import annotations`. I'll use typing.List/Sequence for broad compatibility, or mention both. Actually, modern style: `list[T]` works in 3.9+. I'll use `Sequence` and `list` with a note, or just use typing. Let me use `from typing import List, Sequence, TypeVar` — that's safe and clear.
+
+Should the function handle unsorted input? The contract says sorted lists, so no need to validate. Could mention that.
+
+Docstring: include description, Args, Returns, complexity. Maybe a small example.
+
+Let me also consider whether to use `<=` vs `<`: stable merge keeps original relative order of equal elements. Mention briefly.
+
+Format: Code block with the function, brief explanation of how it works, complexity notes. Keep it reasonably concise. Maybe a short example usage. Markdown is appropriate since this is likely rendered in a chat interface.
+
+Let me write the final answer.Here's a two-pointer implementation that merges in linear time:
+
+```python
+from typing import List, Sequence, TypeVar
+
+T = TypeVar('T')
+
+
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer approach: repeatedly appends the smaller of the two
+    current elements to the result. Elements from `list1` are placed before
+    equal elements from `list2` (stable merge).
+
+    Args:
+        list1: A list of comparable elements sorted in ascending order.
+        list2: A list of comparable elements sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order. The input lists are not modified.
+
+    Raises:
+        TypeError: If elements are not mutually comparable.
+
+    Time complexity: O(n + m), where n and m are the lengths of the inputs.
+    Space complexity: O(n + m) for the output list.
+    """
+    result: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    # One list is exhausted; append the remainder of the other.
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    return result
+```
+
+**Example usage:**
+
+```python
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  # [1, 2, 3, 4, 5, 6]
+print(merge_sorted_lists([1, 2, 3], []))          # [1, 2, 3]
+print(merge_sorted_lists([1, 1, 2], [1, 3]))       # [1, 1, 1, 2, 3]
+```
+
+**How it works:**
+
+1. Two pointers (`i` and `j`) track the current position in each input list.
+2. At each step, the smaller current element is appended to the result and its pointer advances.
+3. Once one list is exhausted, the remaining elements of the other list are already sorted, so they're appended directly.
+
+**Notes:**
+
+- The `<=` comparison makes the merge stable: equal elements from `list1` come before those from `list2`. Use `<` instead if you want the opposite tie-breaking.
+- The function assumes both inputs are sorted ascending; it doesn't validate this (doing so would cost O(n) extra comparisons, though still linear).
+- If you're on Python 3.9+, you can replace `List[T]`/`Sequence[T]` with the built-in `list[T]`/`Sequence[T]` (or `collections.abc.Sequence`).
+
+(804 words, 1675 tokens)
+
+── run 2/2   1675 tok  ttft 3.154s  decode 2.19 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time with docstring and type hints. This is a classic algorithmic problem. Let me think about the implementation.
 
@@ -175,9 +256,90 @@ def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
     return result
 ```
 
-Note: `result.extend(list1[i:])` creates a slice copy, which is O(
+Note: `result.extend(list1[i:])` creates a slice copy, which is O(n). Alternatively, we could use `result.extend(list1[i:])` — that's fine, still O(n). Or we could iterate. Slicing is fine and idiomatic.
 
-(238 words, 512 tokens)
+Actually, to be careful about time complexity: slicing is O(k) where k is the remaining length, and total across both is O(n+m). Fine.
+
+Should I use `<=` or `<`? With `<=`, elements from list1 come before equal elements from list2 (stable merge). That's a reasonable choice; I can mention it.
+
+Type hints: For Python 3.9+, could use `list[T]`, but to be safe with older versions, use `List` from typing. Or use `from __future__ import annotations`. I'll use typing.List/Sequence for broad compatibility, or mention both. Actually, modern style: `list[T]` works in 3.9+. I'll use `Sequence` and `list` with a note, or just use typing. Let me use `from typing import List, Sequence, TypeVar` — that's safe and clear.
+
+Should the function handle unsorted input? The contract says sorted lists, so no need to validate. Could mention that.
+
+Docstring: include description, Args, Returns, complexity. Maybe a small example.
+
+Let me also consider whether to use `<=` vs `<`: stable merge keeps original relative order of equal elements. Mention briefly.
+
+Format: Code block with the function, brief explanation of how it works, complexity notes. Keep it reasonably concise. Maybe a short example usage. Markdown is appropriate since this is likely rendered in a chat interface.
+
+Let me write the final answer.Here's a two-pointer implementation that merges in linear time:
+
+```python
+from typing import List, Sequence, TypeVar
+
+T = TypeVar('T')
+
+
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer approach: repeatedly appends the smaller of the two
+    current elements to the result. Elements from `list1` are placed before
+    equal elements from `list2` (stable merge).
+
+    Args:
+        list1: A list of comparable elements sorted in ascending order.
+        list2: A list of comparable elements sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order. The input lists are not modified.
+
+    Raises:
+        TypeError: If elements are not mutually comparable.
+
+    Time complexity: O(n + m), where n and m are the lengths of the inputs.
+    Space complexity: O(n + m) for the output list.
+    """
+    result: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+
+    # One list is exhausted; append the remainder of the other.
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    return result
+```
+
+**Example usage:**
+
+```python
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  # [1, 2, 3, 4, 5, 6]
+print(merge_sorted_lists([1, 2, 3], []))          # [1, 2, 3]
+print(merge_sorted_lists([1, 1, 2], [1, 3]))       # [1, 1, 1, 2, 3]
+```
+
+**How it works:**
+
+1. Two pointers (`i` and `j`) track the current position in each input list.
+2. At each step, the smaller current element is appended to the result and its pointer advances.
+3. Once one list is exhausted, the remaining elements of the other list are already sorted, so they're appended directly.
+
+**Notes:**
+
+- The `<=` comparison makes the merge stable: equal elements from `list1` come before those from `list2`. Use `<` instead if you want the opposite tie-breaking.
+- The function assumes both inputs are sorted ascending; it doesn't validate this (doing so would cost O(n) extra comparisons, though still linear).
+- If you're on Python 3.9+, you can replace `List[T]`/`Sequence[T]` with the built-in `list[T]`/`Sequence[T]` (or `collections.abc.Sequence`).
+
+(804 words, 1675 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -185,13 +347,13 @@ Note: `result.extend(list1[i:])` creates a slice copy, which is O(
   backend      : llama  [CPU]
   model        : Inkling-2-Mini-UD-Q4_K_XL
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 3.149 ± 0.001s  [min 3.149  max 3.150]
-  decode  t/s  : 2.306 ± 0.001  [min 2.305  max 2.307]  <- decode phase only
-  decode time  : 222.060 ± 0.115s  [min 221.979  max 222.141]
-  total  time  : 225.209 ± 0.114s  [min 225.129  max 225.290]
-  total   t/s  : 2.273 ± 0.001  [min 2.273  max 2.274]  <- incl. prefill latency
-  PIPELINE     : TTFT=3.149s → 512 tok → decode 222.060s (2.31 t/s) → total 225.209s (2.27 t/s) → runs 2/2 ok
+  tokens/run   : 1675.000 ± 0.000  [min 1675.000  max 1675.000]
+  TTFT         : 3.151 ± 0.004s  [min 3.149  max 3.154]
+  decode  t/s  : 2.187 ± 0.004  [min 2.184  max 2.189]  <- decode phase only
+  decode time  : 766.045 ± 1.281s  [min 765.139  max 766.951]
+  total  time  : 769.196 ± 1.278s  [min 768.293  max 770.099]
+  total   t/s  : 2.178 ± 0.004  [min 2.175  max 2.180]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.151s → 1675 tok → decode 766.045s (2.19 t/s) → total 769.196s (2.18 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -203,11 +365,11 @@ Note: `result.extend(list1[i:])` creates a slice copy, which is O(
 🤖 model    : Inkling-2-Mini-UD-Q4_K_XL
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   497 tok  ttft 3.204s  decode 2.30 t/s
+── run 1/2   497 tok  ttft 3.205s  decode 2.30 t/s
 
 The user asks: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
 
@@ -239,7 +401,7 @@ Check: Chicago train goes 60 × 40/7 ≈ 342.9 mi; NYC train goes 80 × 40/7 ≈
 
 (289 words, 497 tokens)
 
-── run 2/2   497 tok  ttft 3.211s  decode 2.29 t/s
+── run 2/2   497 tok  ttft 3.199s  decode 2.30 t/s
 
 The user asks: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
 
@@ -278,12 +440,12 @@ Check: Chicago train goes 60 × 40/7 ≈ 342.9 mi; NYC train goes 80 × 40/7 ≈
   model        : Inkling-2-Mini-UD-Q4_K_XL
   runs         : 2/2
   tokens/run   : 497.000 ± 0.000  [min 497.000  max 497.000]
-  TTFT         : 3.207 ± 0.005s  [min 3.204  max 3.211]
-  decode  t/s  : 2.295 ± 0.001  [min 2.294  max 2.296]  <- decode phase only
-  decode time  : 216.593 ± 0.123s  [min 216.506  max 216.680]
-  total  time  : 219.800 ± 0.128s  [min 219.710  max 219.891]
-  total   t/s  : 2.261 ± 0.001  [min 2.260  max 2.262]  <- incl. prefill latency
-  PIPELINE     : TTFT=3.207s → 497 tok → decode 216.593s (2.29 t/s) → total 219.800s (2.26 t/s) → runs 2/2 ok
+  TTFT         : 3.202 ± 0.004s  [min 3.199  max 3.205]
+  decode  t/s  : 2.300 ± 0.004  [min 2.297  max 2.303]  <- decode phase only
+  decode time  : 216.109 ± 0.384s  [min 215.838  max 216.381]
+  total  time  : 219.311 ± 0.388s  [min 219.037  max 219.585]
+  total   t/s  : 2.266 ± 0.004  [min 2.263  max 2.269]  <- incl. prefill latency
+  PIPELINE     : TTFT=3.202s → 497 tok → decode 216.109s (2.30 t/s) → total 219.311s (2.27 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Inkling-2-Mini-UD-Q4_K_XL TTFT=3.007667s tokens=507.000000 decode_s=220.392333s decode_tps=2.300667 total_s=223.400000s total_tps=2.269333 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Inkling-2-Mini-UD-Q4_K_XL TTFT=3.008000s tokens=911.000000 decode_s=408.858333s decode_tps=2.260667 total_s=411.866333s total_tps=2.238000 runs_ok=6 status=ok

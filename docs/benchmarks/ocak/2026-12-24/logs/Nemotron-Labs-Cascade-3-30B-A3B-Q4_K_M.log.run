@@ -7,11 +7,11 @@
 🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.846s  decode 6.43 t/s
+── run 1/2   645 tok  ttft 0.849s  decode 6.41 t/s
 
 Quantum Computing.
 3 paragraphs.
@@ -31,11 +31,13 @@ Explain the concept clearly and concisely.
     *   *Check:* Is it clear? Yes.
     *   *Check:* Is the tone appropriate? Informative and accessible.Traditional computers rely on bits, which act as binary switches that are either "on" or "off" (represented as 1 or 0). Quantum computers, however, use quantum bits, or **qubits**, which are powered by the principles of quantum mechanics. The most critical difference is that a qubit can exist in a **superposition**, meaning it can be both 0 and 1 simultaneously. This allows quantum systems to process a vast number of possibilities at once, rather than checking them one by one.
 
-Two other fundamental concepts drive this power: **entanglement** and **interference**. Entanglement occurs when two qubits become linked so that the state of one instantly influences the state of the other, regardless of the distance between them. This creates a level of correlation that classical systems cannot replicate. Additionally, quantum
+Two other fundamental concepts drive this power: **entanglement** and **interference**. Entanglement occurs when two qubits become linked so that the state of one instantly influences the state of the other, regardless of the distance between them. This creates a level of correlation that classical systems cannot replicate. Additionally, quantum computers use interference to amplify the correct answer and cancel out the wrong ones, ensuring that when the system is measured, the most probable result is the mathematically accurate one.
 
-(324 words, 512 tokens)
+While classical computers are ideal for tasks like word processing or basic arithmetic, quantum computers are designed to solve specific, complex problems that would take classical supercomputers thousands of years to compute. They hold immense potential for breakthroughs in drug discovery by simulating molecular interactions at an atomic level, optimizing global logistics, and potentially breaking current encryption standards. However, because they are incredibly sensitive to their environment—a phenomenon known as "decoherence"—building stable, large-scale quantum machines remains a significant engineering challenge.
 
-── run 2/2   512 tok  ttft 0.852s  decode 6.43 t/s
+(434 words, 645 tokens)
+
+── run 2/2   645 tok  ttft 0.852s  decode 6.41 t/s
 
 Quantum Computing.
 3 paragraphs.
@@ -55,9 +57,11 @@ Explain the concept clearly and concisely.
     *   *Check:* Is it clear? Yes.
     *   *Check:* Is the tone appropriate? Informative and accessible.Traditional computers rely on bits, which act as binary switches that are either "on" or "off" (represented as 1 or 0). Quantum computers, however, use quantum bits, or **qubits**, which are powered by the principles of quantum mechanics. The most critical difference is that a qubit can exist in a **superposition**, meaning it can be both 0 and 1 simultaneously. This allows quantum systems to process a vast number of possibilities at once, rather than checking them one by one.
 
-Two other fundamental concepts drive this power: **entanglement** and **interference**. Entanglement occurs when two qubits become linked so that the state of one instantly influences the state of the other, regardless of the distance between them. This creates a level of correlation that classical systems cannot replicate. Additionally, quantum
+Two other fundamental concepts drive this power: **entanglement** and **interference**. Entanglement occurs when two qubits become linked so that the state of one instantly influences the state of the other, regardless of the distance between them. This creates a level of correlation that classical systems cannot replicate. Additionally, quantum computers use interference to amplify the correct answer and cancel out the wrong ones, ensuring that when the system is measured, the most probable result is the mathematically accurate one.
 
-(324 words, 512 tokens)
+While classical computers are ideal for tasks like word processing or basic arithmetic, quantum computers are designed to solve specific, complex problems that would take classical supercomputers thousands of years to compute. They hold immense potential for breakthroughs in drug discovery by simulating molecular interactions at an atomic level, optimizing global logistics, and potentially breaking current encryption standards. However, because they are incredibly sensitive to their environment—a phenomenon known as "decoherence"—building stable, large-scale quantum machines remains a significant engineering challenge.
+
+(434 words, 645 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -65,13 +69,13 @@ Two other fundamental concepts drive this power: **entanglement** and **interfer
   backend      : llama  [CPU]
   model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.849 ± 0.005s  [min 0.846  max 0.852]
-  decode  t/s  : 6.427 ± 0.001  [min 6.426  max 6.427]  <- decode phase only
-  decode time  : 79.668 ± 0.011s  [min 79.660  max 79.675]
-  total  time  : 80.517 ± 0.006s  [min 80.513  max 80.522]
-  total   t/s  : 6.359 ± 0.000  [min 6.359  max 6.359]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.849s → 512 tok → decode 79.668s (6.43 t/s) → total 80.517s (6.36 t/s) → runs 2/2 ok
+  tokens/run   : 645.000 ± 0.000  [min 645.000  max 645.000]
+  TTFT         : 0.850 ± 0.002s  [min 0.849  max 0.852]
+  decode  t/s  : 6.410 ± 0.000  [min 6.410  max 6.410]  <- decode phase only
+  decode time  : 100.619 ± 0.003s  [min 100.616  max 100.621]
+  total  time  : 101.469 ± 0.001s  [min 101.468  max 101.469]
+  total   t/s  : 6.357 ± 0.000  [min 6.357  max 6.357]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.850s → 645 tok → decode 100.619s (6.41 t/s) → total 101.469s (6.36 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -83,11 +87,11 @@ Two other fundamental concepts drive this power: **entanglement** and **interfer
 🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 1.060s  decode 6.29 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   3129 tok  ttft 1.055s  decode 6.42 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is a classic problem, similar to the merge step in merge sort.
 
@@ -128,11 +132,261 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
     ...
 ```
 
-Wait, if I use TypeVar without bounds, it implies the types
+Wait, if I use TypeVar without bounds, it implies the types should be the same, which is correct for merging two lists of the same type. But actually, the elements just need to be comparable. However, Python's type system doesn't have a "Comparable" bound easily without importing from typing (which doesn't have it directly, though there's `SupportsRichComparison` in typing_extensions or just use `Any`). 
 
-(366 words, 512 tokens)
+Actually, for simplicity and clarity, I'll just use `List[int]` as the example type, or I can use `List[Any]`. But `List[int]` is more concrete and shows good practice. Hmm, but what if the user wants to merge strings? 
 
-── run 2/2   512 tok  ttft 1.065s  decode 6.29 t/s  ⚠️  thinking tokens only — increase --tokens
+I'll use `List[int]` but add a note that it works for any comparable type. Or better yet, I'll use `List[T]` with `T = TypeVar('T')` and mention that T should be a comparable type. Actually, in modern Python typing, we can just do:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+```
+
+This is fine. The type checker will ensure both lists have the same type parameter.
+
+Implementation:
+
+```python
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+        
+    Returns:
+        A new sorted list containing all elements from list1 and list2.
+        
+    Time Complexity:
+        O(n + m) where n and m are the lengths of the two input lists.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append remaining elements
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I should check if the user wants the function to modify in-place or return a new list. "Merges two sorted lists" usually implies returning a new merged list, but sometimes people want in-place. However, merging two sorted lists in O(n) time typically means creating a new list. If we had to do it in-place without extra space, it would be O(n^2) or require shifting elements. So returning a new list is the standard interpretation.
+
+I should also consider edge cases:
+- Empty lists: handled naturally by the while loop and extends
+- One list empty: handled
+- Duplicates: handled by `<=` (stable merge, keeps order from list1 when equal)
+
+Let me also provide the `heapq.merge` alternative as a bonus, since it's very clean and also O(n). But the user asked for "a Python function", singular, so maybe just provide one good implementation. I'll provide the manual one as the main answer.
+
+Actually, I want to make sure the docstring follows Google or NumPy style? The user didn't specify. I'll use a clear docstring with Args, Returns, and Time Complexity sections.
+
+Let me refine the type hints. Since Python 3.9+, we can use `list` instead of `List`, but `List` from typing is more compatible with older versions. I'll use `List` from typing for broader compatibility, or I can use the built-in `list` if I assume Python 3.9+. I'll stick with `List` from typing to be safe, or mention both. Actually, I'll use `list` since it's 2024 and Python 3.8+ is EOL, 3.9+ is common. But `List` is fine too. I'll use `List` from typing for maximum compatibility.
+
+Wait, I should also consider if the inputs could be tuples or other sequences. The type hint `List` implies mutable sequences. If I want to be more general, I could use `Sequence[T]`, but then the return type would be `List[T]`. That's actually better because it accepts any sequence type. Let me do that:
+
+```python
+from typing import List, Sequence, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+```
+
+This is more flexible. But `Sequence` is an abstract class, and using it in type hints is fine. However, many people just use `List`. I'll stick with `List` for simplicity unless I have a reason not to. Actually, `Sequence` is better because it doesn't require the input to be a list specifically. But the user said "lists", so `List` is appropriate.
+
+Let me write the final response. I'll include:
+1. The function with docstring and type hints
+2. A brief explanation of the time complexity
+3. Maybe a short usage example
+
+Let me double-check the O(n) claim. The while loop runs at most n+m times (where n and m are lengths). The extends are O(k) for the remaining elements. Total is O(n+m). Yes.
+
+One more thing: should I handle the case where the lists are not actually sorted? The problem says they are sorted, so we assume that.
+
+Final check of the code:
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list of integers sorted in non-decreasing order.
+        list2: A list of integers sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[int] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append any remaining elements
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I used `List[int]` but what if the user wants to merge lists of floats or strings? I should probably make it generic or at least mention it. But the prompt doesn't specify the type. I'll provide a generic version using `TypeVar` to be most useful.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list sorted in non-decreasing order.
+        list2: A list sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+This looks good. I'll present this clearly. I should also mention that the function assumes the input lists are already sorted, which is part of the problem statement.
+
+One final thought: is there any ambiguity about "O(n) time"? Usually n refers to the total number of elements. I should clarify that in the docstring as O(n + m) or O(N) where N is total length. I'll use O(n + m) to be precise.
+
+Actually, I'll write the response now.Here is a clean, generic implementation with full type hints and a docstring. It runs in **O(n + m)** time (linear in the total number of elements) and uses **O(n + m)** extra space for the result.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    This function implements the merge step of merge sort. It assumes the
+    input lists are already sorted in non-decreasing order.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from ``list1`` and ``list2``,
+        sorted in non-decreasing order.
+
+    Time Complexity:
+        O(n + m), where n is the length of ``list1`` and m is the length of
+        ``list2``.
+
+    Space Complexity:
+        O(n + m) for the returned list.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    # Walk through both lists, always taking the smaller current element.
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from the non-empty list.
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+### Key details
+* **Two-pointer technique:** Each list is traversed at most once, giving the linear time bound.
+* **Stability:** Using `<=` when the elements are equal preserves the relative order of inputs (stable merge).
+* **Generic:** The `TypeVar` allows the function to work with any comparable type (e.g., `int`, `float`, `str`) as long as both lists share the same type `T`.
+
+(1859 words, 3129 tokens)
+
+── run 2/2   3129 tok  ttft 1.065s  decode 6.42 t/s
 
 The user wants a Python function that merges two sorted lists in O(n) time. This is a classic problem, similar to the merge step in merge sort.
 
@@ -173,9 +427,259 @@ def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
     ...
 ```
 
-Wait, if I use TypeVar without bounds, it implies the types
+Wait, if I use TypeVar without bounds, it implies the types should be the same, which is correct for merging two lists of the same type. But actually, the elements just need to be comparable. However, Python's type system doesn't have a "Comparable" bound easily without importing from typing (which doesn't have it directly, though there's `SupportsRichComparison` in typing_extensions or just use `Any`). 
 
-(366 words, 512 tokens)
+Actually, for simplicity and clarity, I'll just use `List[int]` as the example type, or I can use `List[Any]`. But `List[int]` is more concrete and shows good practice. Hmm, but what if the user wants to merge strings? 
+
+I'll use `List[int]` but add a note that it works for any comparable type. Or better yet, I'll use `List[T]` with `T = TypeVar('T')` and mention that T should be a comparable type. Actually, in modern Python typing, we can just do:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+```
+
+This is fine. The type checker will ensure both lists have the same type parameter.
+
+Implementation:
+
+```python
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+        
+    Returns:
+        A new sorted list containing all elements from list1 and list2.
+        
+    Time Complexity:
+        O(n + m) where n and m are the lengths of the two input lists.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append remaining elements
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I should check if the user wants the function to modify in-place or return a new list. "Merges two sorted lists" usually implies returning a new merged list, but sometimes people want in-place. However, merging two sorted lists in O(n) time typically means creating a new list. If we had to do it in-place without extra space, it would be O(n^2) or require shifting elements. So returning a new list is the standard interpretation.
+
+I should also consider edge cases:
+- Empty lists: handled naturally by the while loop and extends
+- One list empty: handled
+- Duplicates: handled by `<=` (stable merge, keeps order from list1 when equal)
+
+Let me also provide the `heapq.merge` alternative as a bonus, since it's very clean and also O(n). But the user asked for "a Python function", singular, so maybe just provide one good implementation. I'll provide the manual one as the main answer.
+
+Actually, I want to make sure the docstring follows Google or NumPy style? The user didn't specify. I'll use a clear docstring with Args, Returns, and Time Complexity sections.
+
+Let me refine the type hints. Since Python 3.9+, we can use `list` instead of `List`, but `List` from typing is more compatible with older versions. I'll use `List` from typing for broader compatibility, or I can use the built-in `list` if I assume Python 3.9+. I'll stick with `List` from typing to be safe, or mention both. Actually, I'll use `list` since it's 2024 and Python 3.8+ is EOL, 3.9+ is common. But `List` is fine too. I'll use `List` from typing for maximum compatibility.
+
+Wait, I should also consider if the inputs could be tuples or other sequences. The type hint `List` implies mutable sequences. If I want to be more general, I could use `Sequence[T]`, but then the return type would be `List[T]`. That's actually better because it accepts any sequence type. Let me do that:
+
+```python
+from typing import List, Sequence, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+```
+
+This is more flexible. But `Sequence` is an abstract class, and using it in type hints is fine. However, many people just use `List`. I'll stick with `List` for simplicity unless I have a reason not to. Actually, `Sequence` is better because it doesn't require the input to be a list specifically. But the user said "lists", so `List` is appropriate.
+
+Let me write the final response. I'll include:
+1. The function with docstring and type hints
+2. A brief explanation of the time complexity
+3. Maybe a short usage example
+
+Let me double-check the O(n) claim. The while loop runs at most n+m times (where n and m are lengths). The extends are O(k) for the remaining elements. Total is O(n+m). Yes.
+
+One more thing: should I handle the case where the lists are not actually sorted? The problem says they are sorted, so we assume that.
+
+Final check of the code:
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list of integers sorted in non-decreasing order.
+        list2: A list of integers sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[int] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append any remaining elements
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I used `List[int]` but what if the user wants to merge lists of floats or strings? I should probably make it generic or at least mention it. But the prompt doesn't specify the type. I'll provide a generic version using `TypeVar` to be most useful.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list sorted in non-decreasing order.
+        list2: A list sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+This looks good. I'll present this clearly. I should also mention that the function assumes the input lists are already sorted, which is part of the problem statement.
+
+One final thought: is there any ambiguity about "O(n) time"? Usually n refers to the total number of elements. I should clarify that in the docstring as O(n + m) or O(N) where N is total length. I'll use O(n + m) to be precise.
+
+Actually, I'll write the response now.Here is a clean, generic implementation with full type hints and a docstring. It runs in **O(n + m)** time (linear in the total number of elements) and uses **O(n + m)** extra space for the result.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    This function implements the merge step of merge sort. It assumes the
+    input lists are already sorted in non-decreasing order.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from ``list1`` and ``list2``,
+        sorted in non-decreasing order.
+
+    Time Complexity:
+        O(n + m), where n is the length of ``list1`` and m is the length of
+        ``list2``.
+
+    Space Complexity:
+        O(n + m) for the returned list.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    # Walk through both lists, always taking the smaller current element.
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from the non-empty list.
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+### Key details
+* **Two-pointer technique:** Each list is traversed at most once, giving the linear time bound.
+* **Stability:** Using `<=` when the elements are equal preserves the relative order of inputs (stable merge).
+* **Generic:** The `TypeVar` allows the function to work with any comparable type (e.g., `int`, `float`, `str`) as long as both lists share the same type `T`.
+
+(1859 words, 3129 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -183,13 +687,13 @@ Wait, if I use TypeVar without bounds, it implies the types
   backend      : llama  [CPU]
   model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 1.062 ± 0.003s  [min 1.060  max 1.065]
-  decode  t/s  : 6.293 ± 0.000  [min 6.293  max 6.293]  <- decode phase only
-  decode time  : 81.364 ± 0.002s  [min 81.363  max 81.366]
-  total  time  : 82.427 ± 0.006s  [min 82.423  max 82.431]
-  total   t/s  : 6.212 ± 0.000  [min 6.211  max 6.212]  <- incl. prefill latency
-  PIPELINE     : TTFT=1.062s → 512 tok → decode 81.364s (6.29 t/s) → total 82.427s (6.21 t/s) → runs 2/2 ok
+  tokens/run   : 3129.000 ± 0.000  [min 3129.000  max 3129.000]
+  TTFT         : 1.060 ± 0.007s  [min 1.055  max 1.065]
+  decode  t/s  : 6.424 ± 0.001  [min 6.423  max 6.424]  <- decode phase only
+  decode time  : 487.116 ± 0.038s  [min 487.090  max 487.143]
+  total  time  : 488.176 ± 0.031s  [min 488.155  max 488.198]
+  total   t/s  : 6.410 ± 0.000  [min 6.409  max 6.410]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.060s → 3129 tok → decode 487.116s (6.42 t/s) → total 488.176s (6.41 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -201,11 +705,11 @@ Wait, if I use TypeVar without bounds, it implies the types
 🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 1.127s  decode 6.02 t/s
+── run 1/2   618 tok  ttft 1.128s  decode 6.05 t/s
 
 *   Train A (Chicago): Speed = 60 mph.
     *   Train B (NYC): Speed = 80 mph.
@@ -242,11 +746,19 @@ Wait, if I use TypeVar without bounds, it implies the types
 Since the trains are moving toward each other, you add their speeds together to find out how much distance they cover per hour.
 *   $60\text{ mph} + 80\text{ mph} = \mathbf{140\text{ mph}}$
 
-**3. Calculate the time
+**3. Calculate the time:**
+Divide the total distance by the combined speed to find the number of hours they travel before meeting.
+*   $800\text{ miles} \div 140\text{ mph} = \frac{80}{14} \text{ hours}$
+*   $\mathbf{t \approx 5.71\text{ hours}}$ (or exactly **$5\frac{5}{7}$ hours**)
 
-(263 words, 512 tokens)
+---
 
-── run 2/2   512 tok  ttft 1.118s  decode 6.06 t/s
+### Final Result:
+They will meet after approximately **5 hours and 43 minutes**.
+
+(314 words, 618 tokens)
+
+── run 2/2   618 tok  ttft 1.120s  decode 6.05 t/s
 
 *   Train A (Chicago): Speed = 60 mph.
     *   Train B (NYC): Speed = 80 mph.
@@ -283,9 +795,17 @@ Since the trains are moving toward each other, you add their speeds together to 
 Since the trains are moving toward each other, you add their speeds together to find out how much distance they cover per hour.
 *   $60\text{ mph} + 80\text{ mph} = \mathbf{140\text{ mph}}$
 
-**3. Calculate the time
+**3. Calculate the time:**
+Divide the total distance by the combined speed to find the number of hours they travel before meeting.
+*   $800\text{ miles} \div 140\text{ mph} = \frac{80}{14} \text{ hours}$
+*   $\mathbf{t \approx 5.71\text{ hours}}$ (or exactly **$5\frac{5}{7}$ hours**)
 
-(263 words, 512 tokens)
+---
+
+### Final Result:
+They will meet after approximately **5 hours and 43 minutes**.
+
+(314 words, 618 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -293,13 +813,13 @@ Since the trains are moving toward each other, you add their speeds together to 
   backend      : llama  [CPU]
   model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 1.122 ± 0.007s  [min 1.118  max 1.127]
-  decode  t/s  : 6.038 ± 0.026  [min 6.019  max 6.057]  <- decode phase only
-  decode time  : 84.798 ± 0.370s  [min 84.537  max 85.060]
-  total  time  : 85.920 ± 0.377s  [min 85.654  max 86.187]
-  total   t/s  : 5.959 ± 0.026  [min 5.941  max 5.978]  <- incl. prefill latency
-  PIPELINE     : TTFT=1.122s → 512 tok → decode 84.798s (6.04 t/s) → total 85.920s (5.96 t/s) → runs 2/2 ok
+  tokens/run   : 618.000 ± 0.000  [min 618.000  max 618.000]
+  TTFT         : 1.124 ± 0.006s  [min 1.120  max 1.128]
+  decode  t/s  : 6.054 ± 0.001  [min 6.054  max 6.055]  <- decode phase only
+  decode time  : 102.081 ± 0.012s  [min 102.072  max 102.089]
+  total  time  : 103.205 ± 0.018s  [min 103.192  max 103.217]
+  total   t/s  : 5.988 ± 0.001  [min 5.987  max 5.989]  <- incl. prefill latency
+  PIPELINE     : TTFT=1.124s → 618 tok → decode 102.081s (6.05 t/s) → total 103.205s (5.99 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M TTFT=1.011000s tokens=512.000000 decode_s=81.943333s decode_tps=6.252667 total_s=82.954667s total_tps=6.176667 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M TTFT=1.011333s tokens=1464.000000 decode_s=229.938667s decode_tps=6.296000 total_s=230.950000s total_tps=6.251667 runs_ok=6 status=ok

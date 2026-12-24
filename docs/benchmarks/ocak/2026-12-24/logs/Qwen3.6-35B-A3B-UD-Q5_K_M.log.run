@@ -7,11 +7,11 @@
 🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Explain quantum computing in 3 paragraphs.
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.725s  decode 6.43 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   1621 tok  ttft 0.709s  decode 7.67 t/s
 
 Thinking Process:
 
@@ -29,11 +29,38 @@ Thinking Process:
     *   *Drafting text:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
 
 4.  **Drafting - Paragraph 3: Current State/Challenges/Future (Decoherence, Error Correction, Hybrid).**
-    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential
+    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential.
+    *   *Drafting text:* Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
 
-(332 words, 512 tokens)
+5.  **Review and Refine (Self-Correction/Simulation):**
+    *   *Check constraints:* Are there exactly three paragraphs? Yes.
+    *   *Check content:*
+        *   Para 1: Bits vs Qubits, Superposition, Entanglement. Good.
+        *   Para 2: Interference, Speedup, Use cases. Good.
+        *   Para 3: Challenges, Decoherence, NISQ, Future. Good.
+    *   *Flow and Tone:* The transition from basics to mechanism to challenges is logical. The tone is informative and accessible.
+    *   *Word Count Check:*
+        *   Para 1: ~80 words.
+        *   Para 2: ~80 words.
+        *   Para 3: ~80 words.
+        *   Total looks balanced. No paragraph is disproportionately long or short.
 
-── run 2/2   512 tok  ttft 0.732s  decode 6.48 t/s  ⚠️  thinking tokens only — increase --tokens
+6.  **Final Polish (Mental Representation of Output):**
+    *   *Para 1:* Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+    *   *Para 2:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+    *   *Para 3:* Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
+
+7.  **Final Output Generation.**
+    *   The text matches the polished version. Constraints satisfied.
+Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+
+The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+
+Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
+
+(1146 words, 1621 tokens)
+
+── run 2/2   1621 tok  ttft 0.732s  decode 7.67 t/s
 
 Thinking Process:
 
@@ -51,9 +78,36 @@ Thinking Process:
     *   *Drafting text:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
 
 4.  **Drafting - Paragraph 3: Current State/Challenges/Future (Decoherence, Error Correction, Hybrid).**
-    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential
+    *   *Key ideas:* It's hard. Qubits are fragile (decoherence). Need error correction. We are in NISQ era. Future potential.
+    *   *Drafting text:* Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
 
-(332 words, 512 tokens)
+5.  **Review and Refine (Self-Correction/Simulation):**
+    *   *Check constraints:* Are there exactly three paragraphs? Yes.
+    *   *Check content:*
+        *   Para 1: Bits vs Qubits, Superposition, Entanglement. Good.
+        *   Para 2: Interference, Speedup, Use cases. Good.
+        *   Para 3: Challenges, Decoherence, NISQ, Future. Good.
+    *   *Flow and Tone:* The transition from basics to mechanism to challenges is logical. The tone is informative and accessible.
+    *   *Word Count Check:*
+        *   Para 1: ~80 words.
+        *   Para 2: ~80 words.
+        *   Para 3: ~80 words.
+        *   Total looks balanced. No paragraph is disproportionately long or short.
+
+6.  **Final Polish (Mental Representation of Output):**
+    *   *Para 1:* Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+    *   *Para 2:* The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+    *   *Para 3:* Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
+
+7.  **Final Output Generation.**
+    *   The text matches the polished version. Constraints satisfied.
+Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways, moving beyond the binary logic of classical computers. While traditional computers rely on bits that exist as either a 0 or a 1, quantum computers use quantum bits, or qubits, which can represent both states simultaneously through a phenomenon called superposition. Additionally, qubits can be entangled, meaning the state of one qubit is instantly correlated with another, regardless of distance. This allows quantum systems to explore a vast number of possibilities in parallel, providing a computational power that scales exponentially with the number of qubits.
+
+The true power of quantum computing lies in its ability to manipulate these qubits using quantum gates to perform complex calculations through interference. By carefully orchestrating quantum operations, algorithms can amplify the probability of correct answers while canceling out incorrect ones, allowing the system to solve specific problems much faster than even the most powerful supercomputers. This advantage is particularly transformative for tasks involving massive combinatorial searches, such as factoring large numbers, simulating molecular interactions for drug discovery, and optimizing complex logistical networks, where classical approaches would take thousands of years to reach a solution.
+
+Despite this potential, building practical quantum computers remains a significant engineering challenge due to the fragility of qubits, which are highly susceptible to environmental noise and decoherence. Maintaining quantum states requires extreme isolation and cooling, and current devices are prone to errors, necessitating advanced error correction techniques that consume many physical qubits to create a single reliable logical qubit. We are currently in the noisy intermediate-scale quantum (NISQ) era, where researchers are focused on developing fault-tolerant architectures and hybrid algorithms that combine quantum processing with classical computing to eventually unlock the full promise of quantum advantage across science and industry.
+
+(1146 words, 1621 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -61,13 +115,13 @@ Thinking Process:
   backend      : llama  [CPU]
   model        : Qwen3.6-35B-A3B-UD-Q5_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.729 ± 0.006s  [min 0.725  max 0.732]
-  decode  t/s  : 6.457 ± 0.035  [min 6.432  max 6.482]  <- decode phase only
-  decode time  : 79.294 ± 0.429s  [min 78.990  max 79.597]
-  total  time  : 80.022 ± 0.424s  [min 79.723  max 80.322]
-  total   t/s  : 6.398 ± 0.034  [min 6.374  max 6.422]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.729s → 512 tok → decode 79.294s (6.46 t/s) → total 80.022s (6.40 t/s) → runs 2/2 ok
+  tokens/run   : 1621.000 ± 0.000  [min 1621.000  max 1621.000]
+  TTFT         : 0.720 ± 0.016s  [min 0.709  max 0.732]
+  decode  t/s  : 7.674 ± 0.001  [min 7.674  max 7.675]  <- decode phase only
+  decode time  : 211.221 ± 0.016s  [min 211.210  max 211.233]
+  total  time  : 211.942 ± 0.032s  [min 211.919  max 211.964]
+  total   t/s  : 7.648 ± 0.001  [min 7.648  max 7.649]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.720s → 1621 tok → decode 211.221s (7.67 t/s) → total 211.942s (7.65 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -79,11 +133,11 @@ Thinking Process:
 🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.866s  decode 6.39 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   3407 tok  ttft 0.859s  decode 6.16 t/s
 
 Here's a thinking process:
 
@@ -110,11 +164,270 @@ Here's a thinking process:
 
    T = TypeVar('T', bound=Comparable) # Wait, Python doesn't have Comparable in typing.
    ```
-   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or
+   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or I can use `list[int]` and `-> list[int]`.
 
-(296 words, 512 tokens)
+   Better approach for type hints:
+   ```python
+   from typing import TypeVar, List
 
-── run 2/2   512 tok  ttft 0.870s  decode 6.39 t/s  ⚠️  thinking tokens only — increase --tokens
+   T = TypeVar('T')
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is standard and works well.
+
+4.  **Docstring:**
+   - Should describe purpose, parameters, return value, time/space complexity, and maybe an example.
+   - Follow Google or Sphinx style. I'll use Google style.
+
+5.  **Implementation Details:**
+   ```python
+   def merge_sorted_lists(list1: list[int], list2: list[int]) -> list[int]:
+       result = []
+       i, j = 0, 0
+       while i < len(list1) and j < len(list2):
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+       # Append remaining elements
+       result.extend(list1[i:])
+       result.extend(list2[j:])
+       return result
+   ```
+   Wait, `list[int]` requires Python 3.9+. I'll use `typing.List` for broader compatibility, or just stick to `list[int]` since it's modern. I'll use `list[int]` but add a note, or just use `typing.List` to be safe. Actually, Python 3.9+ is standard now. I'll use `list[int]`.
+
+   Let's refine with `TypeVar` for generality:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is good.
+
+6.  **Complexity Analysis:**
+   - Time: O(n + m) where n and m are lengths of list1 and list2. This is O(N) where N = n + m.
+   - Space: O(N) for the result list. The algorithm itself uses O(1) extra space besides the output.
+
+7.  **Edge Cases:**
+   - Empty lists
+   - One list empty
+   - Lists with duplicate elements
+   - Lists with negative numbers
+   - All handled correctly by the two-pointer approach.
+
+8.  **Draft Code:**
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """
+       Merge two sorted lists into a single sorted list.
+
+       This function uses a two-pointer approach to efficiently combine the
+       input lists in linear time.
+
+       Args:
+           list1: The first sorted list.
+           list2: The second sorted list.
+
+       Returns:
+           A new list containing all elements from both input lists in
+           non-decreasing order.
+
+       Time Complexity:
+           O(n + m), where n and m are the lengths of list1 and list2 respectively.
+           This simplifies to O(N) where N is the total number of elements.
+
+       Space Complexity:
+           O(N) for the resulting merged list.
+
+       Example:
+           >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+           [1, 2, 3, 4, 5, 6]
+           >>> merge_sorted_lists([], [1, 2, 3])
+           [1, 2, 3]
+       """
+       result = []
+       i, j = 0, 0
+       len1, len2 = len(list1), len(list2)
+
+       while i < len1 and j < len2:
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+
+       # Append any remaining elements
+       if i < len1:
+           result.extend(list1[i:])
+       if j < len2:
+           result.extend(list2[j:])
+
+       return result
+   ```
+
+9.  **Self-Correction/Verification:**
+   - Time complexity: Each element is visited exactly once. O(n+m) = O(N). Correct.
+   - Type hints: Using `TypeVar` and `List` from `typing`. Works for any comparable type. Correct.
+   - Docstring: Covers purpose, args, returns, complexity, examples. Correct.
+   - Edge cases: Handled. `extend` with slices handles remaining elements efficiently. Correct.
+   - Python version: `List` is from `typing`, compatible with 3.5+. If using 3.9+, `list` can be used directly. I'll stick to `typing.List` for maximum compatibility, but note it. Actually, I'll use `list[int]` style but with `TypeVar` it's `list[T]` in 3.9+. I'll just use `typing.List` to be safe, or modern `list`. I'll use `list` with `TypeVar` and add a comment about Python 3.9+. Actually, `typing.List` is fine.
+   - Wait, `TypeVar('T')` without bounds works for any type, but comparison `<=` requires comparable types. I'll add a note in the docstring that elements must be comparable.
+   - I can also use `typing.Protocol` or just keep it simple. The current approach is standard.
+   - Let's check if `result.extend(list1[i:])` is O(k) where k is remaining elements. Yes, it's efficient.
+   - Could also use `itertools.chain` or `heapq.merge`, but the prompt asks for a function that merges in O(n) time, implying implementing the algorithm. I'll stick to the two-pointer approach as it's the standard algorithmic answer.
+   - I'll make sure the type hints are modern: `from typing import TypeVar, List` is fine. Alternatively, `list[T]` in Python 3.9+. I'll use `list[T]` and note Python 3.9+ requirement, or just use `typing.List` for broader compatibility. I'll stick to `typing.List` to be safe.
+
+   Actually, Python 3.9+ supports `list[T]`. I'll use `list[T]` and add a small note, or just use `typing.List`. I'll go with `typing.List` for maximum compatibility.
+
+   Let's refine the code slightly for clarity and modern practices:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is good.
+
+   One minor thing: `list1[i] <= list2[j]` works for any comparable type. I'll mention that in the docstring.
+
+   All looks solid. I'll generate the response. 
+   Structure of response:
+   - Provide the code block
+   - Brief explanation of time/space complexity
+   - Note on type hints and Python version compatibility
+   - Ready.✅
+   Self-Correction/Verification during thought:
+   - Should I use `collections.abc.Iterable`? No, lists are fine.
+   - Should I handle the case where lists contain different types? The type hint `List[T]` ensures they're the same type.
+   - The prompt says "O(n) time". I'll explicitly state n = len(list1) + len(list2).
+   - I'll add `# type: ignore` if needed? No.
+   - I'll make sure the docstring follows a standard format.
+   - Code is clean and efficient.
+
+   Final check of the code:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """..."""
+       result = []
+       i, j = 0, 0
+       len1, len2 = len(list1), len(list2)
+
+       while i < len1 and j < len2:
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+
+       result.extend(list1[i:])
+       result.extend(list2[j:])
+       return result
+   ```
+   This is correct and optimal. I'll present it. 
+   One thing: `list1[i:]` creates a copy, which is O(k). That's fine since we're already building a new list of size O(N). The overall complexity remains O(N). Alternatively, I could use a while loop for the remainder, but `extend` with slice is Pythonic and equally O(k). I'll keep it.
+
+   All good. Output matches response. 
+   Proceed. 
+   [Output Generation] -> *Proceeds*
+   *(Self-Correction/Refinement during drafting)*: 
+   I should mention that in Python 3.9+, `list[T]` can be used directly instead of `typing.List`. I'll add a brief note. Also, I'll make sure the docstring explicitly states the O(n) complexity where n is the total number of elements. Everything else is solid.✅
+   Output matches the final refined version. 
+   [Done] 
+   *Output Generation* (matches the final response)
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """..."""
+       ...
+   ```
+   All steps verified. Ready. 
+   [Output] -> *Proceeds*
+Here's a clean, production-ready implementation with type hints, a comprehensive docstring, and optimal O(n) time complexity:
+
+```python
+from typing import TypeVar, List
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+    
+    Uses a two-pointer approach to combine the input lists in linear time.
+    Elements must be comparable (e.g., all ints, all floats, or all strings).
+    
+    Args:
+        list1: The first sorted list (non-decreasing order).
+        list2: The second sorted list (non-decreasing order).
+        
+    Returns:
+        A new list containing all elements from both inputs in sorted order.
+        
+    Time Complexity:
+        O(n + m) where n and m are the lengths of list1 and list2.
+        This simplifies to O(N) where N is the total number of elements.
+        
+    Space Complexity:
+        O(N) for the resulting merged list. Auxiliary space is O(1).
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([1, 2], [3, 4, 5])
+        [1, 2, 3, 4, 5]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    result = []
+    i, j = 0, 0
+    len1, len2 = len(list1), len(list2)
+    
+    # Compare elements and append the smaller one
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+            
+    # Append any remaining elements (only one of these will execute)
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    
+    return result
+```
+
+### Key Notes:
+1. **Time Complexity**: Each element is visited exactly once, resulting in `O(n + m)` time, which is `O(N)` where `N` is the total number of elements.
+2. **Type Hints**: Uses `TypeVar` to make the function generic. It works with any comparable type (`int`, `float`, `str`, custom objects with `__lt__`/`__le__`, etc.).
+3. **Python Version**: Uses `typing.List` for compatibility with Python 3.5+. If you're on Python 3.9+, you can replace `List[T]` with `list[T]` directly.
+4. **Optimization**: `list.extend()` with slicing is implemented in C and is faster than appending in a loop for the remaining elements. The overall space complexity is `O(N)` for the output list, with `O(1)` auxiliary space.
+
+(1704 words, 3407 tokens)
+
+── run 2/2   3407 tok  ttft 0.871s  decode 6.16 t/s
 
 Here's a thinking process:
 
@@ -141,9 +454,268 @@ Here's a thinking process:
 
    T = TypeVar('T', bound=Comparable) # Wait, Python doesn't have Comparable in typing.
    ```
-   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or
+   Actually, it's simpler to just use `list[int]` or `list[float]`, or just `list[int]` as a placeholder. I'll use `list[int]` but add a note that it works for any comparable type. Or I can use `list[int]` and `-> list[int]`.
 
-(296 words, 512 tokens)
+   Better approach for type hints:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is standard and works well.
+
+4.  **Docstring:**
+   - Should describe purpose, parameters, return value, time/space complexity, and maybe an example.
+   - Follow Google or Sphinx style. I'll use Google style.
+
+5.  **Implementation Details:**
+   ```python
+   def merge_sorted_lists(list1: list[int], list2: list[int]) -> list[int]:
+       result = []
+       i, j = 0, 0
+       while i < len(list1) and j < len(list2):
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+       # Append remaining elements
+       result.extend(list1[i:])
+       result.extend(list2[j:])
+       return result
+   ```
+   Wait, `list[int]` requires Python 3.9+. I'll use `typing.List` for broader compatibility, or just stick to `list[int]` since it's modern. I'll use `list[int]` but add a note, or just use `typing.List` to be safe. Actually, Python 3.9+ is standard now. I'll use `list[int]`.
+
+   Let's refine with `TypeVar` for generality:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is good.
+
+6.  **Complexity Analysis:**
+   - Time: O(n + m) where n and m are lengths of list1 and list2. This is O(N) where N = n + m.
+   - Space: O(N) for the result list. The algorithm itself uses O(1) extra space besides the output.
+
+7.  **Edge Cases:**
+   - Empty lists
+   - One list empty
+   - Lists with duplicate elements
+   - Lists with negative numbers
+   - All handled correctly by the two-pointer approach.
+
+8.  **Draft Code:**
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """
+       Merge two sorted lists into a single sorted list.
+
+       This function uses a two-pointer approach to efficiently combine the
+       input lists in linear time.
+
+       Args:
+           list1: The first sorted list.
+           list2: The second sorted list.
+
+       Returns:
+           A new list containing all elements from both input lists in
+           non-decreasing order.
+
+       Time Complexity:
+           O(n + m), where n and m are the lengths of list1 and list2 respectively.
+           This simplifies to O(N) where N is the total number of elements.
+
+       Space Complexity:
+           O(N) for the resulting merged list.
+
+       Example:
+           >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+           [1, 2, 3, 4, 5, 6]
+           >>> merge_sorted_lists([], [1, 2, 3])
+           [1, 2, 3]
+       """
+       result = []
+       i, j = 0, 0
+       len1, len2 = len(list1), len(list2)
+
+       while i < len1 and j < len2:
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+
+       # Append any remaining elements
+       if i < len1:
+           result.extend(list1[i:])
+       if j < len2:
+           result.extend(list2[j:])
+
+       return result
+   ```
+
+9.  **Self-Correction/Verification:**
+   - Time complexity: Each element is visited exactly once. O(n+m) = O(N). Correct.
+   - Type hints: Using `TypeVar` and `List` from `typing`. Works for any comparable type. Correct.
+   - Docstring: Covers purpose, args, returns, complexity, examples. Correct.
+   - Edge cases: Handled. `extend` with slices handles remaining elements efficiently. Correct.
+   - Python version: `List` is from `typing`, compatible with 3.5+. If using 3.9+, `list` can be used directly. I'll stick to `typing.List` for maximum compatibility, but note it. Actually, I'll use `list[int]` style but with `TypeVar` it's `list[T]` in 3.9+. I'll just use `typing.List` to be safe, or modern `list`. I'll use `list` with `TypeVar` and add a comment about Python 3.9+. Actually, `typing.List` is fine.
+   - Wait, `TypeVar('T')` without bounds works for any type, but comparison `<=` requires comparable types. I'll add a note in the docstring that elements must be comparable.
+   - I can also use `typing.Protocol` or just keep it simple. The current approach is standard.
+   - Let's check if `result.extend(list1[i:])` is O(k) where k is remaining elements. Yes, it's efficient.
+   - Could also use `itertools.chain` or `heapq.merge`, but the prompt asks for a function that merges in O(n) time, implying implementing the algorithm. I'll stick to the two-pointer approach as it's the standard algorithmic answer.
+   - I'll make sure the type hints are modern: `from typing import TypeVar, List` is fine. Alternatively, `list[T]` in Python 3.9+. I'll use `list[T]` and note Python 3.9+ requirement, or just use `typing.List` for broader compatibility. I'll stick to `typing.List` to be safe.
+
+   Actually, Python 3.9+ supports `list[T]`. I'll use `list[T]` and add a small note, or just use `typing.List`. I'll go with `typing.List` for maximum compatibility.
+
+   Let's refine the code slightly for clarity and modern practices:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       ...
+   ```
+   This is good.
+
+   One minor thing: `list1[i] <= list2[j]` works for any comparable type. I'll mention that in the docstring.
+
+   All looks solid. I'll generate the response. 
+   Structure of response:
+   - Provide the code block
+   - Brief explanation of time/space complexity
+   - Note on type hints and Python version compatibility
+   - Ready.✅
+   Self-Correction/Verification during thought:
+   - Should I use `collections.abc.Iterable`? No, lists are fine.
+   - Should I handle the case where lists contain different types? The type hint `List[T]` ensures they're the same type.
+   - The prompt says "O(n) time". I'll explicitly state n = len(list1) + len(list2).
+   - I'll add `# type: ignore` if needed? No.
+   - I'll make sure the docstring follows a standard format.
+   - Code is clean and efficient.
+
+   Final check of the code:
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """..."""
+       result = []
+       i, j = 0, 0
+       len1, len2 = len(list1), len(list2)
+
+       while i < len1 and j < len2:
+           if list1[i] <= list2[j]:
+               result.append(list1[i])
+               i += 1
+           else:
+               result.append(list2[j])
+               j += 1
+
+       result.extend(list1[i:])
+       result.extend(list2[j:])
+       return result
+   ```
+   This is correct and optimal. I'll present it. 
+   One thing: `list1[i:]` creates a copy, which is O(k). That's fine since we're already building a new list of size O(N). The overall complexity remains O(N). Alternatively, I could use a while loop for the remainder, but `extend` with slice is Pythonic and equally O(k). I'll keep it.
+
+   All good. Output matches response. 
+   Proceed. 
+   [Output Generation] -> *Proceeds*
+   *(Self-Correction/Refinement during drafting)*: 
+   I should mention that in Python 3.9+, `list[T]` can be used directly instead of `typing.List`. I'll add a brief note. Also, I'll make sure the docstring explicitly states the O(n) complexity where n is the total number of elements. Everything else is solid.✅
+   Output matches the final refined version. 
+   [Done] 
+   *Output Generation* (matches the final response)
+   ```python
+   from typing import TypeVar, List
+
+   T = TypeVar('T')
+
+   def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+       """..."""
+       ...
+   ```
+   All steps verified. Ready. 
+   [Output] -> *Proceeds*
+Here's a clean, production-ready implementation with type hints, a comprehensive docstring, and optimal O(n) time complexity:
+
+```python
+from typing import TypeVar, List
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+    
+    Uses a two-pointer approach to combine the input lists in linear time.
+    Elements must be comparable (e.g., all ints, all floats, or all strings).
+    
+    Args:
+        list1: The first sorted list (non-decreasing order).
+        list2: The second sorted list (non-decreasing order).
+        
+    Returns:
+        A new list containing all elements from both inputs in sorted order.
+        
+    Time Complexity:
+        O(n + m) where n and m are the lengths of list1 and list2.
+        This simplifies to O(N) where N is the total number of elements.
+        
+    Space Complexity:
+        O(N) for the resulting merged list. Auxiliary space is O(1).
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([1, 2], [3, 4, 5])
+        [1, 2, 3, 4, 5]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    result = []
+    i, j = 0, 0
+    len1, len2 = len(list1), len(list2)
+    
+    # Compare elements and append the smaller one
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+            
+    # Append any remaining elements (only one of these will execute)
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    
+    return result
+```
+
+### Key Notes:
+1. **Time Complexity**: Each element is visited exactly once, resulting in `O(n + m)` time, which is `O(N)` where `N` is the total number of elements.
+2. **Type Hints**: Uses `TypeVar` to make the function generic. It works with any comparable type (`int`, `float`, `str`, custom objects with `__lt__`/`__le__`, etc.).
+3. **Python Version**: Uses `typing.List` for compatibility with Python 3.5+. If you're on Python 3.9+, you can replace `List[T]` with `list[T]` directly.
+4. **Optimization**: `list.extend()` with slicing is implemented in C and is faster than appending in a loop for the remaining elements. The overall space complexity is `O(N)` for the output list, with `O(1)` auxiliary space.
+
+(1704 words, 3407 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -151,13 +723,13 @@ Here's a thinking process:
   backend      : llama  [CPU]
   model        : Qwen3.6-35B-A3B-UD-Q5_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.868 ± 0.003s  [min 0.866  max 0.870]
-  decode  t/s  : 6.389 ± 0.001  [min 6.389  max 6.390]  <- decode phase only
-  decode time  : 80.137 ± 0.009s  [min 80.131  max 80.144]
-  total  time  : 81.005 ± 0.012s  [min 80.997  max 81.014]
-  total   t/s  : 6.321 ± 0.001  [min 6.320  max 6.321]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.868s → 512 tok → decode 80.137s (6.39 t/s) → total 81.005s (6.32 t/s) → runs 2/2 ok
+  tokens/run   : 3407.000 ± 0.000  [min 3407.000  max 3407.000]
+  TTFT         : 0.865 ± 0.009s  [min 0.859  max 0.871]
+  decode  t/s  : 6.158 ± 0.000  [min 6.158  max 6.159]  <- decode phase only
+  decode time  : 553.227 ± 0.019s  [min 553.214  max 553.241]
+  total  time  : 554.093 ± 0.010s  [min 554.085  max 554.100]
+  total   t/s  : 6.149 ± 0.000  [min 6.149  max 6.149]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.865s → 3407 tok → decode 553.227s (6.16 t/s) → total 554.093s (6.15 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
 ⏳ waiting for backend on port 17600 …
@@ -169,11 +741,11 @@ Here's a thinking process:
 🤖 model    : Qwen3.6-35B-A3B-UD-Q5_K_M
 🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
 📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
-🔢 tokens   : 512   runs: 2
+🔢 tokens   : 8192   runs: 2
 🌡️  temp     : 0.0
 🔥 warming up (cold-start prefill / kernel compile)…
    warmup complete
-── run 1/2   512 tok  ttft 0.986s  decode 6.23 t/s  ⚠️  thinking tokens only — increase --tokens
+── run 1/2   894 tok  ttft 0.984s  decode 6.30 t/s
 
 Here's a thinking process:
 
@@ -214,11 +786,43 @@ Here's a thinking process:
    4. Convert: 0.714 × 60 ≈ 43 minutes
    5. Final answer: ~5 hours 43 minutes after they start
 
-6.
+6.  **Self-Correction/Verification:**
+   - Check math: 140 × 5.714 ≈ 800. Correct.
+   - Units: mph and miles → hours. Correct.
+   - Assumptions stated? Yes.
+   - Clear step-by-step? Yes.
+   - Any hidden tricks? Sometimes these problems assume different start times or directions, but none are given. I'll note the assumption.
 
-(278 words, 512 tokens)
+   All good. Ready to output.✅
+Here’s a step-by-step breakdown:
 
-── run 2/2   512 tok  ttft 0.988s  decode 6.24 t/s  ⚠️  thinking tokens only — increase --tokens
+**Assumptions** (standard for this type of problem):
+- Both trains start at the same time
+- They're traveling directly toward each other
+- Speeds are constant
+
+**Step 1: Find the combined closing speed**  
+Since they're moving toward each other, their speeds add up:  
+`60 mph + 80 mph = 140 mph`
+
+**Step 2: Use the distance-speed-time formula**  
+`Time = Distance ÷ Speed`  
+`Time = 800 miles ÷ 140 mph`
+
+**Step 3: Calculate**  
+`800 ÷ 140 = 5.714285... hours`
+
+**Step 4: Convert to hours & minutes**  
+`0.714285 hours × 60 minutes/hour ≈ 42.86 minutes`  
+So, `≈ 5 hours and 43 minutes`
+
+**Answer:** They will meet approximately **5 hours and 43 minutes** after they both depart.
+
+*(Note: If they don't start at the same time or aren't heading toward each other, the answer would change. Let me know if you'd like to adjust the scenario!)*
+
+(477 words, 894 tokens)
+
+── run 2/2   894 tok  ttft 0.984s  decode 6.30 t/s
 
 Here's a thinking process:
 
@@ -259,9 +863,41 @@ Here's a thinking process:
    4. Convert: 0.714 × 60 ≈ 43 minutes
    5. Final answer: ~5 hours 43 minutes after they start
 
-6.
+6.  **Self-Correction/Verification:**
+   - Check math: 140 × 5.714 ≈ 800. Correct.
+   - Units: mph and miles → hours. Correct.
+   - Assumptions stated? Yes.
+   - Clear step-by-step? Yes.
+   - Any hidden tricks? Sometimes these problems assume different start times or directions, but none are given. I'll note the assumption.
 
-(278 words, 512 tokens)
+   All good. Ready to output.✅
+Here’s a step-by-step breakdown:
+
+**Assumptions** (standard for this type of problem):
+- Both trains start at the same time
+- They're traveling directly toward each other
+- Speeds are constant
+
+**Step 1: Find the combined closing speed**  
+Since they're moving toward each other, their speeds add up:  
+`60 mph + 80 mph = 140 mph`
+
+**Step 2: Use the distance-speed-time formula**  
+`Time = Distance ÷ Speed`  
+`Time = 800 miles ÷ 140 mph`
+
+**Step 3: Calculate**  
+`800 ÷ 140 = 5.714285... hours`
+
+**Step 4: Convert to hours & minutes**  
+`0.714285 hours × 60 minutes/hour ≈ 42.86 minutes`  
+So, `≈ 5 hours and 43 minutes`
+
+**Answer:** They will meet approximately **5 hours and 43 minutes** after they both depart.
+
+*(Note: If they don't start at the same time or aren't heading toward each other, the answer would change. Let me know if you'd like to adjust the scenario!)*
+
+(477 words, 894 tokens)
 
 ══════════════════════════════════════
   RESULTS
@@ -269,13 +905,13 @@ Here's a thinking process:
   backend      : llama  [CPU]
   model        : Qwen3.6-35B-A3B-UD-Q5_K_M
   runs         : 2/2
-  tokens/run   : 512.000 ± 0.000  [min 512.000  max 512.000]
-  TTFT         : 0.987 ± 0.001s  [min 0.986  max 0.988]
-  decode  t/s  : 6.237 ± 0.009  [min 6.231  max 6.243]  <- decode phase only
-  decode time  : 82.096 ± 0.112s  [min 82.017  max 82.176]
-  total  time  : 83.083 ± 0.111s  [min 83.005  max 83.162]
-  total   t/s  : 6.162 ± 0.008  [min 6.157  max 6.168]  <- incl. prefill latency
-  PIPELINE     : TTFT=0.987s → 512 tok → decode 82.096s (6.24 t/s) → total 83.083s (6.16 t/s) → runs 2/2 ok
+  tokens/run   : 894.000 ± 0.000  [min 894.000  max 894.000]
+  TTFT         : 0.984 ± 0.000s  [min 0.984  max 0.984]
+  decode  t/s  : 6.296 ± 0.001  [min 6.295  max 6.296]  <- decode phase only
+  decode time  : 142.000 ± 0.018s  [min 141.987  max 142.013]
+  total  time  : 142.984 ± 0.019s  [min 142.971  max 142.997]
+  total   t/s  : 6.252 ± 0.001  [min 6.252  max 6.253]  <- incl. prefill latency
+  PIPELINE     : TTFT=0.984s → 894 tok → decode 142.000s (6.30 t/s) → total 142.984s (6.25 t/s) → runs 2/2 ok
 ══════════════════════════════════════
 
-# SWEEP-SUMMARY instance=Qwen3.6-35B-A3B-UD-Q5_K_M TTFT=0.861333s tokens=512.000000 decode_s=80.509000s decode_tps=6.361000 total_s=81.370000s total_tps=6.293667 runs_ok=6 status=ok
+# SWEEP-SUMMARY instance=Qwen3.6-35B-A3B-UD-Q5_K_M TTFT=0.856333s tokens=1974.000000 decode_s=302.149333s decode_tps=6.709333 total_s=303.006333s total_tps=6.683000 runs_ok=6 status=ok
