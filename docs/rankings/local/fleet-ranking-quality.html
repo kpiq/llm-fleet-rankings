@@ -25,8 +25,9 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
 <b>★★</b> 50-59 <b>★</b> &lt;50 <b>—</b> data pending
 | Stars = arithmetic mean of published <b>MMLU-Pro, GPQA-D, AIME25/26, LCB v6, IFBench</b> (missing omitted, not zero); <code>n/5</code> under Score = benchmark coverage.
 | Faster device shows t/s; slower shows % delta. <b>Condition symbols appear inside BOTH CPU and GPU cells.</b>
-| <b>Result conditions (per cell):</b> <code>L·b13435</code> = llama.cpp build b13435 (SYCL/oneAPI); <code>O·v0.16.0</code> = Ocak native-vk Vulkan v0.16.0;
- <code>M+</code> = MTP active (<code>LLAMA_ARG_SPEC_TYPE=draft-mtp</code>); <code>M−</code> = MTP inactive (spec off); <code>M◇</code> = native MTP layer present but dormant (spec off); <code>M·</code> = not applicable (Ocak).
+| <b>Best CPU / GPU across runtimes:</b> each cell shows the fastest valid result (runs_ok ≥ 6) among <b>llama.cpp</b>, <b>OVMS (OpenVINO)</b>, and <b>Ocak native-vk (Vulkan)</b> for that model; the symbol names the winning runtime and version.
+| <b>Result conditions (per cell):</b> <code>L·b13435</code> = llama.cpp build b13435 (SYCL/oneAPI); <code>O·v0.16.0</code> = Ocak native-vk Vulkan v0.16.0; <code>OV·2026.5.1</code> = OVMS (OpenVINO) build;
+ <code>M+</code> = MTP active (<code>LLAMA_ARG_SPEC_TYPE=draft-mtp</code>); <code>M−</code> = MTP inactive (spec off); <code>M◇</code> = native MTP layer present but dormant (spec off); <code>M·</code> = not applicable (Ocak / OVMS).
  <code>†</code> = partial sweep (display-only). Ctx, KV/FA and sweep provenance are in the footnotes below.
 | <b>Modernization (2026-12-24):</b> HumanEval(+) retired (saturated; only plain HumanEval for 2/12) and replaced with <b>IFBench</b>. <b>AAII v5.1 is NOT mixed here</b> — agentic-harness index with sparse/estimated/cross-version local coverage; see <code>fleet-ranking-cloud-quality.html</code> (IFBench is the shared axis).
 | <b>Threshold:</b> models with composite &lt; 70 (below ★★★★) are archived.
@@ -57,6 +58,34 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
  <td style="text-align:center">—</td>
  <td style="text-align:right;font-family:monospace;font-weight:bold">13.616<br><span class="cond">L·b13435 M◇</span></td>
  <td style="text-align:right;font-family:monospace">−13.4%<br><span class="cond">L·b13435 M◇</span></td>
+</tr>
+<tr>
+ <td><strong>Nemotron-Labs Cascade-3 30B-A3B (Q4_K_M, NVIDIA)</strong><br><span style="font-size:0.75rem;color:#777">NemotronH MoE 30B total / 3B active (23 Mamba, 23 MoE, 6 attention), 1M context, OpenMDW-1.1. Official card (2026-12-18): GPQA-D 84.8, AIME26 93.8, LiveCodeBench v6 84.2, HLE 15.4; no MMLU-Pro / IFBench published. Composite 87.6 (3/5; provisional). Speeds: Ocak native-vk GPU up to 6.296 (v0.17.0); no llama.cpp env or CPU measurement. <b>GPU speed: Ocak native-vk (Vulkan) run, 6.296 t/s</b> (v0.17.0, 6-run sweep, the source sweep; same GGUF + host) — no llama.cpp GPU cell.</span></td>
+ <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+ <td style="text-align:center;font-weight:bold">87.6<br><span class="cov">3/5</span></td>
+ <td style="font-size:0.85rem">coding, agentic, reasoning, tool calling, long context</td>
+ <td style="text-align:center">16384</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">84.8</td>
+ <td style="text-align:center">93.8</td>
+ <td style="text-align:center">84.2</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">6.296<br><span class="cond">O·v0.17.0 M·</span></td>
+</tr>
+<tr>
+ <td><strong>Qwen4-35B-A3B (UD-IQ4_XS, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Qwen4 MoE 35B total / 3B active (+20B n-gram embeddings, 2B MTP head); 1M native context; hybrid Gated DeltaNet + sparse attention; Apache-2.0. GPQA Diamond 86.9 from the official HF Qwen/Qwen4-35B-A3B eval-results entry (settings unstated). No MMLU-Pro / AIME / LCB / IFBench published in card text (benchmark chart is an image). Composite 86.9 (1/5; provisional). Speeds: llama.cpp b13435 CPU 9.944 / GPU 6.557; Ocak native-vk GPU up to 8.839 (v0.16.0) — Ocak wins GPU. <b>GPU speed: Ocak native-vk (Vulkan) run, 8.839 t/s</b> (v0.16.0, 6-run sweep, the source sweep; same GGUF + host) — replaces llama.cpp SYCL 6.557 t/s.</span></td>
+ <td style="text-align:center;font-size:1.1rem">★★★★★</td>
+ <td style="text-align:center;font-weight:bold">86.9<br><span class="cov">1/5</span></td>
+ <td style="font-size:0.85rem">reasoning, coding, agentic, long context, multimodal</td>
+ <td style="text-align:center">131072</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">86.9</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">9.944<br><span class="cond">L·b13435 M−</span></td>
+ <td style="text-align:right;font-family:monospace">−11.1%<br><span class="cond">O·v0.16.0 M·</span></td>
 </tr>
 <tr>
  <td><strong>Qwen3.6-35B-A3B (UD-Q5_K_M, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Scores are the official Qwen base-model card (HF Qwen/Qwen3.6-35B-A3B); UD quant assumed ~parity (Reasoned, not re-measured). AIME26 (latest year). Vision-enabled via mmproj. Oct-3 CPU 6.560 recovered from Sep-30 5.822 — late-sweep heat hypothesis CONFIRMED, flag cleared. Oct-11 b11552: CPU 8.513 / GPU 7.216 (6 runs). IFBench 63.71: NVIDIA Nemotron 3.5 Lightning BF16 HF card, Qwen3.6 column (IFBench loose).</span></td>
@@ -143,7 +172,7 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
  <td style="text-align:right;font-family:monospace;font-weight:bold">10.082<br><span class="cond">L·b13435 M−</span></td>
 </tr>
 <tr>
- <td><strong>Qwen3.8-35B-A3B (Q5_K_M, empero distill)</strong><br><span style="font-size:0.75rem;color:#777">Qwen3.6-arch (GDN MoE, 3B active) distilled on Qwen3.8 teacher traces — NOT true 3.8. Vendor self-eval (lm-eval, bf16): MMLU 83.4 vs 83.8 base (noise), ARC-C acc 0.582/acc_norm 0.591 (+3.4/+4.4), ARC-E acc 0.830/acc_norm 0.766 (+1.1/+4.8). llm-bench.io (Tier-4, LLM-judge, Q6_K on 2x 7900 XTX, 2 runs): overall 83.6, Code 76.9. oMLX: LiveCodeBench 82.0% (100/1054, thinking, MTP). GPQA Diamond 61.11 (flexible-extract, n=198, +-3.47%) measured locally 2026-11-28/29 on b12816 via lm-eval @ the pinned harness revision (temp 0.6, max_gen_toks 2048, ~10.5h). Strict-match 13.64% (structurally low - model answers Correct Answer: (X)). MMLU Pro 73.14 (custom-extract, n=700, 50 per subject, +-1.62%) measured 2026-11-29 on b12816 via lm-eval @ the pinned harness revision (temp 0.6, max_gen_toks 512, ~5h). Subset metric - not a full benchmark (the evaluation notes warns against --limit for real metrics). Composite 67.13 (2/5 in the modernized 5-set; provisional). Speed Nov-28 b12816: GPU 9.506 / CPU+MTP 12.691 (6-run). <b>GPU speed: Ocak native-vk (Vulkan) run, 10.004 t/s</b> (v0.16.0, 6-run quiesced sweep, 2026-12-23; same GGUF + host) — replaces llama.cpp SYCL 9.458 t/s; not a llama.cpp run.</span></td>
+ <td><strong>Qwen3.8-35B-A3B (Q5_K_M, empero distill)</strong><br><span style="font-size:0.75rem;color:#777">Qwen3.6-arch (GDN MoE, 3B active) distilled on Qwen3.8 teacher traces — NOT true 3.8. Vendor self-eval (lm-eval, bf16): MMLU 83.4 vs 83.8 base (noise), ARC-C acc 0.582/acc_norm 0.591 (+3.4/+4.4), ARC-E acc 0.830/acc_norm 0.766 (+1.1/+4.8). llm-bench.io (Tier-4, LLM-judge, Q6_K on 2x 7900 XTX, 2 runs): overall 83.6, Code 76.9. oMLX: LiveCodeBench 82.0% (100/1054, thinking, MTP). GPQA Diamond 61.11 (flexible-extract, n=198, +-3.47%) measured locally 2026-11-28/29 on b12816 via lm-eval @ the pinned harness revision (temp 0.6, max_gen_toks 2048, ~10.5h). Strict-match 13.64% (structurally low - model answers Correct Answer: (X)). MMLU Pro 73.14 (custom-extract, n=700, 50 per subject, +-1.62%) measured 2026-11-29 on b12816 via lm-eval @ the pinned harness revision (temp 0.6, max_gen_toks 512, ~5h). Subset metric - not a full benchmark (the evaluation notes warns against --limit for real metrics). Composite 67.13 (2/5 in the modernized 5-set; provisional). Speed Nov-28 b12816: GPU 9.506 / CPU+MTP 12.691 (6-run). <b>GPU speed: Ocak native-vk (Vulkan) run, 10.009 t/s</b> (v0.16.0, 6-run sweep, the source sweep; same GGUF + host) — replaces llama.cpp SYCL 9.458 t/s.</span></td>
  <td style="text-align:center;font-size:1.1rem">★★★</td>
  <td style="text-align:center;font-weight:bold">67.1<br><span class="cov">2/5</span></td>
  <td style="font-size:0.85rem">reasoning, coding, agentic, long context</td>
@@ -194,8 +223,50 @@ Tier 1/2 5-set numbers exist, which is why these variants cannot hold a main-tab
 </tr>
 </thead>
 <tbody>
+<tr>
+ <td><strong>Flint v1.1 (Q4_K_M, Recursive)</strong><br><span style="font-size:0.75rem;color:#b45309">family <b>flint11</b> · quality data pending — not auto-eligible until an independent Tier 1/2 5-set lands</span><br><span style="font-size:0.75rem;color:#777">Recursive Flint 1.1, 39.8B MoE / ~2.5B active, 262K context, Apache-2.0. Official card publishes agentic/coding only (Terminal-Bench 2.1 64.5, SWE-bench Pro v2 91.5, SWE-bench Verified 76.6, IFEval 96.2) — no 5-set scores, quality data pending. Speeds: llama.cpp b13435 CPU 12.460 / GPU 8.476.</span></td>
+ <td style="text-align:center;font-size:1.1rem">—</td>
+ <td style="text-align:center;font-weight:bold">—<br><span class="cov">0/5</span></td>
+ <td style="font-size:0.85rem">coding, agentic, tool calling, reasoning</td>
+ <td style="text-align:center">131072</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">12.460<br><span class="cond">L·b13435 M−</span></td>
+ <td style="text-align:right;font-family:monospace">−32.0%<br><span class="cond">L·b13435 M−</span></td>
+</tr>
+<tr>
+ <td><strong>Inkling 2 Mini (UD-Q4_K_XL, Thinking Machines)</strong><br><span style="font-size:0.75rem;color:#b45309">family <b>inkling2-mini</b> · quality data pending — not auto-eligible until an independent Tier 1/2 5-set lands</span><br><span style="font-size:0.75rem;color:#777">Thinking Machines Inkling 2 Mini, 26.4B total / 3.4B active looped MoE, 1M context, Apache-2.0. Official card publishes agentic/vision only (AA Index v5.0 20.1, SWE-bench Verified 79.2, Terminal-Bench 2.1 71.6) — no 5-set scores, quality data pending. Speeds: llama.cpp b13435 CPU 6.318 / GPU 3.932; Ocak GPU up to 2.301.</span></td>
+ <td style="text-align:center;font-size:1.1rem">—</td>
+ <td style="text-align:center;font-weight:bold">—<br><span class="cov">0/5</span></td>
+ <td style="font-size:0.85rem">multimodal, coding, agentic, long context</td>
+ <td style="text-align:center">131072</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">6.318<br><span class="cond">L·b13435 M−</span></td>
+ <td style="text-align:right;font-family:monospace">−37.8%<br><span class="cond">L·b13435 M−</span></td>
+</tr>
+<tr>
+ <td><strong>Muse Glimmer 1.5 30B (INT4, Meta)</strong><br><span style="font-size:0.75rem;color:#b45309">family <b>muse-glimmer15-30b</b> · quality data pending — not auto-eligible until an independent Tier 1/2 5-set lands</span><br><span style="font-size:0.75rem;color:#777">Meta Muse Glimmer 1.5 30B dense + perception encoder, 1M context, Apache-2.0. Official card publishes agentic/vision and AAII (v5.0.2 34; HLE-Diamond 24.7) — no 5-set scores, quality data pending. Speeds: Ocak native-vk GPU up to 2.475 (v0.17.0); no llama.cpp env or CPU measurement. <b>GPU speed: Ocak native-vk (Vulkan) run, 2.475 t/s</b> (v0.17.0, 6-run sweep, the source sweep; same GGUF + host) — no llama.cpp GPU cell.</span></td>
+ <td style="text-align:center;font-size:1.1rem">—</td>
+ <td style="text-align:center;font-weight:bold">—<br><span class="cov">0/5</span></td>
+ <td style="font-size:0.85rem">agentic, coding, multimodal, long context</td>
+ <td style="text-align:center">16384</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:center">—</td>
+ <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">2.475<br><span class="cond">O·v0.17.0 M·</span></td>
+</tr>
 <tr style="opacity:.6">
- <td><strong>Ornith-1.5-35B-A3B (Q4_K_M, bartowski)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>ornith15-35b-a3b</b> · superseded by <code>ornith15-35b-a3b-apex-mtp</code> · best 11.868 vs 13.616 t/s (-12.8% slower)</span><br><span style="font-size:0.75rem;color:#777">RETIRED 2026-12-02 — this row is an audit record, NOT a recallable option: envs archived to archived configuration 2026-11-16, live envs deleted and the ranking prefix archived 2026-12-02, weights removed. RE-DOWNLOADABLE (unlike the 2026-11-17 round): no hash receipt exists for the deleted Q4_K_M weight (deleted before receipt discipline — see operations notes), so the manifest keyword to search is `ornith-ai/Ornith-1.5-35B-A3B-GGUF`; speed cells remain verifiable against the consolidated benchmark results (Nov-28 b12816 full sweep: CPU 11.868 / GPU 9.248, 6 runs). Quality: single-benchmark composite (GPQA-D only, 1/5) — star rating provisional. Vendor card also claims SWE-bench Verified 79, Terminal-Bench 2.1 67.8/68.5 (outside the 5-set). Source: ornith-ai model card. Text-only (mmproj present, unwired). <b>GPU speed: Ocak native-vk (Vulkan) run, 9.765 t/s</b> (v0.16.0, 6-run quiesced sweep, 2026-12-23; same GGUF + host) — replaces llama.cpp SYCL 9.248 t/s; not a llama.cpp run.</span></td>
+ <td><strong>Ornith-1.5-35B-A3B (Q4_K_M, bartowski)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>ornith15-35b-a3b</b> · superseded by <code>ornith15-35b-a3b-apex-mtp</code> · best 11.868 vs 13.616 t/s (-12.8% slower)</span><br><span style="font-size:0.75rem;color:#777">RETIRED 2026-12-02 — this row is an audit record, NOT a recallable option: envs archived to archived configuration 2026-11-16, live envs deleted and the ranking prefix archived 2026-12-02, weights removed. RE-DOWNLOADABLE (unlike the 2026-11-17 round): no hash receipt exists for the deleted Q4_K_M weight (deleted before receipt discipline — see operations notes), so the manifest keyword to search is `ornith-ai/Ornith-1.5-35B-A3B-GGUF`; speed cells remain verifiable against the consolidated benchmark results (Nov-28 b12816 full sweep: CPU 11.868 / GPU 9.248, 6 runs). Quality: single-benchmark composite (GPQA-D only, 1/5) — star rating provisional. Vendor card also claims SWE-bench Verified 79, Terminal-Bench 2.1 67.8/68.5 (outside the 5-set). Source: ornith-ai model card. Text-only (mmproj present, unwired). <b>GPU speed: Ocak native-vk (Vulkan) run, 9.814 t/s</b> (v0.14.0, 6-run sweep, the source sweep; same GGUF + host) — replaces llama.cpp SYCL 9.248 t/s.</span></td>
  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
  <td style="text-align:center;font-weight:bold">89.2<br><span class="cov">1/5</span></td>
  <td style="font-size:0.85rem">coding, agentic, reasoning, tool calling</td>
@@ -206,10 +277,10 @@ Tier 1/2 5-set numbers exist, which is why these variants cannot hold a main-tab
  <td style="text-align:center">—</td>
  <td style="text-align:center">—</td>
  <td style="text-align:right;font-family:monospace;font-weight:bold">11.868<br><span class="cond">L·b12816 M−</span></td>
- <td style="text-align:right;font-family:monospace">−17.7%<br><span class="cond">O·v0.16.0 M·</span></td>
+ <td style="text-align:right;font-family:monospace">−17.3%<br><span class="cond">O·v0.14.0 M·</span></td>
 </tr>
 <tr style="opacity:.6">
- <td><strong>Qwen3.8-27B (Q5_K_M, bartowski, true 3.8)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>qwen38-27b</b> · archived — visible as history only, holds no family row</span><br><span style="font-size:0.75rem;color:#777">True-origin Qwen3.8 dense 27B. Scores are the official Qwen card (GPQA-D 89.2, LCB-v6 90.3 → 2/5 composite, provisional). Card also claims HLE 30.8, TB-2.1 73.0, SWE-Pro 61.7 (outside the 5-set). Speed Oct-9 b11521 (2 runs, -t 1024): CPU 2.108 +MTP vs 1.775 plain (+0.33, below 0.5 floor); GPU 1.699 +MTP vs 1.508 plain (+0.19) — MTP neutral, model below fleet bar. weights removed 2026-11-17 (retirement round) — this row is an audit record, NOT a recallable option. All envs were archived 2026-10-09 and the weights were kept for batch/offline use until the 2026-11-17 retirement round deleted them (see llama.cpp notes MTP verdict). IFBench 79.50: Qwen/Qwen3.8-27B official HF card (IFBench).</span></td>
+ <td><strong>Qwen3.8-27B (Q5_K_M, bartowski, true 3.8)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>qwen38-27b</b> · archived — visible as history only, holds no family row</span><br><span style="font-size:0.75rem;color:#777">True-origin Qwen3.8 dense 27B. Scores are the official Qwen card (GPQA-D 89.2, LCB-v6 90.3 → 2/5 composite, provisional). Card also claims HLE 30.8, TB-2.1 73.0, SWE-Pro 61.7 (outside the 5-set). Speed Oct-9 b11521 (2 runs, -t 1024): CPU 2.108 +MTP vs 1.775 plain (+0.33, below 0.5 floor); GPU 1.699 +MTP vs 1.508 plain (+0.19) — MTP neutral, model below fleet bar. weights removed 2026-11-17 (retirement round) — this row is an audit record, NOT a recallable option. All envs were archived 2026-10-09 and the weights were kept for batch/offline use until the 2026-11-17 retirement round deleted them (see llama.cpp notes MTP verdict). IFBench 79.50: Qwen/Qwen3.8-27B official HF card (IFBench). <b>GPU speed: OVMS (OpenVINO) run, 2.928 t/s</b> (2026.4.0.869b2186a, 6-run sweep, the source sweep; same GGUF + host) — no llama.cpp GPU cell.</span></td>
  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
  <td style="text-align:center;font-weight:bold">86.3<br><span class="cov">3/5</span></td>
  <td style="font-size:0.85rem">reasoning, coding, multimodal</td>
@@ -219,8 +290,8 @@ Tier 1/2 5-set numbers exist, which is why these variants cannot hold a main-tab
  <td style="text-align:center">—</td>
  <td style="text-align:center">90.3</td>
  <td style="text-align:center">79.5</td>
- <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
- <td style="text-align:right;font-family:monospace;color:#ccc">—</td>
+ <td style="text-align:right;font-family:monospace">−41.9%<br><span class="cond">OV·2026.4.1 M·</span></td>
+ <td style="text-align:right;font-family:monospace;font-weight:bold">2.928<br><span class="cond">OV·2026.4.0 M·</span></td>
 </tr>
 <tr style="opacity:.6">
  <td><strong>Qwen3.6-35B-A3B (UD-Q4_K_XL, Unsloth)</strong> <span style="font-size:0.7rem;color:#fff;background:#999;border-radius:3px;padding:0 4px">ARCHIVED</span><br><span style="font-size:0.75rem;color:#b45309">family <b>qwen36-35b-a3b</b> · superseded by <code>qwen36-35b-a3b-ud-q5km</code></span><br><span style="font-size:0.75rem;color:#777">Scores are the official Qwen base-model card (HF Qwen/Qwen3.6-35B-A3B); UD quant assumed ~parity (Reasoned, not re-measured). AIME26 (latest year). Vision-enabled via mmproj. Oct-3 CPU 6.880 recovered from Sep-30 6.159 — late-sweep heat hypothesis CONFIRMED, flag cleared. Oct-11 b11552: CPU 8.759 / GPU 6.957 (6 runs). IFBench 63.71: Same NVIDIA card, Reasoned quant-parity assumption for UD-Q4_K_XL.</span></td>
@@ -292,29 +363,34 @@ Ornith-1.5-35B-A3B from the ornith-ai card (GPQA-D 89.2 only); APEX-MTP adds Hum
 (r0b0tlab n=40, outside the 5-set → n/5 = 1/5). Qwen3.8-27B from the Qwen card (GPQA-D 89.2 / LCB v6 90.3 / IFBench 79.5).
 Qwen3.8-35B-A3B (empero distill) uses locally measured GPQA-D 61.11 + MMLU-Pro 73.14 subsets (2/5);
 Gemma 3 4B IT from arXiv:2503.19786 (43.6 / 30.8 / 12.6; no IFBench reported).
-HumanEval(+) retired: saturated and only 2/12 models had plain HumanEval (not EvalPlus).
+Qwen4-35B-A3B: GPQA-D 86.9 from the official HF Qwen/Qwen4-35B-A3B eval-results entry (settings unstated; 1/5, provisional).
+Nemotron-Labs Cascade-3 30B-A3B from the NVIDIA card (2026-12-18): GPQA-D 84.8 / AIME26 93.8 / LCB v6 84.2 (3/5, provisional).
+Flint v1.1, Inkling 2 Mini, Muse Glimmer 1.5: vendor cards publish no 5-set scores → data pending (Table 2, speeds shown).
+Full fleet = 17 prefixes across llama.cpp, OVMS and Ocak; the five previously omitted models are now included.
+HumanEval(+) retired: saturated; only 2 of the prior 12 models had plain HumanEval (not EvalPlus).
 <br>
-<b>Conditions footnote — runtime / version (derived from manifest + <code>per-instance configuration</code>):</b>
+<b>Conditions footnote — runtime / version (derived from manifest + <code>per-instance configuration</code> + sweep summaries):</b>
 llama.cpp builds llama.cpp b12816, llama.cpp b13435 (short build tag shown per cell); oneAPI 2026.2.1.
-Ocak cells v0.16.0 (native-vk Vulkan; no llama.cpp spec-type drafter). MTP states present:
-<code>M+</code> active (gemma4 CPU/GPU, qwen38-35b-a3b CPU: <code>LLAMA_ARG_SPEC_TYPE=draft-mtp</code>,
+Other runtimes' winning builds: OVMS 2026.4.0, OVMS 2026.4.1, Ocak v0.14.0, Ocak v0.16.0, Ocak v0.17.0.
+MTP states present: <code>M+</code> active (gemma4 CPU/GPU, qwen38-35b-a3b CPU: <code>LLAMA_ARG_SPEC_TYPE=draft-mtp</code>,
 <code>_SPEC_DRAFT_N_MAX=3</code>), <code>M−</code> inactive (spec off), <code>M◇</code> native MTP layer
-present but dormant (ornith15-apex-mtp CPU/GPU), <code>M·</code> not applicable (Ocak).
+present but dormant (ornith15-apex-mtp CPU/GPU), <code>M·</code> not applicable (Ocak / OVMS have no llama.cpp spec-type drafter).
 <br>
 <b>Conditions footnote — ctx / KV / FA / sweep provenance:</b>
-Ctx column = deployed <code>LLAMA_ARG_CTX_SIZE</code>; sweep contexts actually used: 16384, 65536, 131072
-(llama.cpp 65536, 131072; <b>Ocak GPU cells ran at 16,384</b> —
-not directly comparable to 128K/64K llama.cpp cells).
-KV cache (<code>shared configuration defaults</code>): q8_0; Flash Attention: auto, on
+Ctx column = deployed <code>LLAMA_ARG_CTX_SIZE</code> (or 16,384 for Ocak-only rows); sweep contexts actually used: 16384, 65536, 131072
+(llama.cpp 65536, 131072; <b>Ocak GPU sweeps ran at 16,384</b>;
+OVMS summary rows do not record ctx — not directly comparable to 128K/64K llama.cpp cells).
+KV cache (<code>shared configuration defaults</code>, llama.cpp only): q8_0; Flash Attention: auto, on
 (gemma4 GPU explicitly <code>on</code>); BATCH=1024 on canonical llama.cpp instances (<code>shared configuration defaults</code> default 512).
 Canonical llama.cpp cells from <code>the canonical speed manifest</code> —
-dominant build <code>b13435-12-g71a008098</code> (17/19 cells; other-build cells: b12816-12-g7782b4e3c (2)),
+dominant build <code>b13435-12-g71a008098</code> (23/25 cells; other-build cells: b12816-12-g7782b4e3c (2)),
 source sweep <code>the source sweep</code> (2026-12-17, 6 runs/cell: 3 prompts x 2, rotate prompts,
 seed 42, 512-token cap, temp 0). Every cell re-verified against the consolidated benchmark results at generation
-time. Ocak replacements: the source sweep (v0.16.0, 6 runs, 10.004 t/s vs llama.cpp SYCL 9.458); the source sweep (v0.16.0, 6 runs, 9.765 t/s vs llama.cpp SYCL 9.248) — 6-run quiesced sweeps, 512-token cap, temp 0,
-seed 42; kernel 7.3.0-23-generic. Historical (non-canonical): OVMS sweep below, GPU regression recovery, config notes.
+time. Cross-runtime winning cells (non-llama; max decode_tps per axis across valid sweeps with
+runs_ok ≥ 6): nemotron-labs-cascade3-30b-a3b-q4km/gpu: ocak v0.17.0 6.296 t/s (the source sweep, 6 runs); qwen4-35b-a3b-ud-iq4xs/gpu: ocak v0.16.0 8.839 t/s vs llama.cpp 6.557 (the source sweep, 6 runs); qwen38-35b-a3b-q5km/gpu: ocak v0.16.0 10.009 t/s vs llama.cpp 9.458 (the source sweep, 6 runs); muse-glimmer15-30b-int4/gpu: ocak v0.17.0 2.475 t/s (the source sweep, 6 runs); ornith15-35b-a3b-q4km/gpu: ocak v0.14.0 9.814 t/s vs llama.cpp 9.248 (the source sweep, 6 runs); qwen38-27b-q5km/cpu: ovms 2026.4.1 1.702 t/s (the source sweep, 6 runs); qwen38-27b-q5km/gpu: ovms 2026.4.0 2.928 t/s (the source sweep, 6 runs) — 512-token cap, temp 0, seed 42; kernel 7.3.0-23-generic.
+Historical (non-canonical): OVMS 2026-10-03 sweep below, GPU regression recovery, config notes.
 <br>
-<b>Speed (OVMS, 2026-10-03 sweep, ok rows):</b>
+<b>Speed (OVMS, 2026-10-03 historical sweep, ok rows):</b>
 qwen3.6-35b-a3b-int4-cpu 7.824, gpt-oss-20b-int8-cpu 7.528,
 gemma4-12b-it-qat-int4 gpu 5.493 / cpu 2.810, muse-glimmer-30b-int4-gpu 2.770,
 qwen3.8-27b-int4 gpu 2.928 / cpu 1.691, -int8 gpu 1.585 / cpu 1.037.
