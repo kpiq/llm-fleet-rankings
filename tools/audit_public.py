@@ -101,6 +101,12 @@ for name, txt in texts.items():
     if pat_host and pat_host.search(txt):
         problems.append(f'{name}: host/user match {pat_host.findall(txt)[:5]}')
     scan_txt = txt.replace('lm-eval-harness', 'lm-eval')
+    # Public upstream build tags (llama.cpp bNNNNN / Ocak vX.Y.Z) are
+    # intentional result-condition symbols, not internal paths or PII.
+    # Narrow allowlist only for these version tokens (owner-approved
+    # 2026-12-24); every other internal pattern stays strict.
+    scan_txt = re.sub(r'\bb1\d{4}\b', '<public-build>', scan_txt)
+    scan_txt = re.sub(r'\bv\d+\.\d+\.\d+\b', '<public-version>', scan_txt)
     if pat_internal.search(scan_txt):
         problems.append(f'{name}: internal-term match {pat_internal.findall(scan_txt)[:10]}')
     if pat_secret.search(txt):
@@ -148,6 +154,19 @@ for xlsx in sorted(REPO.rglob('*.xlsx')):
         for m in z.namelist():
             if any(x in m.lower() for x in ('comment', 'externallink', 'customxml', 'drawing', 'vba', 'hidden')):
                 problems.append(f'{xlsx.relative_to(REPO)}: suspicious XLSX part: {m}')
+
+# Local ranking edition must carry the modernized 5-set + per-cell condition
+# symbols (2026-12-24); prevents silently republishing a stale edition.
+local_html = REPO / 'docs/rankings/local/fleet-ranking-quality.html'
+if local_html.is_file():
+    local_txt = local_html.read_text(encoding='utf-8')
+    for required in ('<th>IFBench</th>', '<th>GPQA-D</th>', '<th>AIME25/26</th>',
+                     '<th>LCB v6</th>', 'class="cov"', 'class="cond"',
+                     'M+', 'M−', 'M◇', 'M·', 'AAII v5.1'):
+        if required not in local_txt:
+            problems.append(f'local ranking missing modernized marker: {required}')
+    if '<th>HumanEval+</th>' in local_txt:
+        problems.append('local ranking still has retired HumanEval+ header')
 
 print(f'Repository: {REPO}')
 print(f'Files audited: {len(files)} repository files, {len(texts)} text/XML payloads')
