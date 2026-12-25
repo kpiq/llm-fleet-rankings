@@ -5,7 +5,7 @@ comparing models on quality, speed, and task fit.
 
 Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
-## Local fleet — rev30 (2026-12-25)
+## Local Fleet - Current Snapshot
 
 - [Interactive HTML report](https://kpiq.github.io/llm-fleet-rankings/rankings/local/fleet-ranking-quality.html)
 - [Spreadsheet (XLSX)](https://kpiq.github.io/llm-fleet-rankings/rankings/local/fleet-ranking-quality.xlsx)
