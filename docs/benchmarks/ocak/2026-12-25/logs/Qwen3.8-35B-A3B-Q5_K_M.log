@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261224-225052
+### instance:   Qwen3.8-35B-A3B-Q5_K_M
+### env file:   ./Qwen3.8-35B-A3B-Q5_K_M.env
+### model:      Qwen3.8-35B-A3B-Q5_K_M
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.17.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-25 01:23:45
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'Qwen3.8-35B-A3B-Q5_K_M'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=Qwen3.8-35B-A3B-Q5_K_M
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=Qwen3.8-35B-A3B-Q5_K_M samples=226 gt_cur_mean=1232MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1293MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=17.4W pkg_temp_max=82.0C
+# SWEEP-SUMMARY instance=Qwen3.8-35B-A3B-Q5_K_M TTFT=1.002250s tokens=550.500000 decode_s=55.611000s decode_tps=9.903250 total_s=56.613250s total_tps=9.720000 runs_ok=4 status=ok

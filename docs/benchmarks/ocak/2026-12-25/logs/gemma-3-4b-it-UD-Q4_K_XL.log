@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261224-225052
+### instance:   gemma-3-4b-it-UD-Q4_K_XL
+### env file:   ./gemma-3-4b-it-UD-Q4_K_XL.env
+### model:      gemma-3-4b-it-UD-Q4_K_XL
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.17.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-25 01:38:37
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'gemma-3-4b-it-UD-Q4_K_XL'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=gemma-3-4b-it-UD-Q4_K_XL
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=gemma-3-4b-it-UD-Q4_K_XL samples=197 gt_cur_mean=1288MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1295MHz gt_act_min=350MHz gt_act_max=1300MHz pkg_w_mean=18.5W pkg_temp_max=81.0C
+# SWEEP-SUMMARY instance=gemma-3-4b-it-UD-Q4_K_XL TTFT=0.262000s tokens=572.000000 decode_s=52.695000s decode_tps=10.915250 total_s=52.957000s total_tps=10.862750 runs_ok=4 status=ok

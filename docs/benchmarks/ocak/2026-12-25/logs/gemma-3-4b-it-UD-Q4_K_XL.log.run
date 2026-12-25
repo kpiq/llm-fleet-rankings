@@ -1,0 +1,331 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   286 tok  ttft 0.082s  decode 11.18 t/s
+
+Quantum computing represents a fundamentally different approach to computation compared to traditional computers. Instead of relying on bits that represent 0 or 1, quantum computers utilize “qubits.” These qubits leverage the principles of quantum mechanics, specifically superposition and entanglement, to store and process information. Superposition allows a qubit to exist in a combination of both 0 and 1 simultaneously, dramatically increasing the potential computational space. Entanglement links two or more qubits together in a way that their fates are intertwined, regardless of the distance separating them – a connection that’s crucial for complex calculations.
+
+The power of quantum computing stems from its ability to explore many possibilities concurrently. While a classical computer must test each solution one at a time, a quantum computer can, in theory, evaluate all possible solutions simultaneously due to superposition. This parallel processing capability makes them exceptionally well-suited for tackling problems that are intractable for even the most powerful conventional computers, such as simulating molecular interactions, optimizing complex logistics, and breaking modern encryption algorithms.
+
+However, quantum computing is still in its early stages of development. Building and maintaining stable qubits is incredibly challenging, as they are extremely sensitive to environmental noise. Current quantum computers are small and prone to errors, requiring significant advancements in hardware and software to realize their full potential. Despite these hurdles, the field is rapidly evolving, with researchers exploring various qubit technologies and developing algorithms tailored to exploit the unique capabilities of this revolutionary computing paradigm.
+
+(244 words, 286 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 286.000
+  TTFT         : 0.082s
+  decode  t/s  : 11.176  <- decode phase only
+  decode time  : 25.592s
+  total  time  : 25.674s
+  total   t/s  : 11.140  <- incl. prefill latency
+  PIPELINE     : TTFT=0.082s → 286 tok → decode 25.592s (11.18 t/s) → total 25.674s (11.14 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   842 tok  ttft 0.326s  decode 10.70 t/s
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merges two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both input lists, sorted.
+    """
+    merged_list: List[int] = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged_list.append(list1[i])
+            i += 1
+        else:
+            merged_list.append(list2[j])
+            j += 1
+
+    # Add any remaining elements from list1
+    while i < len(list1):
+        merged_list.append(list1[i])
+        i += 1
+
+    # Add any remaining elements from list2
+    while j < len(list2):
+        merged_list.append(list2[j])
+        j += 1
+
+    return merged_list
+```
+
+**Explanation:**
+
+1. **Type Hints:**
+   - `list1: List[int]` and `list2: List[int]` specify that the input lists are expected to contain integers.
+   - `-> List[int]` indicates that the function returns a list of integers.
+   - `merged_list: List[int]` explicitly declares the type of the `merged_list` variable.
+
+2. **Initialization:**
+   - `merged_list: List[int] = []`:  Creates an empty list to store the merged result.
+   - `i = 0` and `j = 0`: Initializes pointers to the beginning of `list1` and `list2`, respectively.
+
+3. **Merging Loop:**
+   - `while i < len(list1) and j < len(list2):`: This loop continues as long as both lists have elements to compare.
+   - `if list1[i] <= list2[j]:`:  Compares the current elements of `list1` and `list2`.
+     - If `list1[i]` is smaller or equal, it's appended to `merged_list`, and `i` is incremented.
+   - `else:`:
+     - If `list2[j]` is smaller, it's appended to `merged_list`, and `j` is incremented.
+
+4. **Handling Remaining Elements:**
+   - `while i < len(list1):`: After one list is exhausted, this loop adds any remaining elements from `list1` to `merged_list`.
+   - `while j < len(list2):`: Similarly, this loop adds any remaining elements from `list2` to `merged_list`.
+
+5. **Return Value:**
+   - `return merged_list`: Returns the newly created sorted list.
+
+**Time Complexity: O(n)**
+
+The algorithm iterates through both lists at most once, making it a linear time operation.  The `while` loops are nested, but the inner loop only increments `i` or `j` in each iteration, ensuring that the total number of comparisons and appends is proportional to the sum of the lengths of the input lists.
+
+**Space Complexity: O(n)**
+
+The algorithm creates a new list `merged_list` to store the merged result.  In the worst case (when the lists are completely distinct), the size of `merged_list` will be the sum of the sizes of `list1` and `list2`.  Therefore, the space complexity is linear with respect to the total number of elements in the input lists.
+
+(422 words, 842 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 842.000
+  TTFT         : 0.326s
+  decode  t/s  : 10.704  <- decode phase only
+  decode time  : 78.664s
+  total  time  : 78.990s
+  total   t/s  : 10.660  <- incl. prefill latency
+  PIPELINE     : TTFT=0.326s → 842 tok → decode 78.664s (10.70 t/s) → total 78.990s (10.66 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   566 tok  ttft 0.319s  decode 10.93 t/s
+
+Okay, let's break this problem down step-by-step:
+
+**1. Understand the Setup**
+
+*   **Train 1:** Leaves Chicago at 60 mph.
+*   **Train 2:** Leaves NYC at 80 mph.
+*   **Distance:** The distance between Chicago and NYC is approximately 790 miles.
+*   **Goal:** Find the time it takes for the trains to meet, given that the total distance between them is 800 miles.
+
+**2. Account for the Initial Distance**
+
+*   The trains are initially 790 miles apart.  We need to account for this.
+
+**3. Calculate the Relative Speed**
+
+*   Since the trains are moving towards each other, their speeds add up. This is called the relative speed.
+*   Relative Speed = 60 mph + 80 mph = 140 mph
+
+**4. Calculate the Time to Close the Gap**
+
+*   Time = Distance / Speed
+*   Time = 790 miles / 140 mph = 5.64 hours (approximately)
+
+**5. Calculate the Total Distance Traveled**
+
+*   The trains will meet after 5.64 hours.
+*   Distance traveled by Train 1 (from Chicago) = 60 mph * 5.64 hours = 338.4 miles
+*   Distance traveled by Train 2 (from NYC) = 80 mph * 5.64 hours = 451.2 miles
+
+**6. Verify the Solution**
+
+*   Total Distance = 338.4 miles + 451.2 miles = 790 miles. This is the distance between Chicago and NYC.
+
+**7. Adjust for the 800 mile distance**
+
+*   The trains are 800 miles apart.
+*   Time = Distance / Relative Speed
+*   Time = 800 miles / 140 mph = 5.71 hours (approximately)
+
+**8. Calculate the Distance Traveled by Each Train**
+
+*   Train 1 (Chicago) travels: 60 mph * 5.71 hours = 342.6 miles
+*   Train 2 (NYC) travels: 80 mph * 5.71 hours = 457.2 miles
+
+**9. Verify the Solution**
+
+*   Total Distance = 342.6 miles + 457.2 miles = 800 miles.
+
+**Answer:**
+
+The trains will meet approximately 5.71 hours after they depart.
+
+(309 words, 566 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 566.000
+  TTFT         : 0.319s
+  decode  t/s  : 10.930  <- decode phase only
+  decode time  : 51.784s
+  total  time  : 52.103s
+  total   t/s  : 10.863  <- incl. prefill latency
+  PIPELINE     : TTFT=0.319s → 566 tok → decode 51.784s (10.93 t/s) → total 52.103s (10.86 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-3-4b-it-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   594 tok  ttft 0.321s  decode 10.85 t/s
+
+```json
+{
+  "conference": "InnovateTech Summit 2024",
+  "days": [
+    {
+      "date": "2024-10-26",
+      "theme": "AI & Machine Learning",
+      "sessions": [
+        {
+          "title": "Deep Learning Fundamentals",
+          "speaker": "Dr. Anya Sharma",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["AI", "Machine Learning", "Deep Learning"]
+        },
+        {
+          "title": "Practical Applications of NLP",
+          "speaker": "Ben Carter",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["NLP", "Natural Language Processing", "AI"]
+        }
+      ]
+    },
+    {
+      "date": "2024-10-27",
+      "theme": "Cloud Computing & DevOps",
+      "sessions": [
+        {
+          "title": "Serverless Architectures",
+          "speaker": "Chloe Davis",
+          "start": "09:30",
+          "end": "11:00",
+          "tags": ["Cloud", "Serverless", "DevOps"]
+        },
+        {
+          "title": "Automated CI/CD Pipelines",
+          "speaker": "David Lee",
+          "start": "13:00",
+          "end": "14:30",
+          "tags": ["CI/CD", "DevOps", "Automation"]
+        }
+      ]
+    },
+    {
+      "date": "2024-10-28",
+      "theme": "Cybersecurity & Data Privacy",
+      "sessions": [
+        {
+          "title": "Threat Modeling & Risk Assessment",
+          "speaker": "Emily Rodriguez",
+          "start": "10:00",
+          "end": "11:30",
+          "tags": ["Cybersecurity", "Risk Management", "Data Privacy"]
+        },
+        {
+          "title": "Secure Coding Practices",
+          "speaker": "Frank Wilson",
+          "start": "14:00",
+          "end": "15:30",
+          "tags": ["Security", "Coding", "Data Privacy"]
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    "TechSolutions Inc.",
+    "DataWise Analytics",
+    "SecureFuture Systems"
+  ]
+}
+```
+
+(168 words, 594 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-3-4b-it-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 594.000
+  TTFT         : 0.321s
+  decode  t/s  : 10.851  <- decode phase only
+  decode time  : 54.740s
+  total  time  : 55.061s
+  total   t/s  : 10.788  <- incl. prefill latency
+  PIPELINE     : TTFT=0.321s → 594 tok → decode 54.740s (10.85 t/s) → total 55.061s (10.79 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=gemma-3-4b-it-UD-Q4_K_XL TTFT=0.262000s tokens=572.000000 decode_s=52.695000s decode_tps=10.915250 total_s=52.957000s total_tps=10.862750 runs_ok=4 status=ok

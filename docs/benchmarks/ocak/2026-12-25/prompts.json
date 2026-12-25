@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Explain quantum computing in 3 paragraphs."
+    },
+    {
+      "id": "p2",
+      "text": "Write a Python function that merges two sorted lists in O(n) time with docstring and type hints."
+    },
+    {
+      "id": "p3",
+      "text": "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+    },
+    {
+      "id": "p4",
+      "text": "Return only valid JSON (no markdown fences): an object with keys 'conference' (string), 'days' (array of 3 objects, each with 'date' string, 'theme' string, and 'sessions' array of 2 objects with 'title' string, 'speaker' string, 'start' string, 'end' string, and 'tags' array of strings), and 'sponsors' (array of 3 strings). Use plausible fictional values."
+    }
+  ],
+  "request_template": {
+    "model": "<model id>",
+    "messages": [
+      {
+        "role": "user",
+        "content": "<prompt text>"
+      }
+    ],
+    "stream": true,
+    "max_tokens": 8192,
+    "temperature": 0.0,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "warmup": "one max_tokens=1 request before the timed runs for each prompt",
+  "note": "No system prompt is supplied. Seed 42 is supplied through the server environment (OCAK_SEED), not in the request payload."
+}

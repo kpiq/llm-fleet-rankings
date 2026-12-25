@@ -1,0 +1,598 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1005 tok  ttft 0.690s  decode 6.12 t/s
+
+*   Topic: Quantum Computing.
+*   Constraint: Exactly 3 paragraphs.
+*   Goal: Explain it clearly.
+
+    *   *Paragraph 1: The fundamental difference (Bits vs. Qubits).*
+        *   Classical computing uses bits (0 or 1).
+        *   Quantum computing uses qubits.
+        *   Key concept: Superposition (being in multiple states at once).
+        *   Analogy: A coin spinning on a table (both heads and tails) vs. a coin lying flat.
+
+    *   *Paragraph 2: The mechanism of power (Entanglement and Interference).*
+        *   Entanglement: Qubits can be linked; changing one affects the other instantly, regardless of distance.
+        *   Interference: Using wave patterns to amplify correct answers and cancel out wrong ones.
+        *   Result: Massive parallelism/computational speed for specific problems.
+
+    *   *Paragraph 3: Real-world applications and the "Why it matters" aspect.*
+        *   Not a replacement for laptops, but a specialized tool.
+        *   Use cases: Drug discovery (molecular simulation), cryptography (breaking/making codes), optimization (logistics/finance), materials science.
+        *   Current state: Still in development (noisy intermediate-scale quantum - NISQ).
+
+    *   *Drafting Para 1:* Traditional computers process information using bits, which are like light switches that are either "on" (1) or "off" (0). Quantum computing, however, uses quantum bits, or qubits. Thanks to a phenomenon called superposition, a qubit doesn't have to be just a 0 or a 1; it can exist in a complex combination of both states simultaneously. This allows a quantum computer to hold a vast amount of information and explore many possibilities at once, rather than checking them one by one like a classical machine.
+
+    *   *Drafting Para 2:* The true power of quantum computing comes from two other principles: entanglement and interference. Entanglement is a unique connection where qubits become linked, so the state of one instantly influences the state of another, even across large distances. This creates a massive web of interconnected information. Interference is then used to manipulate these quantum states, much like noise-canceling headphones use wave patterns to cancel out unwanted sound. In a quantum algorithm, interference amplifies the probability of the correct answer while canceling out the incorrect ones, leading to a solution much faster than a traditional computer could achieve.
+
+    *   *Drafting Para 3:* Because of this unique architecture, quantum computers are not meant to replace your laptop, but rather to solve specific, incredibly complex problems that are currently impossible. They excel at simulating molecular structures for drug discovery, optimizing massive logistics networks, and cracking advanced encryption codes. While we are still in the early stages of developing stable, error-free quantum hardware, the potential to revolutionize fields like materials science, finance, and artificial intelligence makes it one of the most significant technological frontiers of the 21st century.
+
+    *   3 paragraphs? Yes.
+    *   Clear explanation? Yes.
+    *   Covers bits vs qubits, superposition, entanglement, interference, and applications? Yes.Traditional computers process information using bits, which are like light switches that are either "on" (1) or "off" (0). Quantum computing, however, uses quantum bits, or qubits. Thanks to a phenomenon called superposition, a qubit does not have to be just a 0 or a 1; it can exist in a complex combination of both states simultaneously. This allows a quantum computer to hold a vast amount of information and explore many different possibilities at once, rather than checking them one by one like a classical machine.
+
+The true power of quantum computing comes from two other principles: entanglement and interference. Entanglement is a unique connection where qubits become linked, so the state of one instantly influences the state of another, regardless of the distance between them. This creates a massive, interconnected web of information. Interference is then used to manipulate these quantum states, much like noise-canceling headphones use wave patterns to cancel out unwanted sound. In a quantum algorithm, interference amplifies the probability of the correct answer while canceling out the incorrect ones, allowing the computer to arrive at a solution much faster than a traditional machine.
+
+Because of this unique architecture, quantum computers are not intended to replace your laptop, but rather to solve specific, incredibly complex problems that are currently impossible for classical computers. They excel at simulating molecular structures for drug discovery, optimizing massive logistics networks, and cracking advanced encryption codes. While we are still in the early stages of developing stable, error-free quantum hardware, the potential to revolutionize fields like materials science, finance, and artificial intelligence makes it one of the most significant technological frontiers of the 21st century.
+
+(725 words, 1005 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 1005.000
+  TTFT         : 0.690s
+  decode  t/s  : 6.117  <- decode phase only
+  decode time  : 164.287s
+  total  time  : 164.977s
+  total   t/s  : 6.092  <- incl. prefill latency
+  PIPELINE     : TTFT=0.690s → 1005 tok → decode 164.287s (6.12 t/s) → total 164.977s (6.09 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1723 tok  ttft 0.864s  decode 5.75 t/s
+
+*   Goal: Write a Python function to merge two sorted lists.
+*   Constraint 1: Time complexity must be $O(n)$, where $n$ is the total number of elements in both lists.
+*   Constraint 2: Include a docstring.
+*   Constraint 3: Include type hints.
+
+    *   Input: Two sorted lists, `list1` and `list2`.
+    *   Output: A single sorted list containing all elements from both.
+    *   Algorithm: Two-pointer approach.
+        *   Initialize two pointers, `i = 0` and `j = 0`.
+        *   Initialize an empty list `merged`.
+        *   While `i < len(list1)` and `j < len(list2)`:
+            *   Compare `list1[i]` and `list2[j]`.
+            *   Append the smaller one to `merged` and increment its pointer.
+        *   After the loop, append any remaining elements from `list1` or `list2`.
+
+    *   *Type Hints:* Use `typing.List` or the built-in `list` (Python 3.9+). Let's use `list[T]` for generic type support if possible, or just `list[int]` for simplicity, but `list[int]` is safer for a general example. Actually, using `TypeVar` makes it more professional.
+    *   *Docstring:* Follow Google or NumPy style. Describe parameters, return value, and complexity.
+
+    ```python
+    from typing import List, TypeVar
+
+    T = TypeVar('T', int, float, str) # Or just T
+
+    def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+        """
+        Merges two sorted lists into a single sorted list.
+
+        Args:
+            list1: The first sorted list.
+            list2: The second sorted list.
+
+        Returns:
+            A new sorted list containing all elements from list1 and list2.
+
+        Complexity:
+            Time: O(n + m), where n and m are the lengths of the input lists.
+            Space: O(n + m) to store the new list.
+        """
+        merged = []
+        i, j = 0, 0
+
+        while i < len(list1) and j < len(list2):
+            if list1[i] <= list2[j]:
+                merged.append(list1[i])
+                i += 1
+            else:
+                merged.append(list2[j])
+                j += 1
+
+        # Append remaining elements
+        merged.extend(list1[i:])
+        merged.extend(list2[j:])
+
+        return merged
+    ```
+
+    *   *Time Complexity:* The loop runs at most $n+m$ times. `extend` with slicing is also linear. Total $O(n+m)$.
+    *   *Space Complexity:* $O(n+m)$ for the result list.
+    *   *Edge Cases:* Empty lists, lists of different lengths, lists with duplicate values. The logic handles these correctly.
+
+    *   Add a test case to demonstrate it works.
+    *   Ensure the code is clean and follows PEP 8.To merge two sorted lists in $O(n)$ time, we use the **two-pointer approach**. We maintain a pointer for each list, compare the elements at the current positions, and move the pointer of the list containing the smaller element forward.
+
+Here is the implementation:
+
+```python
+from typing import List, TypeVar
+
+# Define a TypeVar to allow the function to work with any comparable types (int, float, str, etc.)
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merges two pre-sorted lists into a single sorted list using the two-pointer approach.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from list1 and list2 in sorted order.
+
+    Complexity:
+        Time: O(n + m), where n and m are the lengths of the input lists.
+        Space: O(n + m) to store the resulting merged list.
+    """
+    merged_list: List[T] = []
+    i, j = 0, 0
+
+    # Traverse both lists while there are elements in both
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged_list.append(list1[i])
+            i += 1
+        else:
+            merged_list.append(list2[j])
+            j += 1
+
+    # If there are remaining elements in list1, append them
+    if i < len(list1):
+        merged_list.extend(list1[i:])
+
+    # If there are remaining elements in list2, append them
+    if j < len(list2):
+        merged_list.extend(list2[j:])
+
+    return merged_list
+
+# --- Test Cases ---
+if __name__ == "__main__":
+    # Test Case 1: Integers
+    l1 = [1, 3, 5, 7]
+    l2 = [2, 4, 6, 8, 10]
+    print(f"Test 1: {merge_sorted_lists(l1, l2)}") 
+    # Expected: [1, 2, 3, 4, 5, 6, 7, 8, 10]
+
+    # Test Case 2: Different lengths and duplicates
+    l3 = [1, 2, 2]
+    l4 = [2, 3, 4, 5]
+    print(f"Test 2: {merge_sorted_lists(l3, l4)}") 
+    # Expected: [1, 2, 2, 2, 3, 4, 5]
+
+    # Test Case 3: Strings
+    l5 = ["apple", "cherry"]
+    l6 = ["banana", "date"]
+    print(f"Test 3: {merge_sorted_lists(l5, l6)}") 
+    # Expected: ['apple', 'banana', 'cherry', 'date']
+
+    # Test Case 4: One empty list
+    l7 = []
+    l8 = [1, 2, 3]
+    print(f"Test 4: {merge_sorted_lists(l7, l8)}") 
+    # Expected: [1, 2, 3]
+```
+
+### Key Features of this Implementation:
+
+1.  **Time Complexity**: The function iterates through each element of both lists exactly once. Therefore, the complexity is $O(n + m)$, where $n$ and $m$ are the lengths of the input lists.
+2.  **Space Complexity**: We create a new list to store the result, which takes $O(n + m)$ space.
+3.  **Generics (`TypeVar`)**: By using `TypeVar`, the function is type-safe for any data type that supports comparison (like `int`, `float`, or `str`), making the code reusable.
+4.  **Efficiency**: Instead of using `list.pop(0)` (which is $O(n)$ per call), we use index pointers `i` and `j`, which is $O(1)$ per step. We also use `list.extend()` with slicing at the end to efficiently handle any remaining elements.
+
+(811 words, 1723 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 1723.000
+  TTFT         : 0.864s
+  decode  t/s  : 5.753  <- decode phase only
+  decode time  : 299.489s
+  total  time  : 300.353s
+  total   t/s  : 5.737  <- incl. prefill latency
+  PIPELINE     : TTFT=0.864s → 1723 tok → decode 299.489s (5.75 t/s) → total 300.353s (5.74 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   985 tok  ttft 0.614s  decode 6.09 t/s
+
+*   Train A leaves Chicago at 60 mph.
+*   Train B leaves NYC at 80 mph.
+*   Distance between Chicago and NYC = 800 miles.
+*   Goal: Find out *when* they meet (time elapsed).
+
+    *   The trains are moving toward each other.
+    *   When two objects move toward each other, their relative speed is the *sum* of their individual speeds.
+
+    *   Speed of Train A ($v_1$) = 60 mph.
+    *   Speed of Train B ($v_2$) = 80 mph.
+    *   Total Distance ($D$) = 800 miles.
+
+    *   **Step 1: Calculate the combined speed (Relative Speed).**
+        *   Formula: $v_{total} = v_1 + v_2$
+        *   Calculation: $60 + 80 = 140$ mph.
+
+    *   **Step 2: Use the formula for time.**
+        *   Formula: $\text{Time} = \frac{\text{Distance}}{\text{Speed}}$
+        *   Calculation: $T = \frac{800}{140}$
+
+    *   **Step 3: Simplify the fraction/Perform the division.**
+        *   $800 / 140$
+        *   Cancel the zeros: $80 / 14$
+        *   Divide by 2: $40 / 7$
+        *   Convert to decimal/mixed number:
+            *   $40 \div 7 = 5$ with a remainder of $5$.
+            *   $5 \frac{5}{7}$ hours.
+            *   Decimal: $\approx 5.714$ hours.
+
+    *   **Step 4: Convert to hours and minutes (for clarity).**
+        *   $5$ hours.
+        *   $5/7$ of an hour.
+        *   $5/7 \times 60 \text{ minutes} = 300 / 7 \approx 42.85$ minutes.
+        *   So, approximately 5 hours and 43 minutes.
+
+    *   State the formula clearly.
+    *   Show the math step-by-step.
+    *   Provide the final answer in different formats (fraction, decimal, hours/minutes).To find out when the two trains will meet, you can use the concept of **relative speed**. Since the trains are moving toward each other, their speeds combine.
+
+Here is the step-by-step breakdown:
+
+### Step 1: Identify the given information
+*   **Speed of Train A (Chicago):** 60 mph
+*   **Speed of Train B (NYC):** 80 mph
+*   **Total Distance:** 800 miles
+
+### Step 2: Calculate the combined speed
+Because the trains are traveling toward one another, the distance between them closes at the rate of both speeds added together.
+$$\text{Combined Speed} = 60\text{ mph} + 80\text{ mph} = 140\text{ mph}$$
+
+### Step 3: Use the time formula
+The formula to find time is:
+$$\text{Time} = \frac{\text{Distance}}{\text{Speed}}$$
+
+Plug in the numbers:
+$$\text{Time} = \frac{800\text{ miles}}{140\text{ mph}}$$
+
+### Step 4: Solve the math
+First, simplify the fraction by dividing both numbers by 10:
+$$\text{Time} = \frac{80}{14}$$
+
+Next, simplify further by dividing both by 2:
+$$\text{Time} = \frac{40}{7}\text{ hours}$$
+
+### Final Answer:
+To make this useful, we can convert the fraction into hours and minutes:
+
+1.  **In decimal form:** $\approx \mathbf{5.71 \text{ hours}}$
+2.  **In hours and minutes:** 
+    *   $40 \div 7 = 5$ with a remainder of $5$.
+    *   This gives us $5$ hours and $\frac{5}{7}$ of an hour.
+    *   To get minutes: $\frac{5}{7} \times 60 \approx 42.8$ minutes.
+
+**The trains will meet in approximately 5 hours and 43 minutes.**
+
+(465 words, 985 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 985.000
+  TTFT         : 0.614s
+  decode  t/s  : 6.094  <- decode phase only
+  decode time  : 161.629s
+  total  time  : 162.243s
+  total   t/s  : 6.071  <- incl. prefill latency
+  PIPELINE     : TTFT=0.614s → 985 tok → decode 161.629s (6.09 t/s) → total 162.243s (6.07 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   2041 tok  ttft 1.112s  decode 5.59 t/s
+
+*   Output format: Valid JSON only (no markdown fences).
+    *   Structure:
+        *   `conference` (string)
+        *   `days` (array of 3 objects)
+            *   Each day object:
+                *   `date` (string)
+                *   `theme` (string)
+                *   `sessions` (array of 2 objects)
+                    *   Each session object:
+                        *   `title` (string)
+                        *   `speaker` (string)
+                        *   `start` (string)
+                        *   `end` (string)
+                        *   `tags` (array of strings)
+        *   `sponsors` (array of 3 strings)
+    *   Content: Plausible fictional values.
+
+    *   Conference Name: "NebulaTech Summit 2025"
+    *   Sponsors: ["Quantum Dynamics", "Aether Systems", "Nova Soft"]
+
+    *   Day 1:
+        *   Date: "2025-10-12"
+        *   Theme: "Foundations of Quantum Computing"
+        *   Session 1:
+            *   Title: "Qubit Stability in Cryogenic Environments"
+            *   Speaker: "Dr. Elena Vance"
+            *   Start: "09:00"
+            *   End: "10:30"
+            *   Tags: ["Quantum", "Hardware"]
+        *   Session 2:
+            *   Title: "Error Correction Algorithms"
+            *   Speaker: "Marcus Thorne"
+            *   Start: "11:00"
+            *   End: "12:30"
+            *   Tags: ["Algorithms", "Error Correction"]
+
+    *   Day 2:
+        *   Date: "2025-10-13"
+        *   Theme: "AI and Neural Architectures"
+        *   Session 1:
+            *   Title: "Transformer Models in Edge Computing"
+            *   Speaker: "Sarah Jenkins"
+            *   Start: "10:00"
+            *   End: "11:30"
+            *   Tags: ["AI", "Edge"]
+        *   Session 2:
+            *   Title: "Ethical Implications of Generative Agents"
+            *   Speaker: "Leo Kwang"
+            *   Start: "13:00"
+            *   End: "14:30"
+            *   Tags: ["Ethics", "AI"]
+
+    *   Day 3:
+        *   Date: "2025-10-14"
+        *   Theme: "The Future of Decentralized Web"
+        *   Session 1:
+            *   Title: "Zero-Knowledge Proofs in Practice"
+            *   Speaker: "Aria Sterling"
+            *   Start: "09:30"
+            *   End: "11:00"
+            *   Tags: ["Blockchain", "Security"]
+        *   Session 2:
+            *   Title: "Scaling Distributed Ledgers"
+            *   Speaker: "David Chen"
+            *   Start: "14:00"
+            *   End: "15:30"
+            *   Tags: ["Scalability", "Web3"]
+
+    *   Check keys: `conference`, `days`, `sponsors`.
+    *   Check `days` structure: `date`, `theme`, `sessions`.
+    *   Check `sessions` structure: `title`, `speaker`, `start`, `end`, `tags`.
+    *   Check counts: 3 days, 2 sessions per day, 3 sponsors.
+    *   Check constraints: No markdown fences, valid JSON.
+
+    ```json
+    {
+      "conference": "NebulaTech Summit 2025",
+      "days": [
+        {
+          "date": "2025-10-12",
+          "theme": "Foundations of Quantum Computing",
+          "sessions": [
+            {
+              "title": "Qubit Stability in Cryogenic Environments",
+              "speaker": "Dr. Elena Vance",
+              "start": "09:00",
+              "end": "10:30",
+              "tags": ["Quantum", "Hardware"]
+            },
+            {
+              "title": "Error Correction Algorithms",
+              "speaker": "Marcus Thorne",
+              "start": "11:00",
+              "end": "12:30",
+              "tags": ["Algorithms", "Error Correction"]
+            }
+          ]
+        },
+        {
+          "date": "2025-10-13",
+          "theme": "AI and Neural Architectures",
+          "sessions": [
+            {
+              "title": "Transformer Models in Edge Computing",
+              "speaker": "Sarah Jenkins",
+              "start": "10:00",
+              "end": "11:30",
+              "tags": ["AI", "Edge"]
+            },
+            {
+              "title": "Ethical Implications of Generative Agents",
+              "speaker": "Leo Kwang",
+              "start": "13:00",
+              "end": "14:30",
+              "tags": ["Ethics", "AI"]
+            }
+          ]
+        },
+        {
+          "date": "2025-10-14",
+          "theme": "The Future of Decentralized Web",
+          "sessions": [
+            {
+              "title": "Zero-Knowledge Proofs in Practice",
+              "speaker": "Aria Sterling",
+              "start": "09:30",
+              "end": "11:00",
+              "tags": ["Blockchain", "Security"]
+            },
+            {
+              "title": "Scaling Distributed Ledgers",
+              "speaker": "David Chen",
+              "start": "14:00",
+              "end": "15:30",
+              "tags": ["Scalability", "Web3"]
+            }
+          ]
+        }
+      ],
+      "sponsors": ["Quantum Dynamics", "Aether Systems", "Nova Soft"]
+    }
+    ```
+
+    *   Valid JSON? Yes.
+    *   No markdown fences? Yes.
+    *   Keys correct? Yes.
+    *   Types correct? Yes.
+    *   Counts correct? Yes.{
+  "conference": "NebulaTech Summit 2025",
+  "days": [
+    {
+      "date": "2025-10-12",
+      "theme": "Foundations of Quantum Computing",
+      "sessions": [
+        {
+          "title": "Qubit Stability in Cryogenic Environments",
+          "speaker": "Dr. Elena Vance",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["Quantum", "Hardware"]
+        },
+        {
+          "title": "Error Correction Algorithms",
+          "speaker": "Marcus Thorne",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["Algorithms", "Error Correction"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-13",
+      "theme": "AI and Neural Architectures",
+      "sessions": [
+        {
+          "title": "Transformer Models in Edge Computing",
+          "speaker": "Sarah Jenkins",
+          "start": "10:00",
+          "end": "11:30",
+          "tags": ["AI", "Edge"]
+        },
+        {
+          "title": "Ethical Implications of Generative Agents",
+          "speaker": "Leo Kwang",
+          "start": "13:00",
+          "end": "14:30",
+          "tags": ["Ethics", "AI"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-14",
+      "theme": "The Future of Decentralized Web",
+      "sessions": [
+        {
+          "title": "Zero-Knowledge Proofs in Practice",
+          "speaker": "Aria Sterling",
+          "start": "09:30",
+          "end": "11:00",
+          "tags": ["Blockchain", "Security"]
+        },
+        {
+          "title": "Scaling Distributed Ledgers",
+          "speaker": "David Chen",
+          "start": "14:00",
+          "end": "15:30",
+          "tags": ["Scalability", "Web3"]
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    "Quantum Dynamics",
+    "Aether Systems",
+    "Nova Soft"
+  ]
+}
+
+(641 words, 2041 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : gemma-4-26B-A4B-it-qat-UD-Q4_K_XL
+  runs         : 1/1
+  tokens/run   : 2041.000
+  TTFT         : 1.112s
+  decode  t/s  : 5.591  <- decode phase only
+  decode time  : 365.021s
+  total  time  : 366.133s
+  total   t/s  : 5.574  <- incl. prefill latency
+  PIPELINE     : TTFT=1.112s → 2041 tok → decode 365.021s (5.59 t/s) → total 366.133s (5.57 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=gemma-4-26B-A4B-it-qat-UD-Q4_K_XL TTFT=0.820000s tokens=1438.500000 decode_s=247.606500s decode_tps=5.888750 total_s=248.426500s total_tps=5.868500 runs_ok=4 status=ok
