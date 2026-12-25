@@ -24,7 +24,7 @@ llama.cpp GPU cell on the same GGUF and host: `Qwen3.8-35B-A3B (Q5_K_M)` 10.009
 `Muse Glimmer 1.5 30B (INT4)` 2.659 (v0.17.0, 128K). Each model row notes the
 engine, run type, and measured context.
 
-## Cloud fleet — 2026-12-22 snapshot
+## Cloud Fleet - Current Snapshot
 
 - [Current HTML report](https://kpiq.github.io/llm-fleet-rankings/rankings/cloud/fleet-ranking-cloud-quality.html)
 - [2026-12-22 snapshot](https://kpiq.github.io/llm-fleet-rankings/rankings/cloud/fleet-ranking-cloud-2026-12-22.html)
@@ -34,7 +34,7 @@ Cloud models are ranked by the **Artificial Analysis Intelligence Index
 (AAII) v5.1** with claim classes (V/C/E/S/U) and cost-per-task figures. The
 report also lists specialized and unrankable models separately.
 
-## Ocak engine diagnostics
+## Ocak Engine Diagnostics - Current
 
 - [Current benchmark diagnostics bundle](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/current/)
 - [2026-12-25 v0.17.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-25/)
