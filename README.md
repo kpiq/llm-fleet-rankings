@@ -18,10 +18,10 @@ answer-quality audit and historical audit records for retired/superseded
 variants.
 
 Four GPU speed cells are **Ocak native-vk (Vulkan)** runs where they beat the
-llama.cpp GPU cell on the same GGUF and host: `Qwen3.8-35B-A3B (Q5_K_M)` 10.009
-(v0.16.0, 16K), `Qwen4-35B-A3B (UD-IQ4_XS)` 8.839 (v0.16.0, 16K), archived
-`Ornith-1.5-35B-A3B (Q4_K_M)` 9.814 (v0.14.0, 16K), and
-`Muse Glimmer 1.5 30B (INT4)` 2.659 (v0.17.0, 128K). Each model row notes the
+llama.cpp GPU cell on the same GGUF and host: `Qwen3.8-35B-A3B (Q5_K_M)` 10.151
+(v0.19.0, 128K), `Qwen4-35B-A3B (UD-IQ4_XS)` 8.839 (v0.16.0, 16K), archived
+`Ornith-1.5-35B-A3B (Q4_K_M)` 9.935 (v0.19.0, 128K), and
+`Muse Glimmer 1.5 30B (INT4)` 2.749 (v0.19.0, 128K). Each model row notes the
 engine, run type, and measured context.
 
 ## Cloud Fleet - Current Snapshot
@@ -37,19 +37,20 @@ report also lists specialized and unrankable models separately.
 ## Ocak Engine Diagnostics - Current
 
 - [Current benchmark diagnostics bundle](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/current/)
+- [2026-12-26 v0.19.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-26/)
 - [2026-12-25 v0.17.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-25/)
 - [2026-12-24 v0.17.0 16K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-24/)
 - [2026-12-23 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-23/)
 - [2026-12-22 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-22/)
 
-Current publication: **Ocak v0.17.0** (upstream tag `d1daf0d…`),
+Current publication: **Ocak v0.19.0** (upstream tag `057f97e…`),
 13 models × 4 runs (4 prompts × 1), quiesced, 8192-token cap, temperature 0,
-seed 42, context **131072**, with `OCAK_QMMT_MIN` unset (v0.17.0 defaults to
-driver-picked-width tiled matmuls on Intel integrated GPUs). This edition
-averaged 550.5–2022.0 emitted tokens per model with no cap hits; its decode and
-total throughput figures are **not directly comparable** to the 512-token-cap
-series, and the 16K 8192-cap edition remains as the 2026-12-24 snapshot. A
-canonical 512-token-cap v0.17.0 edition is pending.
+seed 42, context **131072**, with `OCAK_QMMT_MIN` unset (driver-picked-width
+tiled matmuls on Intel integrated GPUs). This edition averaged 550.5–2022.0
+emitted tokens per model with no cap hits; its decode and total throughput
+figures are **not directly comparable** to the 512-token-cap series, and the
+2026-12-25 v0.17.0 128K and 2026-12-24 16K 8192-cap editions remain snapshots.
+A canonical 512-token-cap v0.19.0 edition is pending.
 
 Reproducible diagnostic bundles for **Ocak native Vulkan** on Intel Iris Xe:
 model-level and per-run measurements, exact prompts and effective configuration,

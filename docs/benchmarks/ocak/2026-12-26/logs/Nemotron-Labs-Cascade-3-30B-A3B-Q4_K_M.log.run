@@ -1,0 +1,598 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   645 tok  ttft 0.845s  decode 6.53 t/s
+
+Quantum Computing.
+3 paragraphs.
+Explain the concept clearly and concisely.
+
+    *   *Paragraph 1: The Basics (Qubits).* What is it? How does it differ from classical computing? What are qubits?
+    *   *Paragraph 2: Superposition and Entanglement.* The "magic" ingredients. Why do these make it powerful? (Parallelism, correlation).
+    *   *Paragraph 3: Applications and Future.* What can it actually do? (Cryptography, drug discovery, optimization). Current state/challenges.
+
+    *   *Paragraph 1:* Start with the contrast. Classical computers use bits (0 or 1). Quantum computers use qubits. Mention superposition here (being both 0 and 1 at once). *Drafting thought: Use the analogy of a coin spinning on a table.*
+
+    *   *Paragraph 2:* Focus on the mechanics. Superposition allows exploring many states simultaneously. Entanglement links qubits regardless of distance. Together, these allow for exponential scaling of processing power. *Drafting thought: Keep it simple. Superposition = parallel exploration; Entanglement = complex coordination.*
+
+    *   *Paragraph 3:* Real-world use cases. Breaking RSA encryption (Shor's algorithm), simulating molecules for medicine/energy. Acknowledge that it's still early (NISQ era). *Drafting thought: End with a forward-looking sentence.*
+
+    *   *Check:* Did I use 3 paragraphs? Yes.
+    *   *Check:* Is it clear? Yes.
+    *   *Check:* Is the tone appropriate? Informative and accessible.Traditional computers rely on bits, which act as binary switches that are either "on" or "off" (represented as 1 or 0). Quantum computers, however, use quantum bits, or **qubits**, which are powered by the principles of quantum mechanics. The most critical difference is that a qubit can exist in a **superposition**, meaning it can be both 0 and 1 simultaneously. This allows quantum systems to process a vast number of possibilities at once, rather than checking them one by one.
+
+Two other fundamental concepts drive this power: **entanglement** and **interference**. Entanglement occurs when two qubits become linked so that the state of one instantly influences the state of the other, regardless of the distance between them. This creates a level of correlation that classical systems cannot replicate. Additionally, quantum computers use interference to amplify the correct answer and cancel out the wrong ones, ensuring that when the system is measured, the most probable result is the mathematically accurate one.
+
+While classical computers are ideal for tasks like word processing or basic arithmetic, quantum computers are designed to solve specific, complex problems that would take classical supercomputers thousands of years to compute. They hold immense potential for breakthroughs in drug discovery by simulating molecular interactions at an atomic level, optimizing global logistics, and potentially breaking current encryption standards. However, because they are incredibly sensitive to their environment—a phenomenon known as "decoherence"—building stable, large-scale quantum machines remains a significant engineering challenge.
+
+(434 words, 645 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 645.000
+  TTFT         : 0.845s
+  decode  t/s  : 6.528  <- decode phase only
+  decode time  : 98.806s
+  total  time  : 99.651s
+  total   t/s  : 6.473  <- incl. prefill latency
+  PIPELINE     : TTFT=0.845s → 645 tok → decode 98.806s (6.53 t/s) → total 99.651s (6.47 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   3129 tok  ttft 1.062s  decode 6.62 t/s
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is a classic problem, similar to the merge step in merge sort.
+
+Key requirements:
+1. Merge two sorted lists
+2. Time complexity: O(n) where n is the total length of both lists
+3. Include docstring
+4. Include type hints
+
+I should write a clean, well-documented function. Let me think about the implementation:
+
+Approach 1: Using indices to traverse both lists and build a new list.
+- Initialize two pointers i and j at 0
+- Compare elements at i and j, append the smaller one to result, increment that pointer
+- When one list is exhausted, extend the result with the remaining elements of the other list
+- Time: O(n + m) where n and m are lengths of the two lists. This is linear in the total size.
+
+Approach 2: Using heapq.merge (Python 3.5+)
+- This is also O(n) and very Pythonic
+- But the user might want an explicit implementation to understand the algorithm
+- I could provide the manual implementation as the primary answer, and maybe mention heapq.merge as an alternative
+
+I'll provide the manual implementation since it's more educational and doesn't require imports beyond standard library (though heapq is standard library too). Actually, I'll provide the manual implementation as the main answer.
+
+Type hints:
+- Input: List[int] or List[Any]? The problem doesn't specify element type, so I should use a generic type or just List[int] as an example. Better to use TypeVar for generality, or just use List[int] and note it works for comparable types. Actually, for a general merge function, using TypeVar is better.
+
+Wait, the user didn't specify the element type. I'll use `List[int]` as a concrete example but mention it works for any comparable types. Or I can use `Sequence[T]` and `List[T]` with TypeVar. Let me use TypeVar for better practice.
+
+Actually, looking at standard library conventions, `List[int]` is fine if I just provide a concrete example, but TypeVar is more professional. Let me use:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    ...
+```
+
+Wait, if I use TypeVar without bounds, it implies the types should be the same, which is correct for merging two lists of the same type. But actually, the elements just need to be comparable. However, Python's type system doesn't have a "Comparable" bound easily without importing from typing (which doesn't have it directly, though there's `SupportsRichComparison` in typing_extensions or just use `Any`). 
+
+Actually, for simplicity and clarity, I'll just use `List[int]` as the example type, or I can use `List[Any]`. But `List[int]` is more concrete and shows good practice. Hmm, but what if the user wants to merge strings? 
+
+I'll use `List[int]` but add a note that it works for any comparable type. Or better yet, I'll use `List[T]` with `T = TypeVar('T')` and mention that T should be a comparable type. Actually, in modern Python typing, we can just do:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+```
+
+This is fine. The type checker will ensure both lists have the same type parameter.
+
+Implementation:
+
+```python
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+        
+    Returns:
+        A new sorted list containing all elements from list1 and list2.
+        
+    Time Complexity:
+        O(n + m) where n and m are the lengths of the two input lists.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append remaining elements
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I should check if the user wants the function to modify in-place or return a new list. "Merges two sorted lists" usually implies returning a new merged list, but sometimes people want in-place. However, merging two sorted lists in O(n) time typically means creating a new list. If we had to do it in-place without extra space, it would be O(n^2) or require shifting elements. So returning a new list is the standard interpretation.
+
+I should also consider edge cases:
+- Empty lists: handled naturally by the while loop and extends
+- One list empty: handled
+- Duplicates: handled by `<=` (stable merge, keeps order from list1 when equal)
+
+Let me also provide the `heapq.merge` alternative as a bonus, since it's very clean and also O(n). But the user asked for "a Python function", singular, so maybe just provide one good implementation. I'll provide the manual one as the main answer.
+
+Actually, I want to make sure the docstring follows Google or NumPy style? The user didn't specify. I'll use a clear docstring with Args, Returns, and Time Complexity sections.
+
+Let me refine the type hints. Since Python 3.9+, we can use `list` instead of `List`, but `List` from typing is more compatible with older versions. I'll use `List` from typing for broader compatibility, or I can use the built-in `list` if I assume Python 3.9+. I'll stick with `List` from typing to be safe, or mention both. Actually, I'll use `list` since it's 2024 and Python 3.8+ is EOL, 3.9+ is common. But `List` is fine too. I'll use `List` from typing for maximum compatibility.
+
+Wait, I should also consider if the inputs could be tuples or other sequences. The type hint `List` implies mutable sequences. If I want to be more general, I could use `Sequence[T]`, but then the return type would be `List[T]`. That's actually better because it accepts any sequence type. Let me do that:
+
+```python
+from typing import List, Sequence, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: Sequence[T], list2: Sequence[T]) -> List[T]:
+```
+
+This is more flexible. But `Sequence` is an abstract class, and using it in type hints is fine. However, many people just use `List`. I'll stick with `List` for simplicity unless I have a reason not to. Actually, `Sequence` is better because it doesn't require the input to be a list specifically. But the user said "lists", so `List` is appropriate.
+
+Let me write the final response. I'll include:
+1. The function with docstring and type hints
+2. A brief explanation of the time complexity
+3. Maybe a short usage example
+
+Let me double-check the O(n) claim. The while loop runs at most n+m times (where n and m are lengths). The extends are O(k) for the remaining elements. Total is O(n+m). Yes.
+
+One more thing: should I handle the case where the lists are not actually sorted? The problem says they are sorted, so we assume that.
+
+Final check of the code:
+
+```python
+from typing import List
+
+def merge_sorted_lists(list1: List[int], list2: List[int]) -> List[int]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list of integers sorted in non-decreasing order.
+        list2: A list of integers sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[int] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    # Append any remaining elements
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+    
+    return merged
+```
+
+Wait, I used `List[int]` but what if the user wants to merge lists of floats or strings? I should probably make it generic or at least mention it. But the prompt doesn't specify the type. I'll provide a generic version using `TypeVar` to be most useful.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+    
+    This function implements the merge step of merge sort.
+    It runs in linear time relative to the total number of elements.
+    
+    Args:
+        list1: A list sorted in non-decreasing order.
+        list2: A list sorted in non-decreasing order.
+        
+    Returns:
+        A new list containing all elements from both input lists,
+        sorted in non-decreasing order.
+        
+    Time Complexity:
+        O(n + m), where n and m are the lengths of list1 and list2.
+        
+    Space Complexity:
+        O(n + m) for the returned list.
+        
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+    
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
+```
+
+This looks good. I'll present this clearly. I should also mention that the function assumes the input lists are already sorted, which is part of the problem statement.
+
+One final thought: is there any ambiguity about "O(n) time"? Usually n refers to the total number of elements. I should clarify that in the docstring as O(n + m) or O(N) where N is total length. I'll use O(n + m) to be precise.
+
+Actually, I'll write the response now.Here is a clean, generic implementation with full type hints and a docstring. It runs in **O(n + m)** time (linear in the total number of elements) and uses **O(n + m)** extra space for the result.
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    This function implements the merge step of merge sort. It assumes the
+    input lists are already sorted in non-decreasing order.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from ``list1`` and ``list2``,
+        sorted in non-decreasing order.
+
+    Time Complexity:
+        O(n + m), where n is the length of ``list1`` and m is the length of
+        ``list2``.
+
+    Space Complexity:
+        O(n + m) for the returned list.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([], [1, 2, 3])
+        [1, 2, 3]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    # Walk through both lists, always taking the smaller current element.
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from the non-empty list.
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+### Key details
+* **Two-pointer technique:** Each list is traversed at most once, giving the linear time bound.
+* **Stability:** Using `<=` when the elements are equal preserves the relative order of inputs (stable merge).
+* **Generic:** The `TypeVar` allows the function to work with any comparable type (e.g., `int`, `float`, `str`) as long as both lists share the same type `T`.
+
+(1859 words, 3129 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 3129.000
+  TTFT         : 1.062s
+  decode  t/s  : 6.615  <- decode phase only
+  decode time  : 473.015s
+  total  time  : 474.078s
+  total   t/s  : 6.600  <- incl. prefill latency
+  PIPELINE     : TTFT=1.062s → 3129 tok → decode 473.015s (6.62 t/s) → total 474.078s (6.60 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   618 tok  ttft 1.130s  decode 6.52 t/s
+
+*   Train A (Chicago): Speed = 60 mph.
+    *   Train B (NYC): Speed = 80 mph.
+    *   Distance between them: 800 miles.
+    *   Goal: Find the time ($t$) when they meet.
+
+    *   Since they are moving toward each other, their speeds add up (relative speed).
+    *   Relative Speed = Speed of Train A + Speed of Train B.
+    *   Relative Speed = $60\text{ mph} + 80\text{ mph} = 140\text{ mph}$.
+
+    *   $\text{Distance} = \text{Relative Speed} \times \text{Time}$
+    *   $800\text{ miles} = 140\text{ mph} \times t$
+
+    *   $t = 800 / 140$
+    *   Simplify the fraction: $800 / 140 = 80 / 14 = 40 / 7$.
+
+    *   $40 / 7 \approx 5.714$ hours.
+    *   Convert the decimal part to minutes: $0.714 \times 60 \approx 42.86$ minutes.
+    *   Convert the decimal part of the minutes to seconds: $0.86 \times 60 \approx 51.4$ seconds.
+
+    *   Step 1: Identify speeds and distance.
+    *   Step 2: Calculate combined speed.
+    *   Step 3: Divide distance by speed.
+    *   Step 4: Provide the final answer in hours/minutes.To find when the two trains meet, you need to calculate their **combined speed** and divide the **total distance** by that speed.
+
+### Step-by-Step Calculation:
+
+**1. Identify the variables:**
+*   Distance between the trains: **800 miles**
+*   Speed of Train A (Chicago): **60 mph**
+*   Speed of Train B (NYC): **80 mph**
+
+**2. Calculate the combined speed:**
+Since the trains are moving toward each other, you add their speeds together to find out how much distance they cover per hour.
+*   $60\text{ mph} + 80\text{ mph} = \mathbf{140\text{ mph}}$
+
+**3. Calculate the time:**
+Divide the total distance by the combined speed to find the number of hours they travel before meeting.
+*   $800\text{ miles} \div 140\text{ mph} = \frac{80}{14} \text{ hours}$
+*   $\mathbf{t \approx 5.71\text{ hours}}$ (or exactly **$5\frac{5}{7}$ hours**)
+
+---
+
+### Final Result:
+They will meet after approximately **5 hours and 43 minutes**.
+
+(314 words, 618 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 618.000
+  TTFT         : 1.130s
+  decode  t/s  : 6.523  <- decode phase only
+  decode time  : 94.738s
+  total  time  : 95.868s
+  total   t/s  : 6.446  <- incl. prefill latency
+  PIPELINE     : TTFT=1.130s → 618 tok → decode 94.738s (6.52 t/s) → total 95.868s (6.45 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1645 tok  ttft 1.479s  decode 6.48 t/s
+
+*   Output format: Valid JSON only (no markdown fences).
+    *   Keys required:
+        *   `conference`: string.
+        *   `days`: array of 3 objects.
+            *   Each day object needs:
+                *   `date`: string.
+                *   `theme`: string.
+                *   `sessions`: array of 2 objects.
+                    *   Each session object needs:
+                        *   `title`: string.
+                        *   `speaker`: string.
+                        *   `start`: string.
+                        *   `end`: string.
+                        *   `tags`: array of strings.
+        *   `sponsors`: array of 3 strings.
+
+    *   Conference Name: "AI Horizon Summit 2024"
+    *   Day 1:
+        *   Date: "2024-10-15"
+        *   Theme: "Foundations of LLMs"
+        *   Session 1: "The Architecture of Transformers", Dr. Aris Thorne, "09:00", "10:30", ["LLM", "Architecture", "Deep Learning"]
+        *   Session 2: "Fine-tuning for Enterprise", Sarah Jenkins, "11:00", "12:30", ["Fine-tuning", "Enterprise", "NLP"]
+    *   Day 2:
+        *   Date: "2024-10-16"
+        *   Theme: "AGI and Beyond"
+        *   Session 1: "Towards General Intelligence", Prof. Elena Vance, "09:00", "10:30", ["AGI", "Cognitive Science", "Research"]
+        *   Session 2: "Ethics of Autonomous Systems", Marcus Thorne, "11:00", "12:30", ["Ethics", "Robotics", "Safety"]
+    *   Day 3:
+        *   Date: "2024-10-17"
+        *   Theme: "Scaling and Deployment"
+        *   Session 1: "Hardware Acceleration", Leo Zhang, "09:00", "10:30", ["Hardware", "GPU", "Optimization"]
+        *   Session 2: "Scaling Laws in Practice", Dr. Maya Sterling, "11:00", "12:30", ["Scaling", "Performance", "Infrastructure"]
+    *   Sponsors: ["TechNova", "CloudScale", "DataMind"]
+
+    ```json
+    {
+      "conference": "AI Horizon Summit 2024",
+      "days": [
+        {
+          "date": "2024-10-15",
+          "theme": "Foundations of LLMs",
+          "sessions": [
+            {
+              "title": "The Architecture of Transformers",
+              "speaker": "Dr. Aris Thorne",
+              "start": "09:00",
+              "end": "10:30",
+              "tags": ["LLM", "Architecture", "Deep Learning"]
+            },
+            {
+              "title": "Fine-tuning for Enterprise",
+              "speaker": "Sarah Jenkins",
+              "start": "11:00",
+              "end": "12:30",
+              "tags": ["Fine-tuning", "Enterprise", "NLP"]
+            }
+          ]
+        },
+        {
+          "date": "2024-10-16",
+          "theme": "AGI and Beyond",
+          "sessions": [
+            {
+              "title": "Towards General Intelligence",
+              "speaker": "Prof. Elena Vance",
+              "start": "09:00",
+              "end": "10:30",
+              "tags": ["AGI", "Cognitive Science", "Research"]
+            },
+            {
+              "title": "Ethics of Autonomous Systems",
+              "speaker": "Marcus Thorne",
+              "start": "11:00",
+              "end": "12:30",
+              "tags": ["Ethics", "Robotics", "Safety"]
+            }
+          ]
+        },
+        {
+          "date": "2024-10-17",
+          "theme": "Scaling and Deployment",
+          "sessions": [
+            {
+              "title": "Hardware Acceleration",
+              "speaker": "Leo Zhang",
+              "start": "09:00",
+              "end": "10:30",
+              "tags": ["Hardware", "GPU", "Optimization"]
+            },
+            {
+              "title": "Scaling Laws in Practice",
+              "speaker": "Dr. Maya Sterling",
+              "start": "11:00",
+              "end": "12:30",
+              "tags": ["Scaling", "Performance", "Infrastructure"]
+            }
+          ]
+        }
+      ],
+      "sponsors": ["TechNova", "CloudScale", "DataMind"]
+    }
+    ```
+
+    *   Valid JSON? Yes.
+    *   No markdown fences? Yes.
+    *   `conference` string? Yes.
+    *   `days` array of 3? Yes.
+    *   Each day has `date`, `theme`, `sessions` (array of 2)? Yes.
+    *   Each session has `title`, `speaker`, `start`, `end`, `tags` (array of strings)? Yes.
+    *   `sponsors` array of 3 strings? Yes.{"conference": "AI Horizon Summit 2024", "days": [{"date": "2024-10-15", "theme": "Foundations of LLMs", "sessions": [{"title": "The Architecture of Transformers", "speaker": "Dr. Aris Thorne", "start": "09:00", "end": "10:30", "tags": ["LLM", "Architecture", "Deep Learning"]}, {"title": "Fine-tuning for Enterprise", "speaker": "Sarah Jenkins", "start": "11:00", "end": "12:30", "tags": ["Fine-tuning", "Enterprise", "NLP"]}]}, {"date": "2024-10-16", "theme": "AGI and Beyond", "sessions": [{"title": "Towards General Intelligence", "speaker": "Prof. Elena Vance", "start": "09:00", "end": "10:30", "tags": ["AGI", "Cognitive Science", "Research"]}, {"title": "Ethics of Autonomous Systems", "speaker": "Marcus Thorne", "start": "11:00", "end": "12:30", "tags": ["Ethics", "Robotics", "Safety"]}]}, {"date": "2024-10-17", "theme": "Scaling and Deployment", "sessions": [{"title": "Hardware Acceleration", "speaker": "Leo Zhang", "start": "09:00", "end": "10:30", "tags": ["Hardware", "GPU", "Optimization"]}, {"title": "Scaling Laws in Practice", "speaker": "Dr. Maya Sterling", "start": "11:00", "end": "12:30", "tags": ["Scaling", "Performance", "Infrastructure"]}]}, "sponsors": ["TechNova", "CloudScale", "DataMind"]}
+
+(531 words, 1645 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 1645.000
+  TTFT         : 1.479s
+  decode  t/s  : 6.477  <- decode phase only
+  decode time  : 253.965s
+  total  time  : 255.444s
+  total   t/s  : 6.440  <- incl. prefill latency
+  PIPELINE     : TTFT=1.479s → 1645 tok → decode 253.965s (6.48 t/s) → total 255.444s (6.44 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_M TTFT=1.129000s tokens=1509.250000 decode_s=230.131000s decode_tps=6.535750 total_s=231.260250s total_tps=6.489750 runs_ok=4 status=ok

@@ -1,0 +1,586 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1111 tok  ttft 0.883s  decode 6.27 t/s
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - User wants an explanation of quantum computing
+   - Constraint: Exactly 3 paragraphs
+   - Need to cover key concepts: basics, qubits/superposition/entanglement, and implications/challenges
+
+2.  **Identify Key Concepts for 3 Paragraphs:**
+   - Paragraph 1: Classical vs quantum computing, introduction to qubits, superposition
+   - Paragraph 2: Entanglement, interference, how quantum gates/algorithms work
+   - Paragraph 3: Current state, applications, challenges (decoherence, error correction), future outlook
+
+3.  **Draft - Paragraph 1:**
+   Classical computers process information using bits that are either 0 or 1. Quantum computers, however, use quantum bits, or qubits, which can exist in a state of 0, 1, or both simultaneously thanks to a principle called superposition. This allows a system of n qubits to represent 2^n states at once, providing an exponential increase in computational capacity for certain types of problems. While classical computers perform operations sequentially or in parallel using deterministic logic, quantum computers leverage the probabilistic nature of quantum mechanics to explore many possibilities at the same time.
+
+   Check length/flow: Good. ~5 sentences.
+
+4.  **Draft - Paragraph 2:**
+   The second key quantum phenomenon is entanglement, where qubits become correlated in such a way that the state of one instantly influences the state of another, regardless of distance. When combined with superposition, entanglement enables quantum algorithms to process complex correlations that would be infeasible for classical systems. Quantum logic gates manipulate qubits through carefully timed pulses of microwave or laser radiation, steering them toward states that amplify correct answers through constructive interference while canceling out incorrect ones through destructive interference. This framework underpins algorithms like Shor’s factorization and Grover’s search, which can solve specific problems dramatically faster than the best known classical algorithms.
+
+   Check: Good. Covers entanglement, algorithms, interference.
+
+5.  **Draft - Paragraph 3:**
+   Despite these theoretical advantages, building practical quantum computers faces major engineering hurdles. Qubits are extremely fragile; interactions with heat, electromagnetic noise, or even slight vibrations can cause decoherence, destroying the quantum state. Maintaining quantum coherence requires temperatures near absolute zero and sophisticated error-correction schemes, such as topological qubits or logical qubits built from many physical ones. Companies and governments worldwide are investing heavily in quantum research, aiming for "fault-tolerant" systems that can tackle real-world challenges in cryptography, materials science, drug discovery, and optimization. While we are still in the noisy intermediate-scale quantum (NISQ) era, the trajectory suggests that quantum computing will eventually complement–and in some cases transform–classical computing across a wide range of fields.
+
+   Check: Good. Covers challenges, current state, applications, future.
+
+6.  **Review against constraints:**
+   - 3 paragraphs? Yes.
+   - Explains quantum computing? Yes.
+   - No extra paragraphs, no lists, no markdown (unless allowed, but better to keep plain text as per typical instruction, but I can use plain text or minimal formatting. I'll output as plain text with line breaks separating paragraphs).
+
+   All good. I'll output exactly that.✅
+Classical computers process information using bits that are either 0 or 1. Quantum computers, however, use quantum bits, or qubits, which can exist in a state of 0, 1, or both simultaneously thanks to a principle called superposition. This allows a system of n qubits to represent 2^n states at once, providing an exponential increase in computational capacity for certain types of problems. While classical computers perform operations sequentially or in parallel using deterministic logic, quantum computers leverage the probabilistic nature of quantum mechanics to explore many possibilities at the same time.
+
+The second key quantum phenomenon is entanglement, where qubits become correlated in such a way that the state of one instantly influences the state of another, regardless of distance. When combined with superposition, entanglement enables quantum algorithms to process complex correlations that would be infeasible for classical systems. Quantum logic gates manipulate qubits through carefully timed pulses of microwave or laser radiation, steering them toward states that amplify correct answers through constructive interference while canceling out incorrect ones through destructive interference. This framework underpins algorithms like Shor’s factorization and Grover’s search, which can solve specific problems dramatically faster than the best known classical algorithms.
+
+Despite these theoretical advantages, building practical quantum computers faces major engineering hurdles. Qubits are extremely fragile; interactions with heat, electromagnetic noise, or even slight vibrations can cause decoherence, destroying the quantum state. Maintaining quantum coherence requires temperatures near absolute zero and sophisticated error-correction schemes, such as topological qubits or logical qubits built from many physical ones. Companies and governments worldwide are investing heavily in quantum research, aiming for "fault-tolerant" systems that can tackle real-world challenges in cryptography, materials science, drug discovery, and optimization. While we are still in the noisy intermediate-scale quantum (NISQ) era, the trajectory suggests that quantum computing will eventually complement–and in some cases transform–classical computing across a wide range of fields.
+
+(782 words, 1111 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 1/1
+  tokens/run   : 1111.000
+  TTFT         : 0.883s
+  decode  t/s  : 6.266  <- decode phase only
+  decode time  : 177.308s
+  total  time  : 178.191s
+  total   t/s  : 6.235  <- incl. prefill latency
+  PIPELINE     : TTFT=0.883s → 1111 tok → decode 177.308s (6.27 t/s) → total 178.191s (6.23 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1851 tok  ttft 1.082s  decode 5.90 t/s
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - Write a Python function
+   - Merges two sorted lists
+   - O(n) time complexity
+   - Include docstring
+   - Include type hints
+
+2.  **Identify Key Requirements:**
+   - Function name: something descriptive like `merge_sorted_lists`
+   - Input: two sorted lists
+   - Output: merged sorted list
+   - Time complexity: O(n) where n is total length of both lists
+   - Docstring: explain purpose, params, returns, maybe complexity
+   - Type hints: use `List` or better `Sequence`/`Iterable`, but standard is `list[int]` or generic. I'll use generic type `T` or just `int` for simplicity, but better to show generic approach. I'll use `TypeVar` or just `int` with comments. Actually, Python's `typing` supports `List[int]`. I'll do generic with `TypeVar` to be proper, or just use `int` and mention it works for any comparable type. I'll stick to `int` for simplicity but note it's generic, or use `Generic[T]`). Let's use `int` for the example, but add a note, or better use `TypeVar` for a truly generic solution. I'll do `T` via `TypeVar`.
+   - O(n) time: standard merge algorithm using two pointers.
+
+3.  **Design the Algorithm:**
+   - Initialize empty result list
+   - Use two indices i, j starting at 0
+   - Compare list1[i] and list2[j], append smaller, increment respective index
+   - When one list exhausted, extend result with remaining of the other
+   - This is O(n+m) which is O(n) where n = len(list1)+len(list2)
+
+4.  **Draft the Code:**
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T', bound='SupportsRichComparison')  # or just use comparable
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1 (List[T]): The first sorted list.
+        list2 (List[T]): The second sorted list.
+
+    Returns:
+        List[T]: A new list containing all elements from both input lists, sorted.
+
+    Time Complexity:
+        O(n + m) where n = len(list1) and m = len(list2), which simplifies to O(n).
+    """
+    merged = []
+    i, j = 0, 0
+    len1, len2 = len(list1), len(list2)
+
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append remaining elements
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+```
+
+Wait, `TypeVar` with `bound` needs `SupportsRichComparison` or I can just not bound it and rely on `<=` working. In practice, Python will raise TypeError if comparison fails. I'll just use `T` without strict bound, or use `int`. Actually, standard practice: `T = TypeVar('T')` and assume comparable. Or just use `int`. I'll keep it generic but simple: `T = TypeVar('T')`. Many examples just use `int`. I'll use `int` for clarity, or add a comment. Let's just use `int` to keep it clean, or use `Sequence[int]`. The prompt says "two sorted lists", doesn't specify type. I'll use `int` but mention it works for any comparable type, or use `Generic[T]`. I'll do `T = TypeVar('T')` and type hints `list[T]`. That's fine.
+
+Let's refine:
+
+```python
+from typing import TypeVar, List
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1 (List[T]): The first sorted list.
+        list2 (List[T]): The second sorted list.
+
+    Returns:
+        List[T]: A merged sorted list containing all elements from both inputs.
+
+    Time Complexity:
+        O(n + m) where n = len(list1), m = len(list2). Linear with respect to total input size.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged: List[T] = []
+    i, j = 0, 0
+    len1, len2 = len(list1), len(list2)
+
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Add any remaining elements from either list
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+Wait, `merged.extend(list2[j:])` will just extend with empty list if j >= len2, so it's fine without the if checks. But keeping if checks is slightly more explicit, though extend with slice is safe. I'll keep the if checks for clarity, or just use extend unconditionally - both are O(k) where k is remaining, total still O(n). I'll just use unconditional extend for brevity, or keep ifs. I'll keep ifs as it's clearer for complexity analysis, but actually extend with slice is fine. I'll just do the standard while + two extends after.
+
+Check type hints: Python 3.9+ allows `list[T]` directly, but `List[T]` from typing works everywhere. I'll use `from typing import List, TypeVar`.
+
+Docstring: includes summary, args, returns, complexity, example.
+
+Time complexity: O(n+m) linear.
+
+Everything looks solid. I'll produce the final answer.✅
+Here's a clean, production-ready Python function that merges two sorted lists in linear time, with full type hints and documentation:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')  # Generic type; elements must support comparison with <=
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        list1 (List[T]): The first sorted list.
+        list2 (List[T]): The second sorted list.
+
+    Returns:
+        List[T]: A new list containing all elements from both inputs, sorted in ascending order.
+
+    Time Complexity:
+        O(n + m) where n = len(list1) and m = len(list2). 
+        This is linear with respect to the total number of elements.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged: List[T] = []
+    i, j = 0, 0
+    len1, len2 = len(list1), len(list2)
+
+    # Standard two-pointer merge
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements (only one of these will add items)
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+```
+
+**Key points:**
+- **O(n) time**: Each element is visited exactly once across both lists.
+- **O(n) space**: A new list is returned; the inputs are not modified.
+- **Generic**: Works with any comparable type (`int`, `float`, `str`, etc.) via `TypeVar`.
+- **Docstring**: Includes purpose, parameter/return descriptions, complexity, and a doctest example.
+
+(992 words, 1851 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 1/1
+  tokens/run   : 1851.000
+  TTFT         : 1.082s
+  decode  t/s  : 5.904  <- decode phase only
+  decode time  : 313.531s
+  total  time  : 314.614s
+  total   t/s  : 5.883  <- incl. prefill latency
+  PIPELINE     : TTFT=1.082s → 1851 tok → decode 313.531s (5.90 t/s) → total 314.614s (5.88 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1074 tok  ttft 1.148s  decode 5.60 t/s
+
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - Train 1 leaves Chicago at 60 mph
+   - Train 2 leaves NYC at 80 mph
+   - They are 800 miles apart (initially)
+   - Question: When do they meet?
+
+2.  **Identify Key Physics/Math Concepts:**
+   - Relative speed when two objects move toward each other
+   - Distance = speed × time
+   - Total distance covered when they meet = initial distance between them
+   - Time = distance / relative speed
+
+3.  **Check for Missing/Ambiguous Information:**
+   - Directions: Are they moving toward each other? The problem says "800mi apart" but doesn't explicitly state direction. Standard interpretation: one leaves Chicago, one leaves NYC, and these cities are typically ~800 miles apart, and they're heading toward each other. I'll assume they're moving toward each other.
+   - Departure times: Does one leave later? Problem says "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" It implies they leave at the same time, or at least we're calculating from when the second one leaves, or maybe they leave simultaneously. I'll assume simultaneous departure unless stated otherwise.
+   - Route: Chicago to NYC is roughly the direction, but not exactly straight line, but we'll take the 800mi as the distance between their starting points along the track.
+
+4.  **Formulate Solution:**
+   - Relative speed = 60 mph + 80 mph = 140 mph (since approaching each other)
+   - Total distance = 800 miles
+   - Time to meet = 800 miles / 140 mph = 80/14 = 40/7 ≈ 5.714 hours
+   - Convert to hours/minutes: 5 hours + 0.714*60 ≈ 5 hours 42.86 minutes ≈ 5 hours 43 minutes
+   - If they leave at the same time, they meet ~5 hours 43 minutes after departure.
+
+   I should also note the assumption that they're traveling toward each other and depart simultaneously. I'll state that clearly.
+
+5.  **Draft Response (step-by-step):**
+   - Step 1: Clarify assumptions (heading toward each other, simultaneous departure, 800 mi initial distance)
+   - Step 2: Calculate combined/speed relative speed
+   - Step 3: Divide total distance by relative speed
+   - Step 4: Convert decimal hours to hours/minutes
+   - Step 5: State final answer with context
+
+   Let's verify math: 800 / 140 = 5.7142857... hours. 0.7142857 * 60 = 42.857 minutes. So ~5 hours 43 minutes. Correct.
+
+   I'll structure it clearly. I should also mention that if they don't start at the same time or aren't heading directly toward each other, the answer would differ, but based on the standard phrasing, this is the solution.
+
+   All steps look solid. I'll output the response.✅
+Here's the step-by-step solution, assuming the two trains are traveling toward each other on the same route and depart at the same time:
+
+**Step 1: Identify the given values**
+- Speed of train from Chicago: 60 mph
+- Speed of train from NYC: 80 mph
+- Initial distance between them: 800 miles
+
+**Step 2: Determine the relative speed**
+When two objects move toward each other, their relative speed is the sum of their individual speeds:
+\[
+60 \text{ mph} + 80 \text{ mph} = 140 \text{ mph}
+\]
+
+**Step 3: Calculate the time to meet**
+Time = Distance ÷ Relative Speed
+\[
+\text{Time} = \frac{800 \text{ miles}}{140 \text{ mph}} = \frac{80}{14} = \frac{40}{7} \approx 5.714 \text{ hours}
+\]
+
+**Step 4: Convert to hours and minutes**
+- Whole hours: 5 hours
+- Decimal part to minutes: \(0.714 \times 60 \approx 42.86\) minutes
+- So, approximately **5 hours and 43 minutes** after departure.
+
+**Step 5: Final answer**
+If both trains leave their respective cities at the same time and head directly toward each other, they will meet about **5 hours and 43 minutes** after they start. 
+
+*(Note: This assumes they're traveling on the same corridor toward each other and start simultaneously. If departure times differ or they're not heading directly toward one another, the calculation would need those details.)*
+
+(647 words, 1074 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 1/1
+  tokens/run   : 1074.000
+  TTFT         : 1.148s
+  decode  t/s  : 5.605  <- decode phase only
+  decode time  : 191.620s
+  total  time  : 192.769s
+  total   t/s  : 5.571  <- incl. prefill latency
+  PIPELINE     : TTFT=1.148s → 1074 tok → decode 191.620s (5.60 t/s) → total 192.769s (5.57 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1408 tok  ttft 1.535s  decode 5.68 t/s
+
+Here's a thinking process:
+
+1.  **Analyze User Request:**
+   - Return only valid JSON
+   - No markdown fences
+   - Object with specific structure:
+     - `conference`: string
+     - `days`: array of 3 objects, each with:
+       - `date`: string
+       - `theme`: string
+       - `sessions`: array of 2 objects, each with:
+         - `title`: string
+         - `speaker`: string
+         - `start`: string
+         - `end`: string
+         - `tags`: array of strings
+     - `sponsors`: array of 3 strings
+   - Use plausible fictional values
+
+2.  **Structure Planning:**
+   - I need to generate JSON exactly matching this schema.
+   - No markdown formatting, just raw JSON.
+   - I'll construct it step by step.
+
+   Let's draft:
+   ```json
+   {
+     "conference": "Tech Innovators Summit 2025",
+     "days": [
+       {
+         "date": "2025-03-10",
+         "theme": "Artificial Intelligence & Ethics",
+         "sessions": [
+           {
+             "title": "The Future of Generative AI",
+             "speaker": "Dr. Elena Rostova",
+             "start": "09:00",
+             "end": "10:30",
+             "tags": ["AI", "Machine Learning", "Ethics"]
+           },
+           {
+             "title": "AI Safety in Production",
+             "speaker": "Marcus Chen",
+             "start": "11:00",
+             "end": "12:00",
+             "tags": ["AI", "DevOps", "Security"]
+           }
+         ]
+       },
+       {
+         "date": "2025-03-11",
+         "theme": "Cloud-Native Architecture",
+         "sessions": [
+           {
+             "title": "Kubernetes at Scale",
+             "speaker": "Sarah Jenkins",
+             "start": "09:00",
+             "end": "10:30",
+             "tags": ["Kubernetes", "Cloud", "DevOps"]
+           },
+           {
+             "title": "Serverless Observability",
+             "speaker": "Tomás Alvarez",
+             "start": "11:00",
+             "end": "12:00",
+             "tags": ["Serverless", "Observability", "Cloud"]
+           }
+         ]
+       },
+       {
+         "date": "2025-03-12",
+         "theme": "Quantum Computing Frontiers",
+         "sessions": [
+           {
+             "title": "Quantum Algorithms for Developers",
+             "speaker": "Prof. Anika Singh",
+             "start": "09:00",
+             "end": "10:30",
+             "tags": ["Quantum", "Algorithms", "Programming"]
+           },
+           {
+             "title": "Post-Quantum Cryptography",
+             "speaker": "Dr. Liam O'Connor",
+             "start": "11:00",
+             "end": "12:00",
+             "tags": ["Cryptography", "Security", "Quantum"]
+           }
+         ]
+       }
+     ],
+     "sponsors": ["NovaTech", "CloudStream", "QuantumLeap"]
+   }
+   ```
+
+3.  **Validation:**
+   - Check against schema:
+     - `conference`: string ✓
+     - `days`: array of 3 objects ✓
+       - Each has `date` (string), `theme` (string), `sessions` (array of 2) ✓
+         - Each session has `title`, `speaker`, `start`, `end` (strings), `tags` (array of strings) ✓
+     - `sponsors`: array of 3 strings ✓
+   - No markdown fences ✓
+   - Plausible fictional values ✓
+
+   Everything looks solid. I'll output just the JSON.✅
+{
+  "conference": "Tech Innovators Summit 2025",
+  "days": [
+    {
+      "date": "2025-03-10",
+      "theme": "Artificial Intelligence & Ethics",
+      "sessions": [
+        {
+          "title": "The Future of Generative AI",
+          "speaker": "Dr. Elena Rostova",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["AI", "Machine Learning", "Ethics"]
+        },
+        {
+          "title": "AI Safety in Production",
+          "speaker": "Marcus Chen",
+          "start": "11:00",
+          "end": "12:00",
+          "tags": ["AI", "DevOps", "Security"]
+        }
+      ]
+    },
+    {
+      "date": "2025-03-11",
+      "theme": "Cloud-Native Architecture",
+      "sessions": [
+        {
+          "title": "Kubernetes at Scale",
+          "speaker": "Sarah Jenkins",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["Kubernetes", "Cloud", "DevOps"]
+        },
+        {
+          "title": "Serverless Observability",
+          "speaker": "Tomás Alvarez",
+          "start": "11:00",
+          "end": "12:00",
+          "tags": ["Serverless", "Observability", "Cloud"]
+        }
+      ]
+    },
+    {
+      "date": "2025-03-12",
+      "theme": "Quantum Computing Frontiers",
+      "sessions": [
+        {
+          "title": "Quantum Algorithms for Developers",
+          "speaker": "Prof. Anika Singh",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["Quantum", "Algorithms", "Programming"]
+        },
+        {
+          "title": "Post-Quantum Cryptography",
+          "speaker": "Dr. Liam O'Connor",
+          "start": "11:00",
+          "end": "12:00",
+          "tags": ["Cryptography", "Security", "Quantum"]
+        }
+      ]
+    }
+  ],
+  "sponsors": ["NovaTech", "CloudStream", "QuantumLeap"]
+}
+
+(484 words, 1408 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M
+  runs         : 1/1
+  tokens/run   : 1408.000
+  TTFT         : 1.535s
+  decode  t/s  : 5.676  <- decode phase only
+  decode time  : 248.077s
+  total  time  : 249.612s
+  total   t/s  : 5.641  <- incl. prefill latency
+  PIPELINE     : TTFT=1.535s → 1408 tok → decode 248.077s (5.68 t/s) → total 249.612s (5.64 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q5_K_M TTFT=1.162000s tokens=1361.000000 decode_s=232.634000s decode_tps=5.862750 total_s=233.796500s total_tps=5.832500 runs_ok=4 status=ok

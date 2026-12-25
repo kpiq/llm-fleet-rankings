@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261225-123813
+### instance:   Muse-Glimmer-1.5-30B-INT4-Q4_K
+### env file:   ./Muse-Glimmer-1.5-30B-INT4-Q4_K.env
+### model:      Muse-Glimmer-1.5-30B-INT4-Q4_K
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.17.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-25 13:07:56
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'Muse-Glimmer-1.5-30B-INT4-Q4_K'
+###   # Added 2026-12-23 from ocak inspect (v0.16.0). local-user:ocak 0664.
+###   OCAK_MODEL=Muse-Glimmer-1.5-30B-INT4-Q4_K
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=Muse-Glimmer-1.5-30B-INT4-Q4_K samples=1712 gt_cur_mean=1294MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1297MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=18.8W pkg_temp_max=84.0C
+# SWEEP-SUMMARY instance=Muse-Glimmer-1.5-30B-INT4-Q4_K TTFT=3.736750s tokens=1266.000000 decode_s=460.138000s decode_tps=2.749000 total_s=463.874750s total_tps=2.726250 runs_ok=4 status=ok

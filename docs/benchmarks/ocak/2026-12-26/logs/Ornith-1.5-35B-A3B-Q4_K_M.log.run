@@ -1,0 +1,462 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   561 tok  ttft 0.733s  decode 9.85 t/s
+
+The user wants me to explain quantum computing in exactly 3 paragraphs. This is a straightforward educational request. Let me think about what the key concepts are that I should cover:
+
+1. What quantum computing is at its core - qubits, superposition, and how it differs from classical computing
+2. Key quantum phenomena - superposition, entanglement, interference
+3. Applications and why it matters - what problems it can solve that classical computers can't
+
+Let me write three clear, well-structured paragraphs that build on each other. I should keep it accessible but accurate. Let me aim for clarity without being overly technical, but still conveying the real substance.
+
+Paragraph 1: The basics - what makes quantum computing different, qubits vs bits, superposition
+Paragraph 2: The quantum phenomena that power it - superposition, entanglement, interference
+Paragraph 3: Applications and significance - what it's good for, current state
+
+Let me write this concisely and accurately.
+Quantum computing is a fundamentally different approach to processing information that leverages the principles of quantum mechanics. Classical computers store data as bits, which exist in one of two states—0 or 1. Quantum computers, by contrast, use quantum bits or "qubits," which can exist in a state of 0, 1, or both simultaneously through a phenomenon called superposition. This allows a quantum computer to represent and manipulate a vast number of possibilities at once, giving it the potential to solve certain problems far more efficiently than even the most powerful classical supercomputers.
+
+Several quantum phenomena make this possible. Beyond superposition, qubits can become "entangled," meaning the state of one qubit is directly correlated with another, no matter the distance between them. This entanglement lets quantum systems encode complex relationships between pieces of information. Additionally, quantum algorithms exploit "interference," a process where the probabilities of incorrect answers cancel out while correct answers are amplified, guiding the computation toward the right solution. Together, these properties allow quantum computers to explore enormous solution spaces in ways classical machines simply cannot.
+
+Quantum computing holds particular promise for problems that are intractable for classical computers. Potential applications include simulating molecules and chemical reactions for drug discovery and materials science, optimizing complex logistics and financial models, breaking certain encryption schemes (which has spurred the development of "quantum-safe" cryptography), and accelerating aspects of artificial intelligence. However, quantum computers remain largely experimental: qubits are fragile and prone to errors from environmental interference, requiring extreme conditions like near-absolute-zero temperatures. Overcoming these challenges through error correction and scaling is one of the biggest hurdles in the field today, but steady progress suggests quantum computing could become a practical tool in the coming decades.
+
+(435 words, 561 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 561.000
+  TTFT         : 0.733s
+  decode  t/s  : 9.851  <- decode phase only
+  decode time  : 56.946s
+  total  time  : 57.679s
+  total   t/s  : 9.726  <- incl. prefill latency
+  PIPELINE     : TTFT=0.733s → 561 tok → decode 56.946s (9.85 t/s) → total 57.679s (9.73 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1278 tok  ttft 0.914s  decode 10.19 t/s
+
+The user wants a Python function that merges two sorted lists in O(n) time. This is the classic merge step from merge sort. Let me write a clean, well-documented function with type hints.
+
+Let me think about the requirements:
+1. Merge two sorted lists
+2. O(n) time complexity (where n is the total number of elements)
+3. Include a docstring
+4. Include type hints
+
+The standard approach uses two pointers, one for each list. We compare the elements at each pointer and append the smaller one to the result, advancing that pointer. This gives O(n) time where n = len(list1) + len(list2).
+
+Let me write this:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the input lists in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order.
+
+    Time Complexity:
+        O(n), where n is the total number of elements (len(list1) + len(list2)).
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from either list.
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+This is a solid implementation. Let me consider whether I should add examples in the docstring. Adding doctest-style examples can be helpful. Let me add a couple.
+
+Actually, let me think about whether to use `List` from typing or the built-in `list`. For Python 3.9+, you can use `list[T]` directly. But `typing.List` is more broadly compatible. I'll use `typing.List` for compatibility but mention the alternative. Actually, let me just use the modern approach but keep it clean. I'll go with `typing.List` since it's widely understood and works across versions.
+
+Let me add examples to make it more useful. I'll include a doctest example.
+
+Let me finalize. I think the implementation is good. Let me add a brief explanation of the approach and complexity after the code, since that's helpful context.
+
+I should keep the response focused and not overly verbose. The code with a good docstring is the main deliverable. I'll add a short note about how it works and maybe a usage example.
+Here's a clean implementation using the two-pointer technique:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a single sorted list.
+
+    Uses a two-pointer technique to combine the inputs in linear time.
+    Both input lists must be sorted in ascending order.
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from both inputs, sorted in
+        ascending order. The original lists are not modified.
+
+    Time Complexity:
+        O(n), where n = len(list1) + len(list2).
+    Space Complexity:
+        O(n) for the output list.
+
+    Examples:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+        >>> merge_sorted_lists([1, 2, 3], [])
+        [1, 2, 3]
+        >>> merge_sorted_lists([], [0])
+        [0]
+    """
+    merged: List[T] = []
+    i = j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Copy any remaining elements (only one of these runs per call).
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+**How it works:**
+- Two pointers (`i` and `j`) start at the beginning of each list.
+- At each step, the smaller of the two current elements is appended to `merged`, and that pointer advances.
+- Once one list is exhausted, the rest of the other list is appended directly (it's already sorted).
+
+**Notes:**
+- The `<=` comparison keeps the merge **stable** (equal elements preserve their original order).
+- `T = TypeVar("T")` makes the function generic, so it works with any comparable type (ints, strings, custom objects with `__lt__`, etc.).
+- If you're on Python 3.9+, you can drop the `typing` import and use `list[T]` directly.
+
+**Usage:**
+
+```python
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  # [1, 2, 3, 4, 5, 6]
+print(merge_sorted_lists(["a", "c"], ["b", "d"]))  # ['a', 'b', 'c', 'd']
+```
+
+(704 words, 1278 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 1278.000
+  TTFT         : 0.914s
+  decode  t/s  : 10.185  <- decode phase only
+  decode time  : 125.477s
+  total  time  : 126.391s
+  total   t/s  : 10.111  <- incl. prefill latency
+  PIPELINE     : TTFT=0.914s → 1278 tok → decode 125.477s (10.19 t/s) → total 126.391s (10.11 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1247 tok  ttft 1.011s  decode 9.63 t/s
+
+Let me think about this problem carefully.
+
+We have two trains:
+- Train A leaves Chicago at 60 mph
+- Train B leaves NYC at 80 mph
+
+The question asks: "when do they meet 800mi apart?"
+
+This is a bit of a trick/confusing question. Let me parse it.
+
+First, the distance between Chicago and NYC is about 790-800 miles by rail (roughly 800 miles).
+
+Wait, let me think about what "when do they meet 800mi apart" means.
+
+Actually, this seems like a poorly worded or trick question. Let me consider the interpretations:
+
+Interpretation 1: The trains are moving toward each other. They start 800 miles apart (Chicago to NYC distance). When do they meet?
+
+If they're moving toward each other, their combined speed is 60 + 80 = 140 mph.
+Distance = 800 miles.
+Time to meet = 800 / 140 = 5.71 hours ≈ 5 hours 43 minutes.
+
+Interpretation 2: The question is asking when they are 800 miles apart, which would be at the start (if they start 800 miles apart) or... this doesn't quite make sense.
+
+Actually, the phrasing "when do they meet 800mi apart" is contradictory. If they "meet," they're at the same point (0 miles apart). If they're "800mi apart," they haven't met.
+
+Let me reconsider. The most sensible interpretation is that the trains start 800 miles apart (Chicago to NYC) and travel toward each other. The question is when they meet.
+
+Time = Distance / Combined speed = 800 / (60+80) = 800/140 = 5.714 hours ≈ 5 hours 43 minutes.
+
+But wait, the question says "when do they meet 800mi apart?" This is genuinely confusing. Let me address the confusion directly.
+
+Actually, I think the question might be a trick. If they start 800 miles apart and move toward each other, they will meet after 800/140 hours. The "800mi apart" describes their initial separation, not their meeting point.
+
+Let me just answer clearly, noting the interpretation.
+
+Actually, let me reconsider the wording once more. "when do they meet 800mi apart?" 
+
+Hmm, maybe it's asking: they start 800 miles apart, when do they meet? The "800mi apart" is the initial condition.
+
+So the answer is 800/140 = 5.71 hours ≈ 5 hours 43 minutes after they leave.
+
+Let me compute: 800/140 = 5.7142857 hours
+0.7142857 × 60 = 42.857 minutes ≈ 43 minutes
+So about 5 hours 43 minutes.
+
+Let me present this step by step as requested.
+
+I should note the ambiguity in the question but give the most sensible interpretation.
+
+Actually, I want to be careful. The question as literally phrased is contradictory ("meet" and "800mi apart" can't both be true at the same time). I'll point this out gently and provide the standard interpretation.
+
+Let me write this out step by step.
+
+Step 1: Understand the setup. Chicago and NYC are about 800 miles apart. The trains move toward each other.
+
+Step 2: Combined closing speed = 60 + 80 = 140 mph.
+
+Step 3: Time = Distance / Speed = 800 / 140 = 5.71 hours.
+
+Step 4: Convert: 5 hours 43 minutes.
+
+I'll also mention the meeting point if useful: Train from Chicago travels 60 × 5.71 = 342.9 miles from Chicago.
+
+Let me be concise but clear.
+## Clarifying the question first
+
+The phrasing is a bit contradictory — if the trains **meet**, they're at the same spot (0 miles apart), not "800 mi apart." So I'll interpret this as the standard version:
+
+> Chicago and NYC are ~800 miles apart. The trains leave at the same time and travel **toward each other**. When do they meet?
+
+## Step by step
+
+**Step 1 — Combined closing speed**
+Since they move toward each other, their distances add up:
+$$60 + 80 = 140 \text{ mph}$$
+
+**Step 2 — Time to close the 800-mile gap**
+$$\text{Time} = \frac{\text{Distance}}{\text{Speed}} = \frac{800}{140} \approx 5.71 \text{ hours}$$
+
+**Step 3 — Convert to hours and minutes**
+$$0.71 \text{ hr} \times 60 \approx 43 \text{ min}$$
+
+## Answer
+
+They meet about **5 hours 43 minutes** after leaving.
+
+At that point, the Chicago train has traveled roughly:
+$$60 \times 5.71 \approx 343 \text{ miles from Chicago}$$
+
+---
+
+💡 **If you actually meant something else** (e.g., they travel in the *same* direction, or you want to know when they're 800 miles apart *again*), let me know and I'll redo it!
+
+(723 words, 1247 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 1247.000
+  TTFT         : 1.011s
+  decode  t/s  : 9.630  <- decode phase only
+  decode time  : 129.490s
+  total  time  : 130.501s
+  total   t/s  : 9.555  <- incl. prefill latency
+  PIPELINE     : TTFT=1.011s → 1247 tok → decode 129.490s (9.63 t/s) → total 130.501s (9.56 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Ornith-1.5-35B-A3B-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   770 tok  ttft 1.463s  decode 10.07 t/s
+
+The user wants me to return valid JSON with a specific structure. Let me parse the requirements:
+
+- 'conference' (string)
+- 'days' (array of 3 objects, each with:
+  - 'date' string
+  - 'theme' string
+  - 'sessions' array of 2 objects with:
+    - 'title' string
+    - 'speaker' string
+    - 'start' string
+    - 'end' string
+    - 'tags' array of strings
+- 'sponsors' (array of 3 strings)
+
+I need to use plausible fictional values. Let me create this.
+
+I should return only valid JSON with no markdown fences.
+{
+  "conference": "Nexora Tech Summit 2025",
+  "days": [
+    {
+      "date": "2025-09-15",
+      "theme": "Foundations of Intelligent Systems",
+      "sessions": [
+        {
+          "title": "Architecting Resilient AI Pipelines",
+          "speaker": "Dr. Elena Marchetti",
+          "start": "09:00",
+          "end": "10:15",
+          "tags": ["machine-learning", "mlops", "architecture"]
+        },
+        {
+          "title": "The Ethics of Autonomous Decision-Making",
+          "speaker": "James Okafor",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["ethics", "governance", "autonomy"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-16",
+      "theme": "Building for Scale and Sustainability",
+      "sessions": [
+        {
+          "title": "Green Cloud: Carbon-Aware Infrastructure",
+          "speaker": "Priya Ramanathan",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["cloud", "sustainability", "infrastructure"]
+        },
+        {
+          "title": "Horizontal Scaling Patterns for Real-Time Systems",
+          "speaker": "Marcus Lindqvist",
+          "start": "11:00",
+          "end": "12:15",
+          "tags": ["scalability", "distributed-systems", "performance"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "theme": "The Human Side of Technology",
+      "sessions": [
+        {
+          "title": "Designing Interfaces That Empower",
+          "speaker": "Sofia Alvarez",
+          "start": "09:00",
+          "end": "10:00",
+          "tags": ["ux", "accessibility", "design"]
+        },
+        {
+          "title": "Leading Engineering Teams Through Change",
+          "speaker": "Daniel Cho",
+          "start": "11:00",
+          "end": "12:00",
+          "tags": ["leadership", "team-culture", "management"]
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    "Quantis Labs",
+    "Meridian Dataworks",
+    "Vellum Security"
+  ]
+}
+
+(255 words, 770 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Ornith-1.5-35B-A3B-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 770.000
+  TTFT         : 1.463s
+  decode  t/s  : 10.074  <- decode phase only
+  decode time  : 76.434s
+  total  time  : 77.896s
+  total   t/s  : 9.885  <- incl. prefill latency
+  PIPELINE     : TTFT=1.463s → 770 tok → decode 76.434s (10.07 t/s) → total 77.896s (9.88 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Ornith-1.5-35B-A3B-Q4_K_M TTFT=1.030250s tokens=964.000000 decode_s=97.086750s decode_tps=9.935000 total_s=98.116750s total_tps=9.819250 runs_ok=4 status=ok

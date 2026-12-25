@@ -1,0 +1,401 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   355 tok  ttft 3.349s  decode 6.81 t/s
+
+We need to produce three paragraphs explaining quantum computing. Should be concise, clear. No disallowed content. Just explanation. Provide three paragraphs.
+Quantum computing is a field of study that explores how to perform calculations using the principles of quantum mechanics. Unlike classical bits, which are either 0 or 1, quantum bits—called qubits—can exist in a superposition of both states simultaneously. This means a qubit can represent a 0, a 1, or any probabilistic combination of the two, allowing a quantum computer to process a vast number of possibilities at once. The power of this superposition is a key resource that enables quantum algorithms to solve certain problems far more efficiently than classical computers.
+
+Another important quantum feature is entanglement, a phenomenon where qubits become linked so that the state of one instantly influences the state of another, regardless of the distance between them. Entanglement allows quantum computers to coordinate operations across many qubits, creating correlations that classical bits cannot achieve. By entangling a set of qubits, a quantum algorithm can explore many computational paths in parallel, which is essential for tasks like factoring large numbers or searching unsorted databases.
+
+Quantum computers also rely on interference, a principle where the amplitudes of quantum states add together constructively or destructively. By carefully designing quantum circuits, engineers can cause destructive interference to cancel out the wrong answers and constructive interference to amplify the correct ones. This selective amplification is what makes quantum algorithms such as Shor’s for integer factorization and Grover’s for unstructured search so powerful. While quantum computers are still in the early stages of development and face challenges like error rates and decoherence, they promise to revolutionize fields such as cryptography, optimization, and materials science.
+
+(284 words, 355 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 1/1
+  tokens/run   : 355.000
+  TTFT         : 3.349s
+  decode  t/s  : 6.811  <- decode phase only
+  decode time  : 52.124s
+  total  time  : 55.473s
+  total   t/s  : 6.400  <- incl. prefill latency
+  PIPELINE     : TTFT=3.349s → 355 tok → decode 52.124s (6.81 t/s) → total 55.473s (6.40 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   731 tok  ttft 4.646s  decode 6.84 t/s
+
+We need to write a Python function merging two sorted lists in O(n) time, with docstring and type hints. Provide code. Should be straightforward. Use typing List, typing.Union. Provide docstring explaining. Also maybe handle any iterable? But typical list. Provide function merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]. Use while loops. Provide O(n) time. Provide docstring. Provide type hints. Also maybe include example usage. Provide final answer.
+Here is a compact, well‑documented implementation that merges two **sorted** Python lists in linear time \(O(n)\) where \(n = len(list1) + len(list2)\).  
+The function works for any comparable element type (ints, floats, strings, custom objects that implement `__lt__`, etc.).
+
+```python
+from typing import List, Any
+
+def merge_sorted_lists(list1: List[Any], list2: List[Any]) -> List[Any]:
+    """
+    Merge two sorted lists into a new sorted list.
+
+    The algorithm runs in O(n) time and O(n) extra space, where
+    n = len(list1) + len(list2). It uses a classic two‑pointer technique:
+    * ``i`` walks through ``list1``.
+    * ``j`` walks through ``list2``.
+    * At each step the smaller (or equal) element is appended to the result.
+
+    Parameters
+    ----------
+    list1 : List[Any]
+        First sorted list (ascending order).
+    list2 : List[Any]
+        Second sorted list (ascending order).
+
+    Returns
+    -------
+    List[Any]
+        A new list containing all elements from ``list1`` and ``list2`` in
+        sorted order.
+
+    Example
+    -------
+    >>> a = [1, 3, 5]
+    >>> b = [2, 4, 6]
+    >>> merge_sorted_lists(a, b)
+    [1, 2, 3, 4, 5, 6]
+    """
+    i, j = 0, 0
+    merged: List[Any] = []
+
+    # Walk through both lists until one is exhausted
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # One of the lists may still have elements left – extend them directly
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+
+    return merged
+```
+
+### Why it’s \(O(n)\)
+
+* Each element of `list1` and `list2` is examined **exactly once** (either by the `while` loop or by the final `extend`).
+* No nested loops or sorting step is performed, so the total work is proportional to the total number of elements, i.e. \(n\).
+
+### Usage notes
+
+* The function returns a **new** list; the input lists are left untouched.
+* If you need an in‑place merge (e.g., for memory‑constrained environments), you would have to use a mutable container or a different algorithm, but the above version is the most straightforward and idiomatic for typical Python code.
+
+(399 words, 731 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 1/1
+  tokens/run   : 731.000
+  TTFT         : 4.646s
+  decode  t/s  : 6.844  <- decode phase only
+  decode time  : 106.815s
+  total  time  : 111.461s
+  total   t/s  : 6.558  <- incl. prefill latency
+  PIPELINE     : TTFT=4.646s → 731 tok → decode 106.815s (6.84 t/s) → total 111.461s (6.56 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   690 tok  ttft 6.229s  decode 6.89 t/s
+
+We need to interpret the problem: Two trains, one leaves Chicago at 60 mph, another leaves NYC at 80 mph. They are 800 miles apart initially? Probably they start 800 miles apart. When do they meet? Need to find time until they meet, assuming they travel towards each other. Distance between cities is 800 miles. Speeds: 60 mph from Chicago, 80 mph from NYC. Relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800/140 = 5.714285... hours = 5 hours 42.857 minutes = 5 hours 42 minutes 51 seconds approx. So they meet after about 5.71 hours.
+
+But maybe they start at same time? Yes. So answer: about 5.71 hours after departure.
+
+Provide step-by-step.
+
+Let's produce final answer.
+**Step‑by‑step solution**
+
+1. **Identify the given data**  
+   - Distance between Chicago and New York City = **800 mi**.  
+   - Train A (Chicago) speed = **60 mph**.  
+   - Train B (New York) speed = **80 mph**.  
+   - Both trains start at the same time and travel **toward each other**.
+
+2. **Find the relative (closing) speed**  
+   When two objects move toward each other, their speeds add:  
+
+   \[
+   v_{\text{rel}} = 60\ \text{mph} + 80\ \text{mph} = 140\ \text{mph}
+   \]
+
+3. **Use the relationship “distance = speed × time”**  
+   The distance that must be closed is 800 mi, and the closing speed is 140 mph.  
+
+   \[
+   t = \frac{\text{distance}}{\text{relative speed}} = \frac{800\ \text{mi}}{140\ \text{mph}}
+   \]
+
+4. **Calculate the time**  
+
+   \[
+   t = \frac{800}{140} = 5.7142857\ \text{hours}
+   \]
+
+5. **Convert the decimal hours to hours minutes seconds**  
+
+   - Whole hours: **5 h**  
+   - Remaining fraction: \(0.7142857 \times 60 = 42.857\) minutes  
+   - Remaining fraction of a minute: \(0.857 \times 60 \approx 51.4\) seconds  
+
+   So  
+
+   \[
+   t \approx 5\ \text{hours}\ 42\ \text{minutes}\ 51\ \text{seconds}
+   \]
+
+---
+
+### Answer
+The two trains will meet **about 5.71 hours after they depart**, i.e., roughly **5 hours 42 minutes 51 seconds** after they start traveling.
+
+(318 words, 690 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 1/1
+  tokens/run   : 690.000
+  TTFT         : 6.229s
+  decode  t/s  : 6.886  <- decode phase only
+  decode time  : 100.209s
+  total  time  : 106.438s
+  total   t/s  : 6.483  <- incl. prefill latency
+  PIPELINE     : TTFT=6.229s → 690 tok → decode 100.209s (6.89 t/s) → total 106.438s (6.48 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : nemotron-3-nano
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1140 tok  ttft 13.851s  decode 6.48 t/s
+
+We need to output only valid JSON, no markdown fences. Provide object with keys: conference (string), days (array of 3 objects each with date string, theme string, sessions array of 2 objects with title, speaker, start, end, tags array of strings), sponsors array of 3 strings.
+
+We must ensure JSON is valid. Provide plausible fictional values.
+
+Structure:
+
+{
+ "conference": "TechNova 2025",
+ "days": [
+   {
+     "date": "2025-09-10",
+     "theme": "AI Ethics",
+     "sessions": [
+        {
+          "title": "Bias in Machine Learning",
+          "speaker": "Dr. Maya Patel",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["AI", "ethics", "bias"]
+        },
+        {
+          "title": "Regulatory Frameworks",
+          "speaker": "Prof. Luis Ortega",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["regulation", "policy", "AI"]
+        }
+     ]
+   },
+   {
+     "date": "2025-09-11",
+     "theme": "Future of Work",
+     "sessions": [
+        {
+          "title": "Remote Collaboration Tools",
+          "speaker": "Alex Chen",
+          "start": "09:00",
+          "end": "10:00",
+          "tags": ["remote", "collaboration", "tools"]
+        },
+        {
+          "title": "Future of AI in HR",
+          "speaker": "Sofia Ramirez",
+          "start": "10:30",
+          "end": "12:00",
+          "tags": ["HR", "AI", "future"]
+        }
+     ]
+   },
+   {
+     "date": "2025-09-12",
+     "theme": "Sustainable Tech",
+     "sessions": [
+        {
+          "title": "Green Data Centers",
+          "speaker": "Ethan Liu",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["sustainability", "data", "centers"]
+        },
+        {
+          "title": "Circular Economy in Hardware",
+          "speaker": "Nina Patel",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["circular", "economy", "hardware"]
+        }
+     ]
+   }
+ ],
+ "sponsors": ["InnovateX", "GreenTech Alliance", "FutureWorks"]
+}
+
+Make sure JSON is valid: strings, arrays, numbers as strings for dates and times. tags arrays strings.
+
+Return only JSON.
+
+Let's output.
+{
+  "conference": "TechNova 2025",
+  "days": [
+    {
+      "date": "2025-09-10",
+      "theme": "AI Ethics",
+      "sessions": [
+        {
+          "title": "Bias in Machine Learning",
+          "speaker": "Dr. Maya Patel",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["AI", "ethics", "bias"]
+        },
+        {
+          "title": "Regulatory Frameworks",
+          "speaker": "Prof. Luis Ortega",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["regulation", "policy", "AI"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-11",
+      "theme": "Future of Work",
+      "sessions": [
+        {
+          "title": "Remote Collaboration Tools",
+          "speaker": "Alex Chen",
+          "start": "09:00",
+          "end": "10:00",
+          "tags": ["remote", "collaboration", "tools"]
+        },
+        {
+          "title": "Future of AI in HR",
+          "speaker": "Sofia Ramirez",
+          "start": "10:30",
+          "end": "12:00",
+          "tags": ["HR", "AI", "future"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-12",
+      "theme": "Sustainable Tech",
+      "sessions": [
+        {
+          "title": "Green Data Centers",
+          "speaker": "Ethan Liu",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["sustainability", "data", "centers"]
+        },
+        {
+          "title": "Circular Economy in Hardware",
+          "speaker": "Nina Patel",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["circular", "economy", "hardware"]
+        }
+      ]
+    }
+  ],
+  "sponsors": ["InnovateX", "GreenTech Alliance", "FutureWorks"]
+}
+
+(381 words, 1140 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : nemotron-3-nano
+  runs         : 1/1
+  tokens/run   : 1140.000
+  TTFT         : 13.851s
+  decode  t/s  : 6.480  <- decode phase only
+  decode time  : 175.924s
+  total  time  : 189.775s
+  total   t/s  : 6.007  <- incl. prefill latency
+  PIPELINE     : TTFT=13.851s → 1140 tok → decode 175.924s (6.48 t/s) → total 189.775s (6.01 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=nemotron-3-nano TTFT=7.018750s tokens=729.000000 decode_s=108.768000s decode_tps=6.755250 total_s=115.786750s total_tps=6.362000 runs_ok=4 status=ok

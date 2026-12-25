@@ -1,0 +1,487 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   310 tok  ttft 0.865s  decode 6.16 t/s
+
+We need to explain quantum computing in 3 paragraphs. Should be concise, clear, accessible. No disallowed content. Just answer.
+Quantum computing is a new paradigm in information processing that leverages the principles of quantum mechanics—superposition, entanglement, and interference—to perform calculations. Unlike classical bits, which can only be 0 or 1, a quantum bit (qubit) can exist in a combination of both states simultaneously, thanks to superposition. This allows a quantum processor to explore many possible solutions at once, dramatically expanding the computational space for certain problems.
+
+The power of quantum computers becomes especially evident when qubits become entangled. Entanglement creates strong correlations between qubits so that the state of one instantly influences the state of another, regardless of distance. These correlations enable quantum algorithms to coordinate information across many qubits in ways that are impossible for classical bits, leading to exponential speed‑ups for tasks such as factoring large numbers, searching unsorted databases, and simulating quantum systems themselves.
+
+Practical quantum computing faces major challenges, including maintaining coherence (keeping qubits in their delicate quantum states) long enough to perform computations, and correcting errors that arise from decoherence and noise. Researchers are developing various physical platforms—superconducting circuits, trapped ions, photonic systems, and more—each with trade‑offs in scalability, control, and error rates. If these hurdles can be overcome, quantum computers could revolutionize fields ranging from cryptography and materials science to drug discovery and optimization.
+
+(230 words, 310 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 1/1
+  tokens/run   : 310.000
+  TTFT         : 0.865s
+  decode  t/s  : 6.156  <- decode phase only
+  decode time  : 50.357s
+  total  time  : 51.222s
+  total   t/s  : 6.052  <- incl. prefill latency
+  PIPELINE     : TTFT=0.865s → 310 tok → decode 50.357s (6.16 t/s) → total 51.222s (6.05 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   917 tok  ttft 1.059s  decode 6.49 t/s
+
+We need to write a Python function that merges two sorted lists in O(n) time, with docstring and type hints. Provide code. Probably use two pointers. Ensure type hints for List elements comparable. Use typing.List, TypeVar. Provide docstring explaining algorithm, complexity. Return new list. Also maybe handle any iterable? But requirement: two sorted lists. We'll produce function merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T] where T is TypeVar bound to SupportsLessThan? Actually need comparable. Use TypeVar('T', int, float, str, ...) but better use TypeVar('T', bound='SupportsLessThan') but that's not built-in. Simpler: TypeVar('T'). And note that elements must be comparable.
+
+Write code:
+
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """Merge two sorted lists into a new sorted list in O(n) time.
+
+    Args:
+        list1: First sorted list.
+        list2: Second sorted list.
+
+    Returns:
+        A new list containing all elements from list1 and list2 in sorted order.
+
+    Time Complexity:
+        O(len(list1) + len(list2))
+
+    Example:
+        >>> merge_sorted_lists([1,3,5], [2,4,6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    i, j = 0, 0
+    merged: List[T] = []
+    len1, len2 = len(list1), len(list2)
+
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append remaining elements
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+
+That's it.
+```python
+from typing import List, TypeVar
+
+T = TypeVar("T")  # Elements must be comparable (support <=)
+
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two already‑sorted lists into a new sorted list.
+
+    The algorithm walks through both input lists with two indices, always
+    appending the smaller (or equal) element to the result.  Each element is
+    examined exactly once, giving a linear time complexity of O(n) where
+    n = len(list1) + len(list2).
+
+    Args:
+        list1: The first sorted list.
+        list2: The second sorted list.
+
+    Returns:
+        A new list containing all elements from ``list1`` and ``list2`` in
+        sorted order.
+
+    Time Complexity:
+        O(len(list1) + len(list2))
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    i, j = 0, 0               # current positions in list1 and list2
+    merged: List[T] = []      # result list
+    len1, len2 = len(list1), len(list2)
+
+    # Walk through both lists until one is exhausted
+    while i < len1 and j < len2:
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # One of the lists may have leftovers – extend them directly
+    if i < len1:
+        merged.extend(list1[i:])
+    if j < len2:
+        merged.extend(list2[j:])
+
+    return merged
+```
+
+This function satisfies the requirements:
+
+* **O(n) time** – each element is processed once.
+* **Docstring** – explains purpose, arguments, return value, complexity, and provides an example.
+* **Type hints** – generic (`T`) with a clear indication that elements must be comparable.
+
+(456 words, 917 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 1/1
+  tokens/run   : 917.000
+  TTFT         : 1.059s
+  decode  t/s  : 6.486  <- decode phase only
+  decode time  : 141.390s
+  total  time  : 142.449s
+  total   t/s  : 6.437  <- incl. prefill latency
+  PIPELINE     : TTFT=1.059s → 917 tok → decode 141.390s (6.49 t/s) → total 142.449s (6.44 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   886 tok  ttft 1.132s  decode 6.17 t/s
+
+We need to answer: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" So we have two trains traveling towards each other? Probably yes. Distance between cities is 800 miles. One leaves Chicago heading east (toward NYC) at 60 mph, the other leaves NYC heading west (toward Chicago) at 80 mph. They start at same time? It says "when do they meet". Assume they start simultaneously. Then relative speed = 60+80 = 140 mph. Time to meet = distance / relative speed = 800 / 140 = 5.7142857 hours = 5 hours + 0.7142857*60 = 5h 42.857 min = 5h 42 min 51.4 sec approx. So answer: about 5 hours 43 minutes after departure.
+
+If they start at different times? Not indicated. So answer step by step.
+
+We can show steps: define variables, compute relative speed, compute time, convert to hours/minutes.
+
+Thus final answer: They meet after approximately 5.71 hours, i.e., about 5 hours 43 minutes.
+
+Let's produce step-by-step explanation.
+**Step‑by‑step solution**
+
+1. **Understand the situation**  
+   - The two cities are 800 mi apart.  
+   - Train A leaves Chicago heading toward New York at **60 mph**.  
+   - Train B leaves New York heading toward Chicago at **80 mph**.  
+   - Both trains start at the same time (the usual interpretation of “when do they meet”).
+
+2. **Determine the relative speed**  
+   When two objects move toward each other, their speeds add because they are closing the gap faster.  
+
+   \[
+   \text{Relative speed}=60\ \text{mph}+80\ \text{mph}=140\ \text{mph}
+   \]
+
+3. **Set up the distance‑time relationship**  
+   The distance that must be closed is the initial separation, 800 mi.  
+   If \(t\) is the time (in hours) until they meet, then  
+
+   \[
+   (\text{relative speed})\times t = \text{distance}
+   \]
+
+   \[
+   140\,t = 800
+   \]
+
+4. **Solve for the time \(t\)**  
+
+   \[
+   t = \frac{800}{140}= \frac{80}{14}= \frac{40}{7}\ \text{hours}
+   \]
+
+   \[
+   \frac{40}{7}\text{ hr}=5\frac{5}{7}\text{ hr}\approx 5.7142857\text{ hr}
+   \]
+
+5. **Convert the fractional hour to minutes and seconds**  
+
+   - Whole hours: **5 hours**  
+   - Fractional part: \(0.7142857 \times 60 = 42.85714\) minutes → **42 minutes**  
+   - The remaining \(0.85714\) minutes × 60 seconds ≈ **51 seconds**.
+
+   So  
+
+   \[
+   t \approx 5\ \text{h}\;42\ \text{min}\;51\ \text{s}
+   \]
+
+6. **Answer**  
+
+   The two trains will meet **about 5 hours 43 minutes after they both depart** (more precisely, after \( \frac{40}{7}\) hours, which is ≈ 5 h 42 min 51 s).  
+
+   In other words, if they leave at, say, 6:00 am, they would meet around **11:42 am**.
+
+(411 words, 886 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 1/1
+  tokens/run   : 886.000
+  TTFT         : 1.132s
+  decode  t/s  : 6.166  <- decode phase only
+  decode time  : 143.696s
+  total  time  : 144.828s
+  total   t/s  : 6.118  <- incl. prefill latency
+  PIPELINE     : TTFT=1.132s → 886 tok → decode 143.696s (6.17 t/s) → total 144.828s (6.12 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1820 tok  ttft 1.509s  decode 6.61 t/s
+
+We need to output only valid JSON, no markdown fences. The JSON object must have keys: 'conference' (string), 'days' (array of 3 objects), each day object has 'date' string, 'theme' string, and 'sessions' array of 2 objects. Each session object must have 'title' string, 'speaker' string, 'start' string, 'end' string, and 'tags' array of strings. Also 'sponsors' (array of 3 strings). Use plausible fictional values.
+
+We need to ensure JSON is valid, no trailing commas, proper quoting. Provide plausible fictional conference name, dates (maybe "2025-10-15", etc). Themes per day. Sessions: titles, speakers, start/end times (maybe "09:00", "10:30"). Tags: maybe "keynote", "AI". Sponsors: maybe "TechCorp", "InnovateX", "FutureLabs".
+
+We must ensure each day has exactly 2 sessions. Each session has exactly those fields.
+
+Let's craft:
+
+conference: "FutureTech Summit 2025"
+
+days: array of 3 objects.
+
+Day 1: date "2025-10-15", theme "AI Innovations". sessions: two.
+
+Session 1: title "Keynote: The Future of Generative AI", speaker "Dr. Elena Voss", start "09:00", end "10:30", tags ["keynote","AI","generative"].
+
+Session 2: title "Real-time Data Processing with Edge Computing", speaker "Marco Liu", start "11:00", end "12:30", tags ["edge","data","real-time"].
+
+Day 2: date "2025-10-16", theme "Cybersecurity & Privacy". sessions:
+
+Session 1: title "Zero Trust Architecture in Modern Enterprises", speaker "Sofia Patel", start "09:30", end "11:00", tags ["security","zero trust","enterprise"].
+
+Session 2: title "Privacy by Design: Regulatory Challenges", speaker "Liam O'Connor", start "11:30", end "13:00", tags ["privacy","regulation","GDPR"].
+
+Day 3: date "2025-10-17", theme "Sustainable Tech". sessions:
+
+Session 1: title "Green Cloud Computing Strategies", speaker "Aisha Rahman", start "09:00", end "10:30", tags ["sustainability","cloud","green"].
+
+Session 2: title "Circular Economy in Hardware Manufacturing", speaker "Javier Torres", start "11:00", end "12:30", tags ["circular","hardware","eco-design"].
+
+Sponsors: ["TechCorp", "InnovateX", "FutureLabs"].
+
+Check each session has tags array of strings. Ensure start and end times are strings. Use plausible times.
+
+Make sure each day has exactly 2 sessions.
+
+Now produce JSON.
+
+Check for any syntax errors: ensure double quotes, commas.
+
+Let's write:
+
+{
+  "conference": "FutureTech Summit 2025",
+  "days": [
+    {
+      "date": "2025-10-15",
+      "theme": "AI Innovations",
+      "sessions": [
+        {
+          "title": "Keynote: The Future of Generative AI",
+          "speaker": "Dr. Elena Voss",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["keynote", "AI", "generative"]
+        },
+        {
+          "title": "Real-time Data Processing with Edge Computing",
+          "speaker": "Marco Liu",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["edge", "data", "real-time"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-16",
+      "theme": "Cybersecurity & Privacy",
+      "sessions": [
+        {
+          "title": "Zero Trust Architecture in Modern Enterprises",
+          "speaker": "Sofia Patel",
+          "start": "09:30",
+          "end": "11:00",
+          "tags": ["security", "zero trust", "enterprise"]
+        },
+        {
+          "title": "Privacy by Design: Regulatory Challenges",
+          "speaker": "Liam O'Connor",
+          "start": "11:30",
+          "end": "13:00",
+          "tags": ["privacy", "regulation", "GDPR"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "theme": "Sustainable Tech",
+      "sessions": [
+        {
+          "title": "Green Cloud Computing Strategies",
+          "speaker": "Aisha Rahman",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["sustainability", "cloud", "green"]
+        },
+        {
+          "title": "Circular Economy in Hardware Manufacturing",
+          "speaker": "Javier Torres",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["circular", "hardware", "eco-design"]
+        }
+      ]
+    }
+  ],
+  "sponsors": ["TechCorp", "InnovateX", "FutureLabs"]
+}
+
+Check that each session has exactly the required fields: title, speaker, start, end, tags. Yes.
+
+Now output only JSON, no markdown fences.
+{
+  "conference": "FutureTech Summit 2025",
+  "days": [
+    {
+      "date": "2025-10-15",
+      "theme": "AI Innovations",
+      "sessions": [
+        {
+          "title": "Keynote: The Future of Generative AI",
+          "speaker": "Dr. Elena Voss",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["keynote", "AI", "generative"]
+        },
+        {
+          "title": "Real-time Data Processing with Edge Computing",
+          "speaker": "Marco Liu",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["edge", "data", "real-time"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-16",
+      "theme": "Cybersecurity & Privacy",
+      "sessions": [
+        {
+          "title": "Zero Trust Architecture in Modern Enterprises",
+          "speaker": "Sofia Patel",
+          "start": "09:30",
+          "end": "11:00",
+          "tags": ["security", "zero trust", "enterprise"]
+        },
+        {
+          "title": "Privacy by Design: Regulatory Challenges",
+          "speaker": "Liam O'Connor",
+          "start": "11:30",
+          "end": "13:00",
+          "tags": ["privacy", "regulation", "GDPR"]
+        }
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "theme": "Sustainable Tech",
+      "sessions": [
+        {
+          "title": "Green Cloud Computing Strategies",
+          "speaker": "Aisha Rahman",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["sustainability", "cloud", "green"]
+        },
+        {
+          "title": "Circular Economy in Hardware Manufacturing",
+          "speaker": "Javier Torres",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["circular", "hardware", "eco-design"]
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    "TechCorp",
+    "InnovateX",
+    "FutureLabs"
+  ]
+}
+
+(656 words, 1820 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0
+  runs         : 1/1
+  tokens/run   : 1820.000
+  TTFT         : 1.509s
+  decode  t/s  : 6.608  <- decode phase only
+  decode time  : 275.424s
+  total  time  : 276.933s
+  total   t/s  : 6.572  <- incl. prefill latency
+  PIPELINE     : TTFT=1.509s → 1820 tok → decode 275.424s (6.61 t/s) → total 276.933s (6.57 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q8_0 TTFT=1.141250s tokens=983.250000 decode_s=152.716750s decode_tps=6.354000 total_s=153.858000s total_tps=6.294750 runs_ok=4 status=ok

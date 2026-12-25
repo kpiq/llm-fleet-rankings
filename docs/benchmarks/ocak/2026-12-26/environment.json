@@ -1,0 +1,51 @@
+{
+  "hardware": {
+    "cpu": "13th Gen Intel Core i7-1365U",
+    "physical_cores": 10,
+    "logical_cpus": 12,
+    "memory_gib": 61,
+    "swap_gib": 15,
+    "gpu": {
+      "name": "Intel(R) Iris(R) Xe Graphics (RPL-U)",
+      "type": "integrated",
+      "vendor_id": "0x8086",
+      "device_id": "0xa7a1",
+      "driver": "Intel open-source Mesa driver",
+      "driver_info": "Mesa 26.2.4-1ubuntu1~26.04.1",
+      "api_version": "1.4.354",
+      "driver_version": "26.2.4"
+    }
+  },
+  "software": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.3.0-23-generic",
+    "vulkan_instance_version": "1.4.341",
+    "ocak_version": "v0.19.0",
+    "ocak_commit": "057f97e254554c39e5a63e2b6835dbf92d903d99",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+  },
+  "observed_envelope": {
+    "package_power_w_range_across_models": [
+      15.2,
+      19.2
+    ],
+    "maximum_package_temperature_c_range_across_models": [
+      77.0,
+      84.0
+    ],
+    "failed_runs": 0,
+    "gpu_hang_or_device_lost_events_observed": null,
+    "gpu_hang_review": "not independently re-checked by this publisher; summary.csv contains no failed runs"
+  },
+  "anomalies": [],
+  "privacy": {
+    "excluded": [
+      "hostnames",
+      "usernames",
+      "device UUIDs",
+      "serial numbers",
+      "private absolute paths"
+    ],
+    "path_normalization": "the model directory is represented as ./models"
+  }
+}
