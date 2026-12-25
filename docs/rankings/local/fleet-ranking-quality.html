@@ -61,7 +61,7 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
  <td style="text-align:right;font-family:monospace">−13.1%<br><span class="cond">L:S·b13689 M◇</span></td>
 </tr>
 <tr>
- <td><strong>Nemotron-Labs Cascade-3 30B-A3B (Q4_K_M, NVIDIA)</strong><br><span style="font-size:0.75rem;color:#777">NemotronH MoE 30B total / 3B active (23 Mamba, 23 MoE, 6 attention), 1M context, OpenMDW-1.1. Official card (2026-12-18): GPQA-D 84.8, AIME26 93.8, LiveCodeBench v6 84.2, HLE 15.4; no MMLU-Pro / IFBench published. Composite 87.6 (3/5; provisional). Speeds: Ocak native-vk GPU up to 6.296 (v0.17.0); no llama.cpp env or CPU measurement.</span></td>
+ <td><strong>Nemotron-Labs Cascade-3 30B-A3B (Q4_K_M, NVIDIA)</strong><br><span style="font-size:0.75rem;color:#777">NemotronH MoE 30B total / 3B active (23 Mamba, 23 MoE, 6 attention), 1M context, OpenMDW-1.1. Official card (2026-12-18): GPQA-D 84.8, AIME26 93.8, LiveCodeBench v6 84.2, HLE 15.4; no MMLU-Pro / IFBench published. Composite 87.6 (3/5; provisional). Speeds: llama.cpp b13689 (the current edition full sweep) CPU 10.758 / GPU-Vulkan 10.674 (SYCL twin 9.505); Ocak native-vk GPU up to 6.296 (v0.17.0) at 16K ctx.</span></td>
  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
  <td style="text-align:center;font-weight:bold">87.6<br><span class="cov">3/5</span></td>
  <td style="font-size:0.85rem">coding, agentic, reasoning, tool calling, long context</td>
@@ -75,7 +75,7 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
  <td style="text-align:right;font-family:monospace">−0.8%<br><span class="cond">L:VK·b13689 M−</span></td>
 </tr>
 <tr>
- <td><strong>Qwen4-35B-A3B (UD-IQ4_XS, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Qwen4 MoE 35B total / 3B active (+20B n-gram embeddings, 2B MTP head); 1M native context; hybrid Gated DeltaNet + sparse attention; Apache-2.0. GPQA Diamond 86.9 from the official HF Qwen/Qwen4-35B-A3B eval-results entry (settings unstated). No MMLU-Pro / AIME / LCB / IFBench published in card text (benchmark chart is an image). Composite 86.9 (1/5; provisional). Speeds: llama.cpp b13435 CPU 9.944 / GPU 6.557; Ocak native-vk GPU up to 8.839 (v0.16.0) — Ocak wins GPU. <b>GPU speed: Ocak native-vk (Vulkan) run, 8.839 t/s</b> (v0.16.0, 6-run sweep, the source sweep; same GGUF + host) — replaces llama.cpp SYCL 6.454 t/s.</span></td>
+ <td><strong>Qwen4-35B-A3B (UD-IQ4_XS, Unsloth)</strong><br><span style="font-size:0.75rem;color:#777">Qwen4 MoE 35B total / 3B active (+20B n-gram embeddings, 2B MTP head); 1M native context; hybrid Gated DeltaNet + sparse attention; Apache-2.0. GPQA Diamond 86.9 from the official HF Qwen/Qwen4-35B-A3B eval-results entry (settings unstated). No MMLU-Pro / AIME / LCB / IFBench published in card text (benchmark chart is an image). Composite 86.9 (1/5; provisional). Speeds: llama.cpp b13689 (the current edition full sweep) CPU 10.061 / GPU 6.454; Ocak native-vk GPU up to 8.839 (v0.16.0) — Ocak wins GPU. <b>GPU speed: Ocak native-vk (Vulkan) run, 8.839 t/s</b> (v0.16.0, 6-run sweep, the source sweep; same GGUF + host) — replaces llama.cpp SYCL 6.454 t/s.</span></td>
  <td style="text-align:center;font-size:1.1rem">★★★★★</td>
  <td style="text-align:center;font-weight:bold">86.9<br><span class="cov">1/5</span></td>
  <td style="font-size:0.85rem">reasoning, coding, agentic, long context, multimodal</td>
