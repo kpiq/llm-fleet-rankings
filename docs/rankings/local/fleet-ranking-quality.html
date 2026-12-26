@@ -19,6 +19,7 @@ tr:hover { background: #f0f4ff; }.legend { margin: 1rem 0; padding: 0.75rem; bac
 </head>
 <body>
 <h1>Fleet Ranking — Composite Quality x Speed</h1>
+<p class="note" style="font-size:0.8rem;color:#777;margin:0 0 0.5rem">Edition 2026-12-26.1 · canonical llama.cpp sweep 2026-12-24 (4 runs, 8192-token cap) · published 2026-12-26</p>
 <h2>Table 1: one winning variant per model family, sorted by quality composite descending (★ is the tier badge), then best speed descending</h2>
 <div class="legend">
 <b>★★★★★</b> &gt;=80 <b>★★★★</b> 70-79 <b>★★★</b> 60-69
@@ -312,7 +313,7 @@ Tier 1/2 5-set numbers exist, which is why these variants cannot hold a main-tab
 </table>
 <div class="footer">
 <b>Run provenance (2026-12-24):</b> Table 1 cells are canonical (<code>the canonical speed manifest</code>,
-full-fleet sweep <code>the source sweep</code>, build <code>b13689-12-g6712bbd07</code>, 6 runs/prompt x2). Table 2 carries 0 variant(s) whose speeds come from the <b>partial</b> sweep
+full-fleet sweep <code>the source sweep</code>, build <code>b13689-12-g6712bbd07</code>, 4 total runs/cell = 4 prompts x 1 round-robin, seed 42, 8192-token cap; qwen4-gpu cell spliced from targeted re-run <code>the source sweep</code> after warmup timeout raised 120s->600s). Table 2 carries 0 variant(s) whose speeds come from the <b>partial</b> sweep
 <code>none</code> — 6 runs per cell, single build, covering the variant being judged; partial cells
 wired variants. Those cells are marked <b>†</b> and were deliberately kept out of the manifest: a full-fleet sweep must land before
 any of them can be promoted to a canonical cell or influence <code>the model picker</code>. Family grouping is explicit in
@@ -386,10 +387,10 @@ KV cache (<code>shared configuration defaults</code>, llama.cpp only): q8_0; Fla
 (gemma4 GPU explicitly <code>on</code>); BATCH=1024 on canonical llama.cpp instances (<code>shared configuration defaults</code> default 512).
 Canonical llama.cpp cells from <code>the canonical speed manifest</code> —
 dominant build <code>b13689-12-g6712bbd07</code> (19/21 cells; other-build cells: b12816-12-g7782b4e3c (2)),
-source sweep <code>the source sweep</code> (2026-12-24, 4/6 runs/cell: 3 prompts x 2, rotate prompts,
-seed 42, 512-token cap, temp 0). Every cell re-verified against the consolidated benchmark results at generation
+source sweep <code>the source sweep</code> (2026-12-24, 4 total runs/cell: 4 prompts x 1, round-robin,
+seed 42, 8192-token cap, temp 0). Every cell re-verified against the consolidated benchmark results at generation
 time. Cross-runtime winning cells (non-llama; max decode_tps per axis across valid sweeps with
-runs_ok ≥ 4): qwen4-35b-a3b-ud-iq4xs/gpu: ocak v0.16.0 8.839 t/s vs llama.cpp 6.454 (the source sweep, 6 runs); muse-glimmer15-30b-int4/gpu: ocak v0.19.0 2.749 t/s (the source sweep, 4 runs); ornith15-35b-a3b-q4km/gpu: ocak v0.19.0 9.935 t/s vs llama.cpp 9.248 (the source sweep, 4 runs); qwen38-27b-q5km/cpu: ovms 2026.4.1 1.702 t/s (the source sweep, 6 runs); qwen38-27b-q5km/gpu: ovms 2026.4.0 2.928 t/s (the source sweep, 6 runs); qwen38-35b-a3b-q5km/gpu: ocak v0.19.0 10.151 t/s vs llama.cpp 9.388 (the source sweep, 4 runs) — 512-token cap, temp 0, seed 42; kernel 7.3.0-23-generic.
+runs_ok ≥ 4): qwen4-35b-a3b-ud-iq4xs/gpu: ocak v0.16.0 8.839 t/s vs llama.cpp 6.454 (the source sweep, 6 runs); muse-glimmer15-30b-int4/gpu: ocak v0.19.0 2.749 t/s (the source sweep, 4 runs); ornith15-35b-a3b-q4km/gpu: ocak v0.19.0 9.935 t/s vs llama.cpp 9.248 (the source sweep, 4 runs); qwen38-27b-q5km/cpu: ovms 2026.4.1 1.702 t/s (the source sweep, 6 runs); qwen38-27b-q5km/gpu: ovms 2026.4.0 2.928 t/s (the source sweep, 6 runs); qwen38-35b-a3b-q5km/gpu: ocak v0.19.0 10.151 t/s vs llama.cpp 9.388 (the source sweep, 4 runs) — 8192-token cap, temp 0, seed 42; kernel 7.3.0-23-generic.
 Historical (non-canonical): OVMS 2026-10-03 sweep below, GPU regression recovery, config notes.
 <br>
 <b>Speed (OVMS, 2026-10-03 historical sweep, ok rows):</b>

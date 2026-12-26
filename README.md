@@ -5,6 +5,10 @@ comparing models on quality, speed, and task fit.
 
 Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
+**Revision stamp:** local fleet Edition 2026-12-26.1 · canonical llama.cpp
+sweep 2026-12-24 (4 runs, 8192-token cap) · Ocak v0.19.0 128K bundle
+2026-12-26 · published 2026-12-26 (exact commit in git history).
+
 ## Local Fleet - Current Snapshot
 
 - [Interactive HTML report](https://kpiq.github.io/llm-fleet-rankings/rankings/local/fleet-ranking-quality.html)
