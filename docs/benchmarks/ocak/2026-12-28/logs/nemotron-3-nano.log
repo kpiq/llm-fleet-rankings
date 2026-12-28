@@ -1,0 +1,21 @@
+### ocak-benchmark run 20261228-114201
+### instance:   nemotron-3-nano
+### env file:   ./nemotron-3-nano.env
+### model:      nemotron-3-nano
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.20.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-28 14:13:47
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'nemotron-3-nano'
+###   # Per-model settings generated from the native-Vulkan catalog.
+###   OCAK_MODEL=nemotron-3-nano
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=nemotron-3-nano samples=496 gt_cur_mean=29MHz gt_cur_min=0MHz gt_cur_max=567MHz gt_act_mean=n/aMHz gt_act_min=n/aMHz gt_act_max=n/aMHz pkg_w_mean=16.0W pkg_temp_max=81.0C
+# SWEEP-SUMMARY instance=nemotron-3-nano TTFT=7.680750s tokens=722.250000 decode_s=114.116250s decode_tps=6.352000 total_s=121.797250s total_tps=5.969500 runs_ok=4 status=ok

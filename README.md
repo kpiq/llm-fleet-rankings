@@ -5,9 +5,9 @@ comparing models on quality, speed, and task fit.
 
 Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
-**Revision stamp:** local fleet Edition 2026-12-26.1 · canonical llama.cpp
-sweep 2026-12-24 (4 runs, 8192-token cap) · Ocak v0.19.0 128K bundle
-2026-12-26 · published 2026-12-26 (exact commit in git history).
+**Revision stamp:** local fleet Edition 2026-12-28.2 · canonical llama.cpp
+sweep 2026-12-24 (4 runs, 8192-token cap) · Ocak v0.20.0 128K bundle
+2026-12-28 · published 2026-12-28 (exact commit in git history).
 
 ## Local Fleet - Current Snapshot
 
@@ -41,20 +41,32 @@ report also lists specialized and unrankable models separately.
 ## Ocak Engine Diagnostics - Current
 
 - [Current benchmark diagnostics bundle](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/current/)
+- [2026-12-28 v0.20.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-28/)
 - [2026-12-26 v0.19.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-26/)
 - [2026-12-25 v0.17.0 128K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-25/)
 - [2026-12-24 v0.17.0 16K snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-24/)
 - [2026-12-23 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-23/)
 - [2026-12-22 v0.16.0 snapshot](https://kpiq.github.io/llm-fleet-rankings/benchmarks/ocak/2026-12-22/)
 
-Current publication: **Ocak v0.19.0** (upstream tag `057f97e…`),
-13 models × 4 runs (4 prompts × 1), quiesced, 8192-token cap, temperature 0,
-seed 42, context **131072**, with `OCAK_QMMT_MIN` unset (driver-picked-width
-tiled matmuls on Intel integrated GPUs). This edition averaged 550.5–2022.0
-emitted tokens per model with no cap hits; its decode and total throughput
-figures are **not directly comparable** to the 512-token-cap series, and the
-2026-12-25 v0.17.0 128K and 2026-12-24 16K 8192-cap editions remain snapshots.
-A canonical 512-token-cap v0.19.0 edition is pending.
+Current deployed engine: **Ocak v0.20.0** (upstream tag `064a6404…`,
+deployed 2026-12-27), with 16-lane attention/DeltaNet kernels enabled in the
+fleet configuration (2026-12-28).
+
+Latest published diagnostic bundle: **Ocak v0.20.0** (upstream tag
+`064a6404…`), 10 models × 4 runs (4 prompts × 1), quiesced, 8192-token cap,
+temperature 0, seed 42, context **131072**, with `OCAK_QMMT_MIN` unset
+(driver-picked-width tiled matmuls on Intel integrated GPUs) and the Intel
+16-lane kernels enabled (`OCAK_VK_ATTN_SG16=2`, `OCAK_VK_DELTANET_SG16=1`).
+This edition averaged 549.0–2506.25 emitted tokens per model with no cap
+hits; mean decode was 2.57% below the v0.19.0 128K baseline across the 10
+common models (9/10 lower; Ornith-APEX +2.69%), and TTFT was mixed (median
++1.35%, 4/10 improved). The four short prompts do not exercise the
+long-prompt prefill gain measured on a 976-token trial (+61.9%); its decode
+and total throughput figures are **not directly comparable** to the
+512-token-cap series. The 2026-12-26 v0.19.0 128K, 2026-12-25 v0.17.0 128K
+and 2026-12-24 16K 8192-cap editions remain snapshots; the 512-token-cap
+v0.19.0 edition was skipped in favour of the v0.20.0 upgrade. The `current/`
+alias points at the 2026-12-28 v0.20.0 128K bundle.
 
 Reproducible diagnostic bundles for **Ocak native Vulkan** on Intel Iris Xe:
 model-level and per-run measurements, exact prompts and effective configuration,

@@ -1,0 +1,459 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   777 tok  ttft 1.168s  decode 8.08 t/s
+
+The user wants an explanation of quantum computing in three paragraphs. Straightforward request. Let me write a clear, accurate, accessible explanation in exactly three paragraphs.
+
+Paragraph 1: What quantum computing is — basic principles: qubits, superposition, entanglement, contrast with classical bits.
+Paragraph 2: How computation works — quantum gates, interference, entanglement, algorithms (Shor's, Grover's), why it's hard (decoherence, error correction, NISQ era).
+Paragraph 3: Applications and realistic outlook — what it's good for, what it isn't, current state, timeline caveats.
+
+Keep it informative and well-paced. Moderate length — three solid paragraphs, not too long each.Quantum computing is a way of processing information using the rules of quantum mechanics, the physics that governs atoms and subatomic particles. Ordinary computers store everything in bits, which are always either 0 or 1. Quantum computers use qubits, which can exist in a *superposition* of both states at once — not literally "both at the same time" in a trivial sense, but described by a mathematical object that encodes probabilities for all possible outcomes. Qubits can also become *entangled*, meaning two or more of them share a joint state that can't be described by looking at each one individually. Entanglement is where much of the power comes from: with *n* qubits, the system's state requires describing 2ⁿ amplitudes, so a modest 300 qubits could represent more numbers than there are atoms in the observable universe.
+
+The hard part is that you can't simply read all those amplitudes out — measuring a quantum system collapses it to a single classical answer, chosen at random according to those probabilities. So quantum algorithms are clever choreographies: you apply sequences of quantum operations (gates) that rotate the amplitudes so that wrong answers interfere destructively and cancel out while correct answers interfere constructively and amplify. By the time you measure, the right answer is overwhelmingly likely. This is why quantum speedups are rare and require deep structure in the problem. Shor's algorithm, which factors large numbers exponentially faster than any known classical method, and Grover's algorithm, which searches an unsorted space quadratically faster, are the two famous examples. Building the hardware is brutally difficult, though: qubits are extraordinarily fragile, and heat, vibration, or stray electromagnetic fields cause *decoherence* that destroys their quantum properties in microseconds to milliseconds. Current machines are in what's called the NISQ era (Noisy Intermediate-Scale Quantum), where error rates are high, and much of the field's effort goes into quantum error correction, which requires many noisy physical qubits to encode a single reliable "logical" qubit.
+
+In practice, quantum computers are unlikely to replace your laptop — they won't speed up word processing, web browsing, or most everyday software. Their promise lies in problems that are inherently quantum: simulating molecules and materials, which could transform drug discovery, catalysis, and battery design; optimizing complex systems; and potentially cryptanalysis, since Shor's algorithm would break the RSA and elliptic-curve encryption that secures much of today's internet, which is why "post-quantum" cryptography standards are already being deployed. There's also active research into quantum algorithms for linear algebra and machine learning, though whether these yield broad practical advantages remains an open question. The honest summary is that the field has made real progress — including demonstrations of error correction below threshold, where adding more qubits genuinely improves reliability — but a large-scale, fault-tolerant machine useful for commercially important chemistry is probably still a decade or more away, and claims of imminent disruption should be treated with skepticism.
+
+(574 words, 777 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 1/1
+  tokens/run   : 777.000
+  TTFT         : 1.168s
+  decode  t/s  : 8.082  <- decode phase only
+  decode time  : 96.143s
+  total  time  : 97.310s
+  total   t/s  : 7.985  <- incl. prefill latency
+  PIPELINE     : TTFT=1.168s → 777 tok → decode 96.143s (8.08 t/s) → total 97.310s (7.98 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1852 tok  ttft 1.402s  decode 8.44 t/s
+
+The user wants a Python function that merges two sorted lists in O(n) time, with a docstring and type hints. Let me write a clean, well-documented implementation.
+
+I should consider:
+- Type hints: `Sequence[int]` or generic with TypeVar. Let me provide a generic version using TypeVar with `SupportsRichComparison` maybe, or keep it simple with `list[int]`. A good approach: use TypeVar bound to a comparable protocol.
+- O(n) time: two-pointer merge.
+- Docstring: Google-style or reST with Args, Returns, Raises, Examples.
+- Handle edge cases: empty lists.
+- Maybe mention stability (equal elements — take from first list to preserve stability).
+
+Let me write it.
+
+```python
+from typing import List, TypeVar
+from typing_extensions import Protocol  # or just use SupportsRichComparison from typing (3.12+)
+```
+
+Simplest robust approach:
+
+```python
+from typing import TypeVar
+
+_T = TypeVar("_T")
+
+def merge_sorted(a: list[_T], b: list[_T]) -> list[_T]:
+    ...
+```
+
+But that doesn't guarantee comparability. I could use `SupportsRichComparison` from `typing` (Python 3.12+) or define a Protocol. Let me use a Protocol for broad compatibility, or just note it. Actually, to keep it clean and readable, I'll do a generic version with a Protocol and mention the simpler alternative.
+
+Let me write:
+
+```python
+from typing import Protocol, Sequence, TypeVar, runtime_checkable
+
+
+class _Comparable(Protocol):
+    def __lt__(self, other: object) -> bool: ...
+
+
+_T = TypeVar("_T", bound=_Comparable)
+
+
+def merge_sorted(left: Sequence[_T], right: Sequence[_T]) -> list[_T]:
+    """Merge two sorted sequences into a single sorted list.
+
+    Runs in O(len(left) + len(right)) time and allocates O(n) extra space.
+    The merge is stable: when elements compare equal, the one from ``left``
+    is placed first.
+
+    Args:
+        left: A sequence sorted in ascending order.
+        right: A sequence sorted in ascending order.
+
+    Returns:
+        A new list containing every element of ``left`` and ``right``,
+        sorted in ascending order.
+
+    Raises:
+        TypeError: If elements are not mutually comparable with ``<``.
+
+    Example:
+        >>> merge_sorted([1, 3, 5], [2, 3, 4])
+        [1, 2, 3, 3, 4, 5]
+        >>> merge_sorted([], [0])
+        [0]
+    """
+    merged: list[_T] = []
+    i = j = 0
+    n, m = len(left), len(right)
+
+    while i < n and j < m:
+        if right[j] < left[i]:
+            merged.append(right[j])
+            j += 1
+        else:
+            merged.append(left[i])
+            i += 1
+
+    # One of these slices is empty; extend with the remainder.
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+```
+
+Note: using `right[j] < left[i]` instead of `left[i] <= right[j]` gives stability (equal elements from left come first) and only requires `<` on one side. Good.
+
+Also mention `heapq.merge` as a built-in alternative for multiple/iterable inputs, and note that `list.extend` with slices is O(k).
+
+I could also add a variant that merges in place into the first list, but that's extra. Maybe briefly mention.
+
+Let me also add a quick demo/test under `if __name__ == "__main__":`. Keep it concise.
+
+I'll present the code, then a short explanation of complexity and design choices.
+
+One consideration: `Sequence[_T]` with slicing — `left[i:]` works for Sequence. Fine.
+
+Also note that for `list[int]` only, a simpler signature works. I'll mention it.
+
+Let me write the final answer.## Implementation
+
+```python
+from typing import Protocol, Sequence, TypeVar
+
+
+class _Comparable(Protocol):
+    """Structural type for objects that support the ``<`` operator."""
+
+    def __lt__(self, other: object) -> bool: ...
+
+
+_T = TypeVar("_T", bound=_Comparable)
+
+
+def merge_sorted(left: Sequence[_T], right: Sequence[_T]) -> list[_T]:
+    """Merge two ascending-sorted sequences into one sorted list.
+
+    Uses the classic two-pointer merge from merge sort: it walks both inputs
+    once, so it performs O(n) comparisons where n is the total number of
+    elements, and allocates O(n) extra space for the result.
+
+    The merge is *stable*: when elements compare equal, the element from
+    ``left`` is emitted before the one from ``right``.
+
+    Args:
+        left: A sequence sorted in ascending order.
+        right: A sequence sorted in ascending order.
+
+    Returns:
+        A new list containing all elements of ``left`` and ``right``,
+        sorted in ascending order. Neither input is modified.
+
+    Raises:
+        TypeError: If the elements are not mutually comparable with ``<``.
+
+    Example:
+        >>> merge_sorted([1, 3, 5], [2, 3, 4])
+        [1, 2, 3, 3, 4, 5]
+        >>> merge_sorted([], [0, 0])
+        [0, 0]
+        >>> merge_sorted(["pear", "apple"], ["banana"])
+        ['apple', 'banana', 'pear']
+    """
+    merged: list[_T] = []
+    i = j = 0
+    n, m = len(left), len(right)
+
+    while i < n and j < m:
+        # Compare right-to-left so ties go to `left`, preserving stability.
+        if right[j] < left[i]:
+            merged.append(right[j])
+            j += 1
+        else:
+            merged.append(left[i])
+            i += 1
+
+    # At most one of these is non-empty; extend() copies the remainder in O(k).
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+```
+
+## Why it's O(n)
+
+Each loop iteration advances exactly one index, and the loop runs only while both indices are in range — so at most `len(left) + len(right)` iterations, each doing O(1) work. The two `extend` calls copy the leftover tail, which is also O(n) total. No re-scanning, no sorting, no binary search.
+
+## Design notes
+
+- **`right[j] < left[i]` rather than `left[i] <= right[j]`**: this makes the merge stable *and* requires only one comparison direction, which matters for types where `<=` isn't defined or is expensive.
+- **`Sequence[_T]` instead of `list[_T]`**: accepts tuples, `range`, `str`, etc. If you only ever pass lists, `list[_T]` is a fine, simpler signature.
+- **The `Protocol` bound** documents the comparability requirement statically. If you only need `int`/`float`/`str`, you can drop it entirely and write `def merge_sorted(left: list[float], right: list[float]) -> list[float]`.
+- **Built-in alternative**: `heapq.merge(left, right)` does the same job lazily over *iterables* (no need to materialize inputs) and handles any number of sorted inputs — but it's O(n log k) for k streams, so the explicit two-pointer version is faster for exactly two lists.
+
+## Quick check
+
+```python
+if __name__ == "__main__":
+    import random
+
+    for _ in range(1000):
+        a = sorted(random.randint(0, 50) for _ in range(random.randint(0, 20)))
+        b = sorted(random.randint(0, 50) for _ in range(random.randint(0, 20)))
+        result = merge_sorted(a, b)
+        assert result == sorted(a + b)
+        assert all(result[k] <= result[k + 1] for k in range(len(result) - 1))
+    print("all good")
+```
+
+(964 words, 1852 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 1/1
+  tokens/run   : 1852.000
+  TTFT         : 1.402s
+  decode  t/s  : 8.435  <- decode phase only
+  decode time  : 219.556s
+  total  time  : 220.958s
+  total   t/s  : 8.382  <- incl. prefill latency
+  PIPELINE     : TTFT=1.402s → 1852 tok → decode 219.556s (8.44 t/s) → total 220.958s (8.38 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   998 tok  ttft 1.508s  decode 8.48 t/s
+
+The user asks a classic "train problem." Let me solve it step by step.
+
+Two trains start simultaneously (assumed) from Chicago and NYC, 800 miles apart, moving toward each other. Speeds 60 mph and 80 mph.
+
+Closing speed = 60 + 80 = 140 mph.
+Time = 800 / 140 = 40/7 hours ≈ 5.714 hours = 5 hours 42.857 minutes ≈ 5 h 42 min 51.4 s.
+
+Distance from Chicago: 60 × 40/7 = 2400/7 ≈ 342.857 miles.
+Distance from NYC: 80 × 40/7 = 3200/7 ≈ 457.14 miles.
+Check: 342.857 + 457.143 = 800. ✓
+
+Also note the ratio 60:80 = 3:4, so meeting point divides 800 in 3:4 → 342.86 and 457.14.
+
+I should note assumptions: they travel toward each other, start at same time, straight track. Also note the classic caveat: NYC and Chicago aren't 800 miles apart in a straight line (actually ~715-790 miles depending on measurement; great circle distance Chicago–NYC is about 713 miles / 1147 km). But the problem says 800 miles apart, so use that.
+
+Let me present step by step clearly.
+
+Time in hours: 40/7 ≈ 5.714 h. In minutes: 5.714 × 60 = 342.857 min = 5 h 42.857 min. 0.857 min = 51.4 s. So 5 h 42 min 51 s.
+
+If they start at, say, noon, they meet at ~5:42:51 PM.
+
+Let me write it up nicely.## Setting Up
+
+**Assumptions** (the standard ones for this puzzle): both trains leave at the same time, travel toward each other on the same track, and hold constant speeds.
+
+- Gap: 800 miles
+- Train A (from Chicago): 60 mph
+- Train B (from NYC): 80 mph
+
+## Step 1: Find the closing speed
+
+Since they're moving toward each other, the gap shrinks at the *sum* of their speeds:
+
+$$60 + 80 = 140 \text{ mph}$$
+
+## Step 2: Divide distance by closing speed
+
+$$t = \frac{800}{140} = \frac{40}{7} \approx 5.714 \text{ hours}$$
+
+## Step 3: Convert to hours and minutes
+
+$$0.714 \times 60 = 42.86 \text{ minutes}$$
+
+**They meet in ≈ 5 hours, 42 minutes, 51 seconds.**
+
+(If they depart at noon, they cross paths around 5:43 PM.)
+
+## Step 4: Where do they meet?
+
+- Chicago train: $60 \times \frac{40}{7} = \frac{2400}{7} \approx 342.9$ miles
+- NYC train: $80 \times \frac{40}{7} = \frac{3200}{7} \approx 457.1$ miles
+- Check: $342.9 + 457.1 = 800$ ✓
+
+**Shortcut:** the speeds are in a 3:4 ratio, so the meeting point splits the 800 miles in a 3:4 ratio — i.e., 3/7 and 4/7 of the way.
+
+## Two footnotes
+
+1. **Real-world geography:** Chicago and NYC are actually ~715 miles apart as the crow flies (~790 by rail), so 800 is a made-up number — fine for the math.
+2. **The classic trap:** if the trains *don't* start at the same time, or head in the same direction, or one is chasing the other, the answer changes completely. Worth confirming the setup before trusting the 5h43m.
+
+(491 words, 998 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 1/1
+  tokens/run   : 998.000
+  TTFT         : 1.508s
+  decode  t/s  : 8.484  <- decode phase only
+  decode time  : 117.637s
+  total  time  : 119.144s
+  total   t/s  : 8.376  <- incl. prefill latency
+  PIPELINE     : TTFT=1.508s → 998 tok → decode 117.637s (8.48 t/s) → total 119.144s (8.38 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Qwen4-35B-A3B-UD-IQ4_XS
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   701 tok  ttft 1.942s  decode 8.93 t/s
+
+The user wants only valid JSON, no markdown fences. Let me construct it.
+
+Keys: conference (string), days (array of 3 objects, each with date string, theme string, sessions array of 2 objects with title, speaker, start, end, tags array), sponsors (array of 3 strings).
+
+Let me produce plausible fictional values.{
+  "conference": "Northwind Developer Summit 2025",
+  "days": [
+    {
+      "date": "2025-09-15",
+      "theme": "Foundations and Platform Architecture",
+      "sessions": [
+        {
+          "title": "Designing Resilient Multi-Region Systems",
+          "speaker": "Dr. Amara Osei",
+          "start": "09:30",
+          "end": "10:30",
+          "tags": ["architecture", "reliability", "cloud"]
+        },
+        {
+          "title": "A Practical Introduction to Event-Driven Data Pipelines",
+          "speaker": "Tobias Lindqvist",
+          "start": "11:00",
+          "end": "12:00",
+          "tags": ["data", "streaming", "beginner-friendly"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-16",
+      "theme": "Engineering Culture and Delivery",
+      "sessions": [
+        {
+          "title": "Trunk-Based Development at 400 Engineers",
+          "speaker": "Priya Raghunathan",
+          "start": "09:00",
+          "end": "10:15",
+          "tags": ["devops", "workflow", "case-study"]
+        },
+        {
+          "title": "Mentoring Without Burning Out",
+          "speaker": "Marcus Bell",
+          "start": "13:30",
+          "end": "14:30",
+          "tags": ["teams", "leadership", "career"]
+        }
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "theme": "Applied Machine Learning in Production",
+      "sessions": [
+        {
+          "title": "Serving Models Under Tight Latency Budgets",
+          "speaker": "Hana Watanabe",
+          "start": "10:00",
+          "end": "11:15",
+          "tags": ["ml", "performance", "infrastructure"]
+        },
+        {
+          "title": "Evaluating Retrieval Systems When You Have No Ground Truth",
+          "speaker": "Diego Santoro",
+          "start": "14:00",
+          "end": "15:00",
+          "tags": ["ml", "evaluation", "search"]
+        }
+      ]
+    }
+  ],
+  "sponsors": ["Cobalt Ridge Systems", "Lantern Analytics", "Harborline Cloud"]
+}
+
+(224 words, 701 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Qwen4-35B-A3B-UD-IQ4_XS
+  runs         : 1/1
+  tokens/run   : 701.000
+  TTFT         : 1.942s
+  decode  t/s  : 8.926  <- decode phase only
+  decode time  : 78.532s
+  total  time  : 80.475s
+  total   t/s  : 8.711  <- incl. prefill latency
+  PIPELINE     : TTFT=1.942s → 701 tok → decode 78.532s (8.93 t/s) → total 80.475s (8.71 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Qwen4-35B-A3B-UD-IQ4_XS TTFT=1.505000s tokens=1082.000000 decode_s=127.967000s decode_tps=8.481750 total_s=129.471750s total_tps=8.363500 runs_ok=4 status=ok

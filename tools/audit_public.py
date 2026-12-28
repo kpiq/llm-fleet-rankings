@@ -107,6 +107,13 @@ for name, txt in texts.items():
     # 2026-12-24); every other internal pattern stays strict.
     scan_txt = re.sub(r'\bb1\d{4}\b', '<public-build>', scan_txt)
     scan_txt = re.sub(r'\bv\d+\.\d+\.\d+\b', '<public-version>', scan_txt)
+    # Sanitized benchmark model outputs are generated prose/code; common
+    # English words like "operator" there are model text, not internal-role
+    # references. Keep the internal-term gate for everything else.
+    name_parts = Path(name).parts
+    if (name_parts[:3] == ('docs', 'benchmarks', 'ocak')
+            and 'logs' in name_parts and name.endswith('.log.run')):
+        scan_txt = re.sub(r'\boperator\b', '<model-word>', scan_txt)
     if pat_internal.search(scan_txt):
         problems.append(f'{name}: internal-term match {pat_internal.findall(scan_txt)[:10]}')
     if pat_secret.search(txt):
