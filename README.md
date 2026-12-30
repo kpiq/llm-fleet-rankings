@@ -5,9 +5,9 @@ comparing models on quality, speed, and task fit.
 
 Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
-**Revision stamp:** local fleet Edition 2026-12-29.1 · canonical llama.cpp
-sweep 2026-12-24 (4 runs, 8192-token cap) · Ocak v0.21.0 128K bundle
-2026-12-29 · published 2026-12-29 (exact commit in git history).
+**Revision stamp:** local fleet Edition 2026-12-30.1 · canonical llama.cpp
+sweep 2026-12-30 (4 runs, 8192-token cap) · Ocak v0.21.0 128K bundle
+2026-12-29 · published 2026-12-30 (exact commit in git history).
 
 ## Local Fleet - Current Snapshot
 
@@ -21,13 +21,14 @@ deltas shown. The report includes a routing matrix derived from an
 answer-quality audit and historical audit records for retired/superseded
 variants.
 
-Five GPU speed cells are **Ocak native-vk (Vulkan)** runs where they beat the
+Four GPU speed cells are **Ocak native-vk (Vulkan)** runs where they beat the
 llama.cpp GPU cell on the same GGUF and host: `Flint v1.1 (Q4_K_M)` 8.613
 (v0.21.0, 128K), `Qwen3.8-35B-A3B (Q5_K_M)` 10.151 (v0.19.0, 128K),
-`Qwen4-35B-A3B (UD-IQ4_XS)` 8.839 (v0.16.0, 16K), archived
-`Ornith-1.5-35B-A3B (Q4_K_M)` 9.935 (v0.19.0, 128K), and
-`Muse Glimmer 1.5 30B (INT4)` 2.749 (v0.19.0, 128K). Each model row notes the
-engine, run type, and measured context.
+`Qwen4-35B-A3B (UD-IQ4_XS)` 8.839 (v0.16.0, 16K), and archived
+`Ornith-1.5-35B-A3B (Q4_K_M)` 9.935 (v0.19.0, 128K). `Muse Glimmer 1.5 30B
+(INT4)` is a **llama.cpp Vulkan + DFlash draft** cell at 3.741 t/s
+(Edition 2026-12-30.1), beating Ocak's best 2.749 (v0.19.0, 128K). Each model
+row notes the engine, run type, and measured context.
 
 ## Cloud Fleet - Current Snapshot
 
@@ -66,7 +67,7 @@ Gemma 4 26B +14.2%, Nemotron-3-Omni +13.1%, Qwen3.6 +7.8%; Muse −9.1%,
 Gemma 3 4B −3.3%, Qwen4 −2.1%, Ornith-APEX −1.0%), and TTFT mean was −6.70%
 (Nemotron-3-Nano 7.68→2.15 s). New wired models: Flint v1.1 8.613 t/s and
 Granite 4.2 8B 5.418 t/s. Flint's Ocak GPU run replaces its llama.cpp GPU
-cell in the local ranking (Edition 2026-12-29.1). The 8192-cap figures are
+cell in the local ranking (from Edition 2026-12-29.1 onward). The 8192-cap figures are
 **not directly comparable** to the 512-token-cap series; the 2026-12-28
 v0.20.0 128K, 2026-12-26 v0.19.0 128K, 2026-12-25 v0.17.0 128K and
 2026-12-24 16K 8192-cap editions remain snapshots. The `current/` alias points

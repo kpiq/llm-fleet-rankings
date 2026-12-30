@@ -169,7 +169,7 @@ if local_html.is_file():
     local_txt = local_html.read_text(encoding='utf-8')
     for required in ('<th>IFBench</th>', '<th>GPQA-D</th>', '<th>AIME25/26</th>',
                      '<th>LCB v6</th>', 'class="cov"', 'class="cond"',
-                     'M+', 'M−', 'M◇', 'M·', 'AAII v5.1'):
+                     'M+', 'D+', 'M−', 'M◇', 'M·', 'AAII v5.1'):
         if required not in local_txt:
             problems.append(f'local ranking missing modernized marker: {required}')
     if '<th>HumanEval+</th>' in local_txt:
