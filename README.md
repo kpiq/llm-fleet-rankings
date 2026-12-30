@@ -5,7 +5,7 @@ comparing models on quality, speed, and task fit.
 
 Rendered site: https://kpiq.github.io/llm-fleet-rankings/
 
-**Revision stamp:** local fleet Edition 2026-12-30.1 · canonical llama.cpp
+**Revision stamp:** local fleet Edition 2026-12-30.2 · canonical llama.cpp
 sweep 2026-12-30 (4 runs, 8192-token cap) · Ocak v0.21.0 128K bundle
 2026-12-29 · published 2026-12-30 (exact commit in git history).
 
@@ -27,8 +27,11 @@ llama.cpp GPU cell on the same GGUF and host: `Flint v1.1 (Q4_K_M)` 8.613
 `Qwen4-35B-A3B (UD-IQ4_XS)` 8.839 (v0.16.0, 16K), and archived
 `Ornith-1.5-35B-A3B (Q4_K_M)` 9.935 (v0.19.0, 128K). `Muse Glimmer 1.5 30B
 (INT4)` is a **llama.cpp Vulkan + DFlash draft** cell at 3.741 t/s
-(Edition 2026-12-30.1), beating Ocak's best 2.749 (v0.19.0, 128K). Each model
-row notes the engine, run type, and measured context.
+(Edition 2026-12-30.1 onward), beating Ocak's best 2.749 (v0.19.0, 128K). Each
+model row notes the engine, run type, and measured context. Appendix A carries
+the Oct-11 bench-text audit (historical) plus a 2026-12-30 audit of the four
+families added since; Appendix B's routing matrix groups live and retired rows
+with a Total column.
 
 ## Cloud Fleet - Current Snapshot
 
