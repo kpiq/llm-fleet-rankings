@@ -1,0 +1,22 @@
+### ocak-benchmark run 20261230-201059
+### instance:   granite-4.2-8b-Q4_K_M
+### env file:   ./granite-4.2-8b-Q4_K_M.env
+### model:      granite-4.2-8b-Q4_K_M
+### port:       17600
+### backend:    vk (gpu 0)
+### models dir: ./models
+### build tag:  v0.22.0
+### oneapi:     n/a (vulkan)
+### started:    2026-12-30 22:30:31
+### determinism: --temperature 0 + OCAK_SEED=42 (bench overlay; ocakd has no --seed CLI flag)
+###   # Per-model Ocak sweep instance — native-vk model 'granite-4.2-8b-Q4_K_M'
+###   # Wired 2026-12-28; native-vk support added in Ocak v0.21.0 (v0.20.0 saw it
+###   # as bridge-llama). local-user:ocak 0664.
+###   OCAK_MODEL=granite-4.2-8b-Q4_K_M
+###   OCAK_PORT=17600
+###   OCAK_BACKEND=vk
+###   OCAK_GPU=0
+###   OCAK_MODELS_DIR=./models
+###
+# SWEEP-DRIFT instance=granite-4.2-8b-Q4_K_M samples=1173 gt_cur_mean=1297MHz gt_cur_min=0MHz gt_cur_max=1300MHz gt_act_mean=1298MHz gt_act_min=300MHz gt_act_max=1300MHz pkg_w_mean=20.4W pkg_temp_max=88.0C
+# SWEEP-SUMMARY instance=granite-4.2-8b-Q4_K_M TTFT=0.546500s tokens=1970.750000 decode_s=321.113000s decode_tps=6.166000 total_s=321.659500s total_tps=6.151250 runs_ok=4 status=ok

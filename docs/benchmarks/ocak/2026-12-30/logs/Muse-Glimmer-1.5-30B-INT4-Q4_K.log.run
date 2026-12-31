@@ -1,0 +1,718 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1535 tok  ttft 3.025s  decode 2.66 t/s
+
+We need to explain quantum computing in 3 paragraphs.
+
+We need to consider: Is there any trick? The user prompt: "Explain quantum computing in 3 paragraphs."
+
+We should produce exactly 3 paragraphs. Probably need to be careful: Paragraph definition: separated by blank line. Must be exactly 3 paragraphs.
+
+We should explain quantum computing. Probably simple explanation.
+
+Potential pitfalls: If we add title? That might count as paragraph? Safer to just have 3 paragraphs of text, no extra headings, no bullet lists? Bullet lists might break paragraph count? Probably avoid.
+
+Make 3 paragraphs.
+
+Paragraph 1: What is quantum computing, qubits vs bits, superposition.
+
+Paragraph 2: Entanglement, quantum gates, interference, algorithms.
+
+Paragraph 3: Applications, challenges, current state, future.
+
+Make sure exactly 3 paragraphs. No introductory "Here is..." separate? That would be extra paragraph. So just start directly.
+
+Ensure no trailing extra blank lines create extra paragraph? Typically trailing newline okay. But ensure exactly 3 blocks separated by \n\n.
+
+We must be careful not to accidentally add extra paragraph via line breaks? Single newline within paragraph is okay? Better use single block lines? Usually paragraph separated by blank line. Use double newline between.
+
+Make sure not to use line breaks inside? Could be okay but safer to have each paragraph as one long line? Or wrapped? In markdown, single newline is still same paragraph. But to be safe, make each paragraph a single paragraph block.
+
+Probably produce:
+
+Paragraph1 text...
+
+Paragraph2 text...
+
+Paragraph3 text...
+
+That's it.
+
+Should we consider length? Probably moderate length. 3 paragraphs, each maybe 4-6 sentences.
+
+Make explanation accessible.
+
+Potential nuance: The user might be testing instruction following. Must do exactly 3 paragraphs.
+
+Don't add disclaimer.
+
+Don't add "Paragraph 1:" labels? That would be weird but still paragraph. Better not.
+
+Make sure not to accidentally include extra paragraph due to leading newline? Probably fine.
+
+We should ensure content is accurate.
+
+Quantum computing: uses quantum mechanics principles: superposition, entanglement, interference, measurement.
+
+Qubits can be in superposition of 0 and 1, represented as alpha|0> + beta|1>. Entanglement correlates qubits.
+
+Quantum gates manipulate qubits, reversible, unitary. Algorithms like Shor's, Grover's exploit interference to amplify correct answers.
+
+Challenges: decoherence, error correction, need cryogenic temperatures, scalability.
+
+Applications: cryptography, optimization, drug discovery, materials science, simulation.
+
+Current state: NISQ era, IBM, Google, etc. Not yet fault-tolerant universal quantum computers surpassing classical for practical problems.
+
+Future potential.
+
+Make 3 paragraphs.
+
+Paragraph 1: Introduction, classical bits vs qubits, superposition.
+
+Paragraph 2: How computation works: entanglement, gates, interference, measurement, algorithms.
+
+Paragraph 3: Why it matters, limitations, current state.
+
+Ensure tone educational.
+
+Probably avoid overly technical jargon? But some is okay.
+
+Make sure exactly 3 paragraphs.
+
+Check: Do not add extra line at start? The assistant output should start directly.
+
+Potential trap: If we use em dashes etc fine.
+
+Make sure not to use bullet points.
+
+Make sure not to accidentally split paragraph with line break double.
+
+Let's draft:
+
+Paragraph 1: "Quantum computing is a new approach to computation that uses the principles of quantum mechanics, rather than the classical bits used in ordinary computers, to store and process information. A classical bit can be only in one of two states at a time, 0 or 1, but a quantum bit, or qubit, can exist in a superposition of both states simultaneously, described by a combination of 0 and 1 with associated probabilities. This allows a quantum system with many qubits to represent a vast number of possibilities at once, in principle enabling certain types of calculations to be performed much more efficiently than with classical hardware."
+
+That's good.
+
+Paragraph 2: "Quantum computers manipulate qubits using quantum gates, which apply operations such as rotations and entangling interactions that create correlations between qubits known as entanglement. Unlike classical computation, where intermediate results are typically discarded, quantum algorithms use interference to amplify the probability of correct answers while canceling out incorrect ones, and only measure the final result at the end. This is the basis for algorithms such as Shor's algorithm for factoring large numbers and Grover's algorithm for searching unsorted databases, which offer dramatic speedups over the best known classical methods for specific problems."
+
+Good.
+
+Paragraph 3: "Despite their promise for applications in cryptography, optimization, drug discovery, materials science, and simulating complex physical systems, practical quantum computers face major challenges, including decoherence, where qubits lose their delicate quantum state due to environmental noise, and the difficulty of building and controlling large numbers of high-quality qubits. Today's devices are mostly in the noisy intermediate-scale quantum era, with tens to hundreds of qubits that are useful for research but not yet reliable enough for large-scale, fault-tolerant computation. As researchers develop better error correction, more stable hardware, and new algorithms, quantum computing may eventually solve problems that are intractable for classical computers, though it is expected to complement rather than replace them for most everyday tasks."
+
+That's 3 paragraphs.
+
+Check count: 1,2,3.
+
+Make sure no extra paragraph hidden. Ensure output exactly that.
+
+Potential improvement: Use present tense.
+
+Should we ensure no extra spaces? Fine.
+
+User request simple. Provide answer.
+
+Probably no need for meta commentary.
+
+Make final answer exactly 3 paragraphs.
+
+Double-check: The system says we are Meta AI. No special instructions.
+
+Thus final answer: three paragraphs.
+
+Make sure not to add concluding line separate.
+
+Proceed.Quantum computing is a new approach to computation that uses the principles of quantum mechanics, rather than the classical bits used in ordinary computers, to store and process information. A classical bit can be only in one of two states at a time, 0 or 1, but a quantum bit, or qubit, can exist in a superposition of both states simultaneously, described by a combination of 0 and 1 with associated probabilities. This allows a quantum system with many qubits to represent a vast number of possibilities at once, in principle enabling certain types of calculations to be performed much more efficiently than with classical hardware.
+
+Quantum computers manipulate qubits using quantum gates, which apply operations such as rotations and entangling interactions that create correlations between qubits known as entanglement. Unlike classical computation, where intermediate results are typically discarded, quantum algorithms use interference to amplify the probability of correct answers while canceling out incorrect ones, and only measure the final result at the end. This is the basis for algorithms such as Shor's algorithm for factoring large numbers and Grover's algorithm for searching unsorted databases, which offer dramatic speedups over the best known classical methods for specific problems.
+
+Despite their promise for applications in cryptography, optimization, drug discovery, materials science, and simulating complex physical systems, practical quantum computers face major challenges, including decoherence, where qubits lose their delicate quantum state due to environmental noise, and the difficulty of building and controlling large numbers of high-quality qubits. Today's devices are mostly in the noisy intermediate-scale quantum era, with tens to hundreds of qubits that are useful for research but not yet reliable enough for large-scale, fault-tolerant computation. As researchers develop better error correction, more stable hardware, and new algorithms, quantum computing may eventually solve problems that are intractable for classical computers, though it is expected to complement rather than replace them for most everyday tasks.
+
+(1183 words, 1535 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 1/1
+  tokens/run   : 1535.000
+  TTFT         : 3.025s
+  decode  t/s  : 2.663  <- decode phase only
+  decode time  : 576.499s
+  total  time  : 579.524s
+  total   t/s  : 2.649  <- incl. prefill latency
+  PIPELINE     : TTFT=3.025s → 1535 tok → decode 576.499s (2.66 t/s) → total 579.524s (2.65 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   998 tok  ttft 3.498s  decode 2.76 t/s
+
+We need to write Python function that merges two sorted lists in O(n) time with docstring and type hints.
+
+Probably simple task. Provide function merge_sorted_lists? Or merge? Need type hints. Use typing List? Or built-in list generic Python 3.9+.
+
+Probably provide:
+
+from typing import List, TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """..."""
+    ...
+
+Implementation O(n) two pointers.
+
+Should we handle? Probably provide code block.
+
+User request simple. Probably answer with just function.
+
+Maybe also include example usage? Probably good.
+
+Make docstring thorough: Args, Returns, Complexity.
+
+Use Python 3.9+ syntax: list[T] -> list[T]
+
+Better to use typing for compatibility? Modern is list[T].
+
+Provide function name: merge_sorted_lists
+
+Implementation:
+
+def merge_sorted_lists(a: list[T], b: list[T]) -> list[T]:
+    merged = []
+    i = j = 0
+    len_a, len_b = len(a), len(b)
+    while i < len_a and j < len_b:
+        if a[i] <= b[j]:
+            merged.append(a[i])
+            i += 1
+        else:
+            merged.append(b[j])
+            j += 1
+    merged.extend(a[i:])
+    merged.extend(b[j:])
+    return merged
+
+That's O(n+m).
+
+Add docstring.
+
+Possibly also handle None? No.
+
+Should we ensure stable? Using <= ensures stability.
+
+Provide final answer concise but complete.
+
+Probably user expects just code.
+
+We can output code block python.
+
+Maybe add if __name__ == "__main__": example.
+
+Probably best to keep simple.
+
+The instruction: Write a Python function...
+
+Answer: Provide function.
+
+Probably no extra fluff? Might be okay to have brief intro.
+
+Probably deliver:
+
+```python
+...
+```
+
+Make sure type hints correct.
+
+Use TypeVar bound? Could be Comparable. Use T = TypeVar("T") . Could add bound? Not necessary.
+
+Better: from typing import TypeVar
+
+T = TypeVar("T")
+
+def merge_sorted_lists(first: list[T], second: list[T]) -> list[T]:
+    """
+    Merge two sorted lists into a single sorted list in O(n) time.
+
+    Args:
+        first: A list sorted in ascending order.
+        second: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both lists, sorted in ascending order.
+
+    Complexity:
+        Time: O(n + m), where n and m are lengths...
+        Space: O(n + m) for result.
+    """
+    ...
+
+That's good.
+
+Potential nuance: O(n) time - if n is total length.
+
+Make sure function works.
+
+Should we consider using generic Sequence? list is fine.
+
+Probably answer done.
+
+User likely testing LLM? Simple.
+
+We should not overcomplicate.
+
+Provide final answer.
+
+Possibly also mention stable merge.
+
+Add example in docstring? Could add doctest.
+
+Add:
+
+Examples:
+    >>> merge_sorted_lists([1,3,5], [2,4,6])
+    [1,2,3,4,5,6]
+
+Good.
+
+Make final output clean.
+
+Probably no need for extra explanation outside code block, but a short intro sentence okay.
+
+Probably deliver just code.
+
+Instruction from system: We are Meta AI... No special constraints.
+
+Answer in friendly tone.
+
+Probably final answer: code block.
+
+Ensure formatting correct.
+
+Let's produce final answer.```python
+from typing import TypeVar
+
+T = TypeVar("T")
+
+
+def merge_sorted_lists(first: list[T], second: list[T]) -> list[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        first: A list sorted in ascending order.
+        second: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from both lists,
+        sorted in ascending order.
+
+    Complexity:
+        Time: O(n + m), where n and m are the lengths of the input lists.
+        Space: O(n + m) for the resulting list.
+
+    Example:
+        >>> merge_sorted_lists([1, 3, 5], [2, 4, 6])
+        [1, 2, 3, 4, 5, 6]
+    """
+    merged: list[T] = []
+    i = j = 0
+
+    while i < len(first) and j < len(second):
+        if first[i] <= second[j]:
+            merged.append(first[i])
+            i += 1
+        else:
+            merged.append(second[j])
+            j += 1
+
+    # Append any remaining elements from either list
+    merged.extend(first[i:])
+    merged.extend(second[j:])
+
+    return merged
+```
+
+(567 words, 998 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 1/1
+  tokens/run   : 998.000
+  TTFT         : 3.498s
+  decode  t/s  : 2.762  <- decode phase only
+  decode time  : 361.323s
+  total  time  : 364.821s
+  total   t/s  : 2.736  <- incl. prefill latency
+  PIPELINE     : TTFT=3.498s → 998 tok → decode 361.323s (2.76 t/s) → total 364.821s (2.74 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1344 tok  ttft 2.951s  decode 2.64 t/s
+
+We need to answer step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?
+
+We need to interpret problem. Probably trains heading towards each other? Chicago to NYC distance ~ 800 miles? Actually Chicago to NYC is about 800 miles by rail? Approx 790 miles. So they leave simultaneously? Assume they leave at same time, heading toward each other.
+
+Then relative speed = 60+80 = 140 mph. Time = distance / relative speed = 800 / 140 = 5.714... hours = 5 hours 42 minutes 51 seconds approx 5h 43 min.
+
+Step by step.
+
+Probably need to explain.
+
+User prompt: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+We should provide step-by-step solution.
+
+Possibly ambiguous: Do they leave at same time? Assume yes. Heading towards each other.
+
+We can show equations: Let t = time. Distance traveled by Chicago train = 60t. NYC train = 80t. Sum = 800. So 140t = 800 => t = 5.71...
+
+Also distance from Chicago: 60 * 5.714 = 342.86 miles. From NYC: 457.14 miles.
+
+If they leave at different times? Not given.
+
+Probably answer simple.
+
+Should we ask clarifying? Probably just answer assuming simultaneous departure toward each other.
+
+Make step by step clear.
+
+Possibly user wants tutoring style.
+
+We can format nicely.
+
+Step 1: Identify given.
+Step 2: Find closing speed.
+Step 3: Use formula time = distance / speed.
+Step 4: Calculate.
+Step 5: Convert decimal to hours minutes.
+
+800/140 = 80/14 = 40/7 = 5 5/7 hours.
+
+5/7 hour = 5/7 * 60 = 300/7 = 42.857 minutes = 42 min + 0.857*60 = 51.4 seconds.
+
+So approx 5 hours, 43 minutes after departure.
+
+If they left at e.g., 9am, they'd meet at 2:43 pm.
+
+Probably that's it.
+
+Could also discuss if they go same direction? No, Chicago and NYC trains presumably towards each other.
+
+Make answer pedagogical.
+
+User likely expects simple math homework help.
+
+We should not overcomplicate.
+
+Potentially add check.
+
+Use bullet points.
+
+Probably use friendly tone.
+
+Make sure not to hallucinate extra assumptions? State assumption: leave at same time, travel directly toward each other at constant speed.
+
+Step by step.
+
+Possibly also show alternative method: proportion.
+
+Probably answer in final channel.
+
+Should we use LaTeX? Could.
+
+Probably simple text.
+
+User: "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?"
+
+Answer: After 5.71 hours.
+
+Make step by step.
+
+Potentially add diagram description? Not needed.
+
+Make final answer concise but thorough.
+
+Probably also note: If they don't leave same time, need more info.
+
+Probably best to answer.
+
+Use headings: Step 1, Step 2...
+
+Make sure units correct.
+
+Potentially user is testing? Might be trick? Chicago to NYC 800 mi apart. Train leaves Chicago at 60 mph and another leaves NYC at 80 mph. When do they meet? Answer as above.
+
+Ensure no policy violation. It's safe.
+
+We can respond.
+
+Probably add final answer bold.
+
+Make tone helpful.
+
+Possibly user wants step-by-step reasoning for LLM? No.
+
+Probably deliver.
+
+We could also ask follow-up? Not needed.
+
+Make answer final.
+
+Use plain English.
+
+Probably include formula: distance = speed * time.
+
+Ok.
+
+Potential nuance: mph = miles per hour.
+
+Closing speed = sum because moving toward each other.
+
+Ok.
+
+Deliver final answer.
+
+Probably use numbered list.
+
+Add check: 60 * 5.714 = 342.9, 80 * 5.714 = 457.1, sum = 800. Good.
+
+Done.
+
+Should we consider significant figures? 800 mi maybe 1 sig fig? But treat as exact.
+
+Answer: ~5 hours 43 minutes after they start.
+
+If want more precision: 5h 42m 51s.
+
+Compute: 40/7 hours = 5 + 5/7. 5/7 * 3600 seconds = 18000/7 = 2571.428... seconds = 42 min 51.428 sec. Yes.
+
+So 5h 42m 51s.
+
+Round to 5h 43m.
+
+Ok.
+
+Probably answer that.
+
+Make final output friendly.
+
+Potentially user is non-native English? Keep simple sentences.
+
+Use step by step.
+
+Probably final answer should be short.
+
+Don't overdo formatting? Use markdown bold.
+
+Ok produce final answer.Assuming they leave at the **same time** and travel **toward each other** at constant speed:
+
+### Step 1: Find the closing speed
+When two objects move toward each other, their speeds add up.
+
+$$60 \text{ mph} + 80 \text{ mph} = 140 \text{ mph}$$
+
+This is how fast the distance between them is shrinking.
+
+### Step 2: Use distance = speed × time
+We want the time to cover the 800 miles between them.
+
+$$ \text{Time} = \frac{\text{Distance}}{\text{Speed}} $$
+
+$$ t = \frac{800 \text{ miles}}{140 \text{ mph}} $$
+
+### Step 3: Calculate
+$$ t = \frac{800}{140} = \frac{40}{7} \approx 5.71 \text{ hours} $$
+
+### Step 4: Convert to hours and minutes
+$0.71$ of an hour is:
+$$ 0.714 \times 60 \approx 42.9 \text{ minutes} $$
+
+**They meet about 5 hours and 43 minutes after they leave.**
+
+Check: In that time the Chicago train travels $60 \times 5.71 \approx 343$ miles, and the NYC train travels $80 \times 5.71 \approx 457$ miles. $343 + 457 = 800$ miles.
+
+(851 words, 1344 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 1/1
+  tokens/run   : 1344.000
+  TTFT         : 2.951s
+  decode  t/s  : 2.644  <- decode phase only
+  decode time  : 508.270s
+  total  time  : 511.221s
+  total   t/s  : 2.629  <- incl. prefill latency
+  PIPELINE     : TTFT=2.951s → 1344 tok → decode 508.270s (2.64 t/s) → total 511.221s (2.63 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Muse-Glimmer-1.5-30B-INT4-Q4_K
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1369 tok  ttft 3.349s  decode 3.04 t/s
+
+Return only valid JSON (no markdown fences): an object with keys 'conference' (string), 'days' (array of 3 objects, each with 'date' string, 'theme' string, and 'sessions' array of 2 objects with 'title' string, 'speaker' string, 'start' string, 'end' string, and 'tags' array of strings), and 'sponsors' (array of 3 strings). Use plausible fictional values.
+
+We need to return only valid JSON (no markdown fences): an object with keys 'conference' (string), 'days' (array of 3 objects, each with 'date' string, 'theme' string, and 'sessions' array of 2 objects with 'title' string, 'speaker' string, 'start' string, 'end' string, and 'tags' array of strings), and 'sponsors' (array of 3 strings). Use plausible fictional values.
+
+We must output only JSON. No markdown fences. So just raw JSON.
+
+Structure:
+
+{
+  "conference": "...",
+  "days": [
+    {
+      "date": "...",
+      "theme": "...",
+      "sessions": [
+        {
+          "title": "...",
+          "speaker": "...",
+          "start": "...",
+          "end": "...",
+          "tags": ["...", "..."]
+        },
+        {
+          ...
+        }
+      ]
+    },
+    ...
+  ],
+  "sponsors": ["...", "...", "..."]
+}
+
+Need 3 days, each 2 sessions.
+
+Use plausible fictional values.
+
+Make sure valid JSON. No trailing commas. Use double quotes.
+
+Probably dates like "2026-05-12" etc.
+
+Conference: "FutureTech Summit 2026" or something.
+
+Themes: "AI and Machine Learning", "Cloud and DevOps", "Cybersecurity and Privacy"
+
+Sessions titles plausible.
+
+Speakers fictional names: Dr. Elena Vasquez, Marcus Chen, etc.
+
+Start/end: "09:00", "10:30" etc.
+
+Tags array of strings: ["AI", "Python"] etc.
+
+Sponsors: 3 strings: "NovaCloud Inc.", "QuantumLeap Systems", "BrightByte Technologies"
+
+Ensure only JSON output. No extra text. No explanation.
+
+Probably need to be careful: The instruction: Return only valid JSON (no markdown fences). So output exactly JSON.
+
+Make it pretty? Pretty printed JSON is still valid. Probably okay. Safer to output pretty? Usually yes. Might be okay either. Use indentation 2 spaces.
+
+Ensure keys exactly: 'conference', 'days', 'sponsors'. Inside days: 'date', 'theme', 'sessions'. Inside sessions: 'title', 'speaker', 'start', 'end', 'tags'.
+
+Order maybe not important but follow that order.
+
+Make 3 days.
+
+Day1: date "2026-09-14", theme "Artificial Intelligence and Data Science"
+Session1: title "Transformers in Production: Lessons Learned", speaker "Dr. Amara Okafor", start "09:00", end "10:30", tags ["AI", "Machine Learning", "NLP"]
+Session2: title "Building Ethical AI Pipelines", speaker "Jonas Lindqvist", start "11:00", end "12:30", tags ["Ethics", "AI Governance", "Data"]
+
+Day2: date "2026-09-15", theme "Cloud Infrastructure and DevOps"
+Session1: title "Serverless Architectures at Scale", speaker "Priya Nair", start "09:00", end "10:30", tags ["Cloud", "Serverless", "AWS"]
+Session2: title "GitOps and Continuous Delivery", speaker "Diego Ramirez", start "13:00", end "14:30", tags ["DevOps", "CI/CD", "Kubernetes"]
+
+Day3: date "2026-09-16", theme "Cybersecurity and Future Technologies"
+Session1: title "Zero Trust Security Models", speaker "Sarah Kim", start "09:00", end "10:30", tags ["Security", "Zero Trust", "Network"]
+Session2: title "Quantum Computing: Hype vs Reality", speaker "Dr. Felix Wagner", start "11:00", end "12:30", tags ["Quantum", "Emerging Tech", "Research"]
+
+Sponsors: ["CloudNova", "DataForge Systems", "SecureSphere Inc."]
+
+Conference: "Global Tech Innovation Summit 2026"
+
+Make sure JSON valid.
+
+Potential pitfalls: Ensure no single quotes. Use double quotes.
+
+Output only JSON.
+
+Probably no newline at start? Just start with {.
+
+Proceed.{"conference": "Global Tech Innovation Summit 2026", "days": [{"date": "2026-09-14", "theme": "Artificial Intelligence and Data Science", "sessions": [{"title": "Transformers in Production: Lessons Learned", "speaker": "Dr. Amara Okafor", "start": "09:00", "end": "10:30", "tags": ["AI", "Machine Learning", "NLP"]}, {"title": "Building Ethical AI Pipelines", "speaker": "Jonas Lindqvist", "start": "11:00", "end": "12:30", "tags": ["Ethics", "AI Governance", "Data"]}]}, {"date": "2026-09-15", "theme": "Cloud Infrastructure and DevOps", "sessions": [{"title": "Serverless Architectures at Scale", "speaker": "Priya Nair", "start": "09:00", "end": "10:30", "tags": ["Cloud", "Serverless", "AWS"]}, {"title": "GitOps and Continuous Delivery", "speaker": "Diego Ramirez", "start": "13:00", "end": "14:30", "tags": ["DevOps", "CI/CD", "Kubernetes"]}]}, {"date": "2026-09-16", "theme": "Cybersecurity and Future Technologies", "sessions": [{"title": "Zero Trust Security Models", "speaker": "Sarah Kim", "start": "09:00", "end": "10:30", "tags": ["Security", "Zero Trust", "Network"]}, {"title": "Quantum Computing: Hype vs Reality", "speaker": "Dr. Felix Wagner", "start": "11:00", "end": "12:30", "tags": ["Quantum", "Emerging Tech", "Research"]}]} ], "sponsors": ["CloudNova", "DataForge Systems", "SecureSphere Inc."]}
+
+(631 words, 1369 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Muse-Glimmer-1.5-30B-INT4-Q4_K
+  runs         : 1/1
+  tokens/run   : 1369.000
+  TTFT         : 3.349s
+  decode  t/s  : 3.037  <- decode phase only
+  decode time  : 450.777s
+  total  time  : 454.126s
+  total   t/s  : 3.015  <- incl. prefill latency
+  PIPELINE     : TTFT=3.349s → 1369 tok → decode 450.777s (3.04 t/s) → total 454.126s (3.01 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Muse-Glimmer-1.5-30B-INT4-Q4_K TTFT=3.205750s tokens=1311.500000 decode_s=474.217250s decode_tps=2.776500 total_s=477.423000s total_tps=2.757250 runs_ok=4 status=ok

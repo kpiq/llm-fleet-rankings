@@ -1,0 +1,519 @@
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Flint-v1.1-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Explain quantum computing in 3 paragraphs.
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   989 tok  ttft 0.598s  decode 9.91 t/s
+
+1.  **Analyze the Request**:
+    *   Topic: Quantum computing.
+    *   Constraint: Exactly 3 paragraphs.
+    *   Goal: Explain the concept clearly and comprehensively.
+
+2.  **Deconstruct the Topic (Quantum Computing)**:
+    *   *Paragraph 1*: The fundamental difference from classical computing (bits vs. qubits, superposition, entanglement).
+    *   *Paragraph 2*: How it works (quantum gates, algorithms, measurement/decoherence).
+    *   *Paragraph 3*: Applications and current state/challenges (cryptography, drug discovery, optimization, error correction).
+
+3.  **Drafting - Paragraph 1 (The Core Concept)**:
+    *   Classical computers use bits (0 or 1). Quantum computers use qubits.
+    *   Qubits can exist in superposition (0 and 1 simultaneously).
+    *   Entanglement links qubits so the state of one instantly correlates with another, regardless of distance.
+    *   *Draft*: Classical computers process information as binary bits, which are strictly either 0 or 1. Quantum computers, in contrast, leverage the principles of quantum mechanics, utilizing qubits. Unlike a bit, a qubit can exist in a state of superposition, meaning it can represent both 0 and 1 simultaneously. Furthermore, qubits can become entangled, creating a powerful correlation where the state of one instantly influences the state of another, no matter the distance between them. This allows a quantum computer to process a vast number of possibilities at once, rather than sequentially.
+
+4.  **Drafting - Paragraph 2 (How it works)**:
+    *   Operations are performed via quantum gates (reversible).
+    *   Interference is used to amplify correct answers and cancel out wrong ones.
+    *   Measurement collapses the superposition, yielding a probabilistic result.
+    *   *Draft*: Computation in quantum computers is performed through quantum gates, which manipulate the qubits' probability amplitudes. By carefully designing sequences of these gates, algorithms can use quantum interference to amplify the probability of correct solutions while suppressing incorrect ones. However, this fragile state is easily disturbed by the environment, a problem known as decoherence. To maintain coherence long enough to solve complex problems, quantum computers require extreme isolation and sophisticated error correction techniques, as the act of measuring the qubits (to get an answer) inevitably collapses their superposition into a single, definite state.
+
+5.  **Drafting - Paragraph 3 (Applications and Current State)**:
+    *   Potential applications: drug discovery, materials science, cryptography (breaking RSA), optimization (logistics, finance).
+    *   Current state: NISQ (Noisy Intermediate-Scale Quantum) era, still early, but rapidly advancing.
+    *   *Draft*: The potential applications are transformative across numerous fields. Quantum computers could simulate molecular interactions to discover new drugs and materials, solve complex optimization problems in logistics and finance, and break current encryption standards by factoring large numbers exponentially faster. However, we are currently in the "NISQ" (Noisy Intermediate-Scale Quantum) era, where devices have limited qubits and high error rates. Despite these challenges, rapid advancements in hardware and software are pushing the field forward, with researchers aiming to build fault-tolerant quantum computers in the coming decades that will fully unlock this revolutionary technology.Classical computers process information as binary bits, which are strictly either 0 or 1. Quantum computers, in contrast, leverage the principles of quantum mechanics, utilizing qubits. Unlike a bit, a qubit can exist in a state of superposition, meaning it can represent both 0 and 1 simultaneously. Furthermore, qubits can become entangled, creating a powerful correlation where the state of one instantly influences the state of another, no matter the distance between them. This allows a quantum computer to process a vast number of possibilities at once, rather than sequentially.
+
+Computation in quantum computers is performed through quantum gates, which manipulate the qubits' probability amplitudes. By carefully designing sequences of these gates, algorithms can use quantum interference to amplify the probability of correct solutions while suppressing incorrect ones. However, this fragile state is easily disturbed by the environment, a problem known as decoherence. To maintain coherence long enough to solve complex problems, quantum computers require extreme isolation and sophisticated error correction techniques, as the act of measuring the qubits (to get an answer) inevitably collapses their superposition into a single, definite state.
+
+The potential applications are transformative across numerous fields. Quantum computers could simulate molecular interactions to discover new drugs and materials, solve complex optimization problems in logistics and finance, and break current encryption standards by factoring large numbers exponentially faster. However, we are currently in the "NISQ" (Noisy Intermediate-Scale Quantum) era, where devices have limited qubits and high error rates. Despite these challenges, rapid advancements in hardware and software are pushing the field forward, with researchers aiming to build fault-tolerant quantum computers in the coming decades that will fully unlock this revolutionary technology.
+
+(736 words, 989 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Flint-v1.1-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 989.000
+  TTFT         : 0.598s
+  decode  t/s  : 9.911  <- decode phase only
+  decode time  : 99.791s
+  total  time  : 100.389s
+  total   t/s  : 9.852  <- incl. prefill latency
+  PIPELINE     : TTFT=0.598s → 989 tok → decode 99.791s (9.91 t/s) → total 100.389s (9.85 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Flint-v1.1-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Write a Python function that merges two sorted lists in O(n) time with docstring…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   846 tok  ttft 0.441s  decode 9.57 t/s
+
+We need to write a Python function that merges two sorted lists in O(n) time. The function should have docstring and type hints. The user didn't specify if the lists are of numbers or any comparable items. We'll assume generic comparable items.
+
+We need to implement merge of two sorted lists, like the merge step in merge sort. The function should take two lists, say list1 and list2, and return a new list containing all elements from both, in sorted order. Since they are already sorted, we can do a linear merge.
+
+We'll write a function `merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]` where T is a TypeVar bound to comparable? Actually we can use `TypeVar('T')` and assume T is comparable (like numbers or strings). We'll use `from typing import List, TypeVar`. We'll also include docstring.
+
+We need to ensure O(n) where n is total length. We'll use two pointers.
+
+Edge cases: empty lists.
+
+We'll write the function with type hints: `def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:` and import List from typing. We'll also import TypeVar.
+
+We'll write docstring explaining parameters and return.
+
+We'll also consider if we need to handle lists that are not sorted? The problem says "merges two sorted lists", so we assume they are sorted. We'll not check.
+
+We'll produce a clean implementation.
+
+Let's write the code.
+
+We'll also include a simple example in docstring? Not necessary but can.
+
+We'll output the function definition.
+
+We'll also include the necessary imports.
+
+We'll write:
+
+```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        list1: A list sorted in ascending order.
+        list2: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from list1 and list2, sorted in ascending order.
+
+    Time complexity: O(n) where n is the total number of elements in both lists.
+    """
+    merged = []
+    i = j = 0
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    # Append remaining elements
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+    return merged
+```
+
+That's it. We'll output that.
+
+But the user might want just the function, not the whole script. We'll provide the function with imports.
+
+We'll also note that we used `<=` to maintain stability (if equal, take from list1). That's fine.
+
+We'll output the code block.```python
+from typing import List, TypeVar
+
+T = TypeVar('T')
+
+def merge_sorted_lists(list1: List[T], list2: List[T]) -> List[T]:
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        list1: A list sorted in ascending order.
+        list2: A list sorted in ascending order.
+
+    Returns:
+        A new list containing all elements from list1 and list2, sorted in ascending order.
+
+    Time complexity: O(n) where n is the total number of elements in both lists.
+    """
+    merged = []
+    i = j = 0
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+    # Append remaining elements from either list
+    if i < len(list1):
+        merged.extend(list1[i:])
+    if j < len(list2):
+        merged.extend(list2[j:])
+    return merged
+```
+
+(527 words, 846 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Flint-v1.1-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 846.000
+  TTFT         : 0.441s
+  decode  t/s  : 9.574  <- decode phase only
+  decode time  : 88.365s
+  total  time  : 88.806s
+  total   t/s  : 9.526  <- incl. prefill latency
+  PIPELINE     : TTFT=0.441s → 846 tok → decode 88.365s (9.57 t/s) → total 88.806s (9.53 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Flint-v1.1-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   3357 tok  ttft 0.224s  decode 8.04 t/s
+
+We need answer user. Need solve. Need be careful: "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" Need interpret: two trains, one from Chicago to NYC? Another from NYC to Chicago? They are 800 miles apart, speeds 60 and 80 mph. Need find time until meet. Since moving toward each other, relative speed 140 mph, distance 800, time = 800/140 = 5.714... hours = 5 hours 42.857 min = 5h 42m 51.4s? Need maybe "when" could mean at what time? Need departure times? Not specified. Need maybe "when do they meet" means after how long? Need step by step.
+
+Need include step-by-step. Need maybe mention if they leave simultaneously? The question says "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" It doesn't explicitly say simultaneous departure. But likely assume they leave at same time? Need maybe state assumption: assuming they leave at the same time. Need compute.
+
+Let's parse: "if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" Could be from Chicago to NYC and NYC to Chicago? "another leaves NYC at 80mph" likely from NYC toward Chicago. They are 800 miles apart. Need meet. Since one from Chicago speed 60, one from NYC speed 80. They approach each other. Combined speed = 140 mph. Time = distance / combined speed = 800/140 = 40/7 hours ≈ 5.714 hours = 5 hours 42.857 minutes. Need maybe "when" maybe "after 5.714 hours from departure" or "at 5:42:51 PM if they leave at noon"? Need maybe include.
+
+Need maybe also compute meeting point? Could be useful: distance from Chicago = 60 * (40/7) = 2400/7 ≈ 342.857 miles; from NYC = 80 * (40/7) = 3200/7 ≈ 457.143 miles; sum = 800. Need maybe mention.
+
+Need maybe "when do they meet" could ask "when" as in "at what time" if departure times known? Not given. Need maybe say "If they leave at the same time, they meet 5 hours 42 minutes 51 seconds later." Need maybe "assuming simultaneous departure." Need maybe include "If not simultaneous, need departure times."
+
+Need maybe step-by-step: 
+1. Distance between them = 800 miles.
+2. Speeds: 60 mph and 80 mph, moving toward each other.
+3. Their closing speed = 60 + 80 = 140 mph.
+4. Time until meet = distance / closing speed = 800 / 140 = 40/7 hours.
+5. Convert: 40/7 hours = 5 + 5/7 hours? Wait 40/7 = 5.7142857 = 5 + 5/7? 5/7 = 0.7142857 yes. 5/7 hour = (5/7)*60 = 300/7 = 42.857 min = 42 min + 0.857*60 = 51.43 sec. So 5 hours 42 minutes 51.4 seconds.
+Need maybe "5 hours 42 minutes 51 seconds" (round to nearest second: 5h 42m 51s? Let's compute: 0.857142857 hours? Wait 5/7 hour = 0.7142857 hours? No 5/7 = 0.7142857 hours? Actually 5/7 = 0.7142857, yes hours? Wait 5/7 hours = 0.7142857 hours? No 5/7 = 0.7142857, but 0.714 hours = 42.857 minutes. Yes. 0.857142857 minutes? Let's compute carefully: 5/7 hour = (5/7)*60 = 300/7 = 42.857142857 minutes. 0.857142857 minutes = 51.4285714 seconds. So 5 hours 42 minutes 51.43 seconds. Good.
+
+Need maybe "when" maybe "at 5:42:51 after departure" not "5:42:51 PM" unless departure time known. Need maybe include "If they leave at noon, they meet at 5:42:51 PM." But not specified. Need maybe mention.
+
+Need maybe consider if "train leaves Chicago at 60mph and another leaves NYC at 80mph" could mean both are traveling in same direction? Wait "another leaves NYC at 80mph" maybe from NYC to Chicago? Usually "leaves Chicago at 60mph and another leaves NYC at 80mph" could be two trains on same route? If one leaves Chicago heading to NYC at 60 mph, and another leaves NYC heading to Chicago at 80 mph, they are moving toward each other. If they are 800 miles apart, yes.
+
+Need maybe maybe "when do they meet 800mi apart?" Could be "when do they meet [if they are] 800mi apart?" Need maybe answer.
+
+Need maybe include "assuming they start at the same time and head toward each other." Need maybe "If they don't start at same time, need departure times."
+
+Need maybe maybe there is a trick: Since one leaves Chicago at 60 mph and another leaves NYC at 80 mph, if they are 800 miles apart, they meet after 5.714 hours. But maybe "when" could be "at what time" if "leaves Chicago at 60mph" maybe "at 60mph" not "at 60 mph" maybe "leaves Chicago at 60mph" means "leaves Chicago at 60 mph" no time. Need maybe not overcomplicate.
+
+Need maybe produce final answer with step-by-step. Need maybe use "relative speed" and "distance/time". Need maybe include "They meet after 5 hours and 42.9 seconds? Wait 5h 42m 51s." Need maybe include "5.714 hours" maybe.
+
+Need maybe maybe need "when do they meet 800mi apart?" Could be "when do they meet [if the distance between them is 800 miles]?" Need maybe answer: "They meet after 5.714 hours (about 5 hours 43 minutes)." Need maybe include "At that time, the train from Chicago has traveled about 342.9 miles, and the train from NYC has traveled about 457.1 miles." Need maybe include.
+
+Need maybe maybe need "step by step" so final should be structured.
+
+Need maybe maybe include "If they leave at the same time" in first line. Need maybe maybe "Assuming both trains start at the same time and move toward each other." Need maybe maybe "If not, the meeting time depends on departure times."
+
+Need maybe maybe include "Let t be time in hours. Distance between them decreases at 60+80=140 mph. 800 = 140t => t = 800/140 = 40/7 ≈ 5.714 h." Need maybe maybe "Convert to hours/minutes: 0.714 h = 42.857 min = 42 min 51 sec." Need maybe maybe "So they meet 5 hours, 42 minutes, and about 51 seconds after departure."
+
+Need maybe maybe include "If they leave at noon, they meet at 5:42:51 PM." Need maybe maybe "If they leave at 8 AM, meet at 1:42:51 PM." But not necessary.
+
+Need maybe maybe include "The meeting point is 342.9 miles from Chicago and 457.1 miles from NYC." Need maybe maybe include.
+
+Need maybe maybe answer in a friendly way.
+
+Need maybe maybe consider "another leaves NYC at 80mph" could be "another leaves NYC at 80mph" maybe "another train leaves NYC at 80 mph" and "a train leaves Chicago at 60 mph" maybe both are moving in same direction? Wait if one leaves Chicago at 60 mph and another leaves NYC at 80 mph, if they are 800 miles apart, and the one from NYC is faster, could it catch up? But if they are moving in same direction? Let's think: Suppose train A leaves Chicago heading toward NYC at 60 mph. Train B leaves NYC heading toward Chicago at 80 mph. They are moving toward each other. If instead train B leaves NYC heading toward Chicago? Yes.
+
+But if both are moving in same direction? "another leaves NYC at 80mph" could be "another leaves NYC at 80mph" maybe heading toward Chicago? Usually "leaves NYC" implies from NYC toward Chicago? Need maybe not.
+
+Need maybe maybe "when do they meet 800mi apart?" Could be "when do they meet [if they are] 800mi apart?" Need maybe maybe "They meet after 5.714 hours, not when the distance is 800mi? Actually they are initially 800mi apart; after time t, distance between them decreases. They meet when distance = 0. Need maybe maybe "when do they meet 800mi apart?" Could be "when do they meet [with] 800mi apart?" Hmm.
+
+Need maybe maybe include "They are 800 miles apart initially; after t hours, the sum of distances traveled equals 800." Need maybe maybe.
+
+Need maybe maybe include "Since they are moving toward each other, their relative speed is sum of speeds." Need maybe maybe.
+
+Need maybe maybe include "No need to know individual positions; only relative speed matters." Need maybe maybe.
+
+Need maybe maybe include "If the trains are 800 miles apart and one leaves Chicago at 60 mph and the other leaves NYC at 80 mph, they will meet after 5.714 hours." Need maybe maybe.
+
+Need maybe maybe include "At that time, the train from Chicago has traveled 342.857 miles, and the train from NYC has traveled 457.143 miles." Need maybe maybe.
+
+Need maybe maybe include "Check: 342.857 + 457.143 = 800." Need maybe maybe.
+
+Need maybe maybe include "The faster train from NYC travels more distance because it starts later? Actually if simultaneous, faster train travels more: 457.14 vs 342.86. Sum 800." Need maybe maybe.
+
+Need maybe maybe include "If they leave at different times, the meeting time is not determined by distance alone; need departure times." Need maybe maybe.
+
+Need maybe maybe final answer should be concise but step-by-step. Need maybe maybe use bullet points.
+
+Need maybe maybe include "Assuming simultaneous departure" in final.
+
+Need maybe maybe maybe "when" could be "at what time" maybe need "If they leave at the same time, they meet 5 hours 42 minutes 51 seconds later." Need maybe maybe.
+
+Need maybe maybe include "If the departure time is, say, 8:00 AM, then they meet at 1:42:51 PM." But not necessary.
+
+Need maybe maybe maybe "800mi apart" maybe "800 miles apart" not "800mi apart" okay.
+
+Need maybe maybe maybe "Step by step: if a train leaves Chicago at 60mph and another leaves NYC at 80mph, when do they meet 800mi apart?" Need maybe maybe answer in "Step 1: ..." etc.
+
+Need maybe maybe maybe "They meet after 5.714 hours, not 5.714 hours from now? Need maybe maybe.
+
+Need maybe maybe maybe "Let's solve: Let t be hours after the first train leaves. The distance between them decreases at 60+80=140 mph. So 800 = 140t. t = 800/140 = 5.7142857 hours. 0.7142857 hours * 60 = 42.857 min = 42 min 51 sec. So t = 5 h 42 min 51 sec. If they leave at the same time, they meet 5 h 42 min 51 sec later." Need maybe maybe.
+
+Need maybe maybe include "At that time, the train from Chicago has traveled 60 * 5.714 = 342.857 miles; the train from NYC has traveled 80 * 5.714 = 457.143 miles." Need maybe maybe.
+
+Need maybe maybe maybe "They meet at a point about 342.9 miles from Chicago and 457.1 miles from NYC." Need maybe maybe.
+
+Need maybe maybe maybe "If the trains are not leaving simultaneously, the problem is underdetermined." Need maybe maybe.
+
+Need maybe maybe maybe "Need to know departure times." Need maybe maybe.
+
+Need maybe maybe maybe "Let's include that caveat." Need maybe maybe.
+
+Need maybe maybe maybe "I assume they leave at the same time." Need maybe maybe.
+
+Need maybe maybe maybe "If not, tell me departure times." Need maybe maybe.
+
+Need maybe maybe maybe "Final answer: 5 hours 42 minutes 51 seconds after departure (assuming simultaneous departure)." Need maybe maybe.
+
+Need maybe maybe maybe "Let's craft final with step-by-step and caveat."
+
+Need maybe maybe maybe "Need maybe not too long. Desired oververbosity 5. So moderate.
+
+Need maybe maybe maybe "Let's produce final:
+
+Assuming both trains leave at the same time and head toward each other:
+
+1. Distance between them: 800 miles.
+2. Speeds: 60 mph and 80 mph.
+3. Since they're moving toward each other, their closing speed is 60 + 80 = 140 mph.
+4. Time to meet: t = 800 / 140 = 40/7 hours ≈ 5.714 hours.
+5. Convert: 0.714 hours = 42.857 minutes = 42 minutes 51 seconds.
+So they meet 5 hours, 42 minutes, and about 51 seconds after departure.
+
+At that time, the Chicago train has traveled about 342.9 miles, and the NYC train about 457.1 miles.
+
+If they don't leave at the same time, more info is needed."
+
+Need maybe maybe include "when" maybe "after 5h 42m 51s" not "at 5:42:51" maybe.
+
+Need maybe maybe maybe "Need maybe include "If they leave at noon, they meet at 5:42:51 PM." Could include optional.
+
+Need maybe maybe maybe "Let's include "If they leave at the same time, they meet 5h 42m 51s later." Good.
+
+Need maybe maybe maybe "Need maybe maybe "The meeting point is 342.9 miles from Chicago and 457.1 miles from NYC." Good.
+
+Need maybe maybe maybe "Need maybe maybe "If the departure time is known, add that to get clock time." Good.
+
+Need maybe maybe maybe "Need maybe maybe "Let's produce final answer." Done.Assuming both trains leave at the same time and head toward each other:
+
+1. Distance between them: **800 miles**
+2. Speeds: **60 mph** and **80 mph**
+3. Since they move toward each other, their **closing speed** is:
+
+\[
+60 + 80 = 140 \text{ mph}
+\]
+
+4. Time until they meet:
+
+\[
+t = \frac{800}{140} = \frac{40}{7} \approx 5.714 \text{ hours}
+\]
+
+5. Convert to hours/minutes:
+
+\[
+0.714 \text{ hours} \times 60 = 42.857 \text{ minutes}
+\]
+
+So they meet after:
+
+\[
+\boxed{5 \text{ hours } 42 \text{ minutes } 51 \text{ seconds}}
+\]
+
+At that time, the Chicago train has traveled about **342.9 miles**, and the NYC train has traveled about **457.1 miles**.
+
+If they don’t leave at the same time, we’d need their departure times.
+
+(2209 words, 3357 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Flint-v1.1-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 3357.000
+  TTFT         : 0.224s
+  decode  t/s  : 8.039  <- decode phase only
+  decode time  : 417.573s
+  total  time  : 417.797s
+  total   t/s  : 8.035  <- incl. prefill latency
+  PIPELINE     : TTFT=0.224s → 3357 tok → decode 417.573s (8.04 t/s) → total 417.797s (8.04 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+⏳ waiting for backend on port 17600 …
+✅ detected: llama  (pid <redacted>)
+⏳ probing llama.cpp …
+✅ llama.cpp ready
+
+🔧 backend  : llama  [CPU]
+🤖 model    : Flint-v1.1-Q4_K_M
+🌐 endpoint : http://127.0.0.1:17600/v1/chat/completions
+📝 prompt   : Return only valid JSON (no markdown fences): an object with keys 'conference' (s…
+🔢 tokens   : 8192   runs: 1
+🌡️  temp     : 0.0
+🔥 warming up (cold-start prefill / kernel compile)…
+   warmup complete
+── run 1/1   1038 tok  ttft 0.272s  decode 8.56 t/s
+
+We need answer only valid JSON no markdown fences. Need construct object with keys conference (string), days (array of 3 objects, each with date string, theme string, sessions array of 2 objects with title, speaker, start, end, tags array of strings), sponsors array of 3 strings. Plausible fictional values. Need ensure valid JSON. No markdown. Need maybe dates strings. Let's craft.
+
+Need be careful: "days" array of 3 objects. Each day has date, theme, sessions. sessions array of 2 objects. Each session has title, speaker, start, end, tags array of strings. sponsors array of 3 strings. conference string. All strings. Use plausible fictional values.
+
+Let's design:
+
+conference: "Nexus Tech Summit 2025" maybe.
+
+days:
+1 date: "2025-06-10", theme: "Artificial Intelligence", sessions:
+- title: "Advances in Large Language Models", speaker: "Dr. Elena Vasquez", start: "09:00", end: "10:30", tags: ["AI", "LLM", "Research"]
+- title: "Practical Machine Learning Operations", speaker: "Marcus Chen", start: "11:00", end: "12:30", tags: ["MLOps", "AI", "Tools"]
+
+2 date: "2025-06-11", theme: "Cybersecurity", sessions:
+- title: "Zero Trust Architecture", speaker: "Priya Sharma", start: "09:00", end: "10:30", tags: ["Security", "Zero Trust", "Network"]
+- title: "Cloud Security Posture Management", speaker: "David Okafor", start: "11:00", end: "12:30", tags: ["Cloud", "Security", "Compliance"]
+
+3 date: "2025-06-12", theme: "Quantum Computing", sessions:
+- title: "Quantum Error Correction", speaker: "Dr. Aisha Khan", start: "09:00", end: "10:30", tags: ["Quantum", "Error Correction", "Physics"]
+- title: "Quantum Algorithms for Optimization", speaker: "Lucas Meyer", start: "11:00", end: "12:30", tags: ["Quantum", "Algorithms", "Optimization"]
+
+sponsors: ["Quantum Dynamics", "SecureNet", "AI Horizons"] maybe.
+
+Need ensure no trailing commas. Valid JSON. Only JSON. Could include no markdown. Let's output.
+
+Check keys: conference, days, sponsors. Each day: date, theme, sessions. Each session: title, speaker, start, end, tags. tags array of strings. Good.
+
+Need maybe "start" and "end" strings. Use "09:00" etc. Fine.
+
+Let's produce.{
+  "conference": "Nexus Tech Summit 2025",
+  "days": [
+    {
+      "date": "2025-06-10",
+      "theme": "Artificial Intelligence",
+      "sessions": [
+        {
+          "title": "Advances in Large Language Models",
+          "speaker": "Dr. Elena Vasquez",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["AI", "LLM", "Research"]
+        },
+        {
+          "title": "Practical Machine Learning Operations",
+          "speaker": "Marcus Chen",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["MLOps", "AI", "Tools"]
+        }
+      ]
+    },
+    {
+      "date": "2025-06-11",
+      "theme": "Cybersecurity",
+      "sessions": [
+        {
+          "title": "Zero Trust Architecture",
+          "speaker": "Priya Sharma",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["Security", "Zero Trust", "Network"]
+        },
+        {
+          "title": "Cloud Security Posture Management",
+          "speaker": "David Okafor",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["Cloud", "Security", "Compliance"]
+        }
+      ]
+    },
+    {
+      "date": "2025-06-12",
+      "theme": "Quantum Computing",
+      "sessions": [
+        {
+          "title": "Quantum Error Correction",
+          "speaker": "Dr. Aisha Khan",
+          "start": "09:00",
+          "end": "10:30",
+          "tags": ["Quantum", "Error Correction", "Physics"]
+        },
+        {
+          "title": "Quantum Algorithms for Optimization",
+          "speaker": "Lucas Meyer",
+          "start": "11:00",
+          "end": "12:30",
+          "tags": ["Quantum", "Algorithms", "Optimization"]
+        }
+      ]
+    }
+  ],
+  "sponsors": ["Quantum Dynamics", "SecureNet", "AI Horizons"]
+}
+
+(449 words, 1038 tokens)
+
+══════════════════════════════════════
+  RESULTS
+══════════════════════════════════════
+  backend      : llama  [CPU]
+  model        : Flint-v1.1-Q4_K_M
+  runs         : 1/1
+  tokens/run   : 1038.000
+  TTFT         : 0.272s
+  decode  t/s  : 8.559  <- decode phase only
+  decode time  : 121.273s
+  total  time  : 121.545s
+  total   t/s  : 8.540  <- incl. prefill latency
+  PIPELINE     : TTFT=0.272s → 1038 tok → decode 121.273s (8.56 t/s) → total 121.545s (8.54 t/s) → runs 1/1 ok
+══════════════════════════════════════
+
+# SWEEP-SUMMARY instance=Flint-v1.1-Q4_K_M TTFT=0.383750s tokens=1557.500000 decode_s=181.750500s decode_tps=9.020750 total_s=182.134250s total_tps=8.988250 runs_ok=4 status=ok
